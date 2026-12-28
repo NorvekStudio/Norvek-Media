@@ -42,7 +42,7 @@ String bottomNavHubActionLabel(
     switch (action) {
       BottomNavHubAction.saved => l10n.savedMedia,
       BottomNavHubAction.shuffle => l10n.shufflePickSurprise,
-      BottomNavHubAction.syncPlay => l10n.watchParties,
+      BottomNavHubAction.syncPlay => watchTogetherNavLabel(l10n),
       BottomNavHubAction.quickConnect =>
         silo ? l10n.siloApproveSignIn : l10n.quickConnect,
       BottomNavHubAction.remoteControl => l10n.remoteControl,

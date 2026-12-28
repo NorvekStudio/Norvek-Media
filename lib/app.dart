@@ -57,6 +57,9 @@ import 'ui/widgets/floating_notification.dart';
 import 'ui/screens/watch_party/silo_watch_party_screen.dart';
 import 'watch_party/moonbase_watch_party_api.dart';
 import 'watch_party/watch_party_rooms_service.dart';
+import 'watch_together/plex_together_models.dart';
+import 'watch_together/plex_together_service.dart';
+import 'ui/screens/watch_party/plex_watch_together_screen.dart';
 import 'ui/widgets/offline_banner.dart';
 import 'ui/widgets/playback/playback_tab_title.dart';
 import 'ui/widgets/times_up_gate.dart';
@@ -1254,6 +1257,7 @@ class _ConnectivityListenerState extends ConsumerState<_ConnectivityListener>
   StreamSubscription<AchievementUnlocks>? _unlockSub;
   StreamSubscription<SeerrNotificationEvent>? _seerrNotificationSub;
   StreamSubscription<MoonbaseRoomSummary>? _partyAlertSub;
+  StreamSubscription<PlexTogetherRoom>? _plexTogetherAlertSub;
 
   @override
   void initState() {
@@ -1263,6 +1267,11 @@ class _ConnectivityListenerState extends ConsumerState<_ConnectivityListener>
       _partyAlertSub = GetIt.instance<WatchPartyRoomsService>().alerts.listen(
         _handlePartyAlert,
       );
+    }
+    if (GetIt.instance.isRegistered<PlexTogetherService>()) {
+      final together = GetIt.instance<PlexTogetherService>();
+      together.startPolling();
+      _plexTogetherAlertSub = together.alerts.listen(_handlePlexTogetherAlert);
     }
     ref.read(syncPlayRuntimeCoordinatorProvider);
     final manager = ref.read(syncPlayManagerProvider);
@@ -1319,6 +1328,7 @@ class _ConnectivityListenerState extends ConsumerState<_ConnectivityListener>
     _chatMessageSub?.cancel();
     _unlockSub?.cancel();
     _seerrNotificationSub?.cancel();
+    _plexTogetherAlertSub?.cancel();
     _partyAlertSub?.cancel();
     if (GetIt.instance.isRegistered<ServerMessagesService>()) {
       GetIt.instance<ServerMessagesService>().removeListener(
@@ -1485,6 +1495,40 @@ class _ConnectivityListenerState extends ConsumerState<_ConnectivityListener>
         icon: Icons.groups_rounded,
       );
     }
+  }
+
+  void _handlePlexTogetherAlert(PlexTogetherRoom room) {
+    final navContext = _navigatorContext();
+    if (navContext == null) return;
+    final host = room.host?.title ?? 'A friend';
+    void join() {
+      final context = _navigatorContext();
+      if (context == null) return;
+      unawaited(() async {
+        try {
+          await GetIt.instance<PlexTogetherService>().joinRoom(room.id);
+          if (!context.mounted) return;
+          await openPlexWatchTogether(context, autoPlay: true);
+        } catch (error) {
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('$error')),
+          );
+        }
+      }());
+    }
+
+    FloatingNotification.show(
+      navContext,
+      '$host invited you to Watch Together',
+      room.title,
+      join,
+      icon: Icons.groups_rounded,
+      duration: const Duration(seconds: 10),
+      actions: PlatformDetection.isDesktop
+          ? [('Not Now', () {}), ('Join', join)]
+          : const [],
+    );
   }
 
   /// A banner for a chat message from a friend. Tapping it opens the chat.

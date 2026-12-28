@@ -10,7 +10,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -3001,7 +3001,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get playerLoadingStream => 'Loading Stream...';
+  String get playerLoadingStream => 'Se încarcă fluxul...';
 
   @override
   String get playerStoppingPrevious => 'Stopping previous playback...';
@@ -20540,13 +20540,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get favoriteSongsRow => 'Melodii favorite';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'Liste IMDb';
 
   @override
   String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'Liste TMDB';
 
   @override
   String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
@@ -20598,44 +20598,44 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Revizionare';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'Afișează rândul Revizionare';
 
   @override
   String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
 
   @override
   String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+      'Alege metoda de sortare pentru elementele finalizate';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Vizionate recent';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Aleatoriu';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'Include filmele';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'Arată filmele vizionate în rândul Revizionare';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'Include serialele';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'Arată serialele vizionate în rândul Revizionare';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'Include colecțiile';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'Arată colecțiile vizionate în rândul Revizionare';
 
   @override
   String get homeRowKindCollections => 'Collections row';
@@ -20656,7 +20656,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'Solicită continuarea vizionării după X episoade consecutive.';
 
   @override
   String get audioRedetectTitle => 'Re-detect & apply recommended';

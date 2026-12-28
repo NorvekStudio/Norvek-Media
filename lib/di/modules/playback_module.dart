@@ -38,6 +38,7 @@ import '../../playback/native_apple_player_backend.dart';
 import '../../playback/auto_bitrate_service.dart';
 import '../../playback/aether_backend.dart';
 import '../../playback/media_kit_player_backend.dart';
+import '../../watch_together/plex_together_service.dart';
 import '../../playback/media3_player_backend.dart';
 import '../../playback/offline_stream_resolver.dart';
 import '../../playback/playback_profile_diagnostics.dart';
@@ -739,6 +740,9 @@ void registerPlaybackModule() {
       _getIt<UserPreferences>(),
       _getIt<SyncPlayManager>(),
     ),
+  );
+  _getIt.registerLazySingleton<PlexTogetherService>(
+    () => PlexTogetherService(_getIt<PlaybackManager>()),
   );
 
   _getIt.registerLazySingleton<AudiobookBookmarksService>(

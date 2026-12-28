@@ -301,17 +301,17 @@ function New-InnoScript {
   }
 
   $iss = @"
-#define MyAppName "Moonfin"
+#define MyAppName "Norvek Media"
 #define MyAppVersion "$AppVersion"
-#define MyAppPublisher "Moonfin"
+#define MyAppPublisher "Norvek Studio"
 #define MyAppExeName "moonfin.exe"
 
 [Setup]
-AppId={{2B684544-2B56-47BE-B52F-6F7A94BCA4E1}
+AppId={{143FC253-112A-4960-A019-A16F39BE16CF}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={autopf}\Moonfin
+DefaultDirName={autopf}\Norvek Media
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=$OutputDir
@@ -359,9 +359,9 @@ $appVersion = Get-AppVersion
 # x64 keeps the original "Moonfin_Windows_v<version>" name; arm64 follows the same
 # scheme with a "WindowsARM64" platform token.
 if ($Architecture -eq 'arm64') {
-  $installerBaseName = "Moonfin_WindowsARM64_v$appVersion"
+  $installerBaseName = "Norvek-Media_WindowsARM64_v$appVersion"
 } else {
-  $installerBaseName = "Moonfin_Windows_v$appVersion"
+  $installerBaseName = "Norvek-Media_Windows_v$appVersion"
 }
 # Named outside Moonfin_* so the release job doesn't attach it, since an
 # unsigned MSIX only installs through the Store.

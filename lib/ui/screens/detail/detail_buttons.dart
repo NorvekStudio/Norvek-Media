@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:server_core/server_core.dart';
 
 import '../../../data/repositories/multi_server_repository.dart';
 import '../../../data/services/incomplete_recordings_service.dart';
@@ -87,7 +88,8 @@ enum DetailButton {
       DetailButton.seerrReportIssue =>
         GetIt.instance<PluginSyncService>().seerrAvailable ||
             mediaIssuesOnAnySignedInServer(),
-      DetailButton.watchWithGroup => _syncPlayAvailable,
+      DetailButton.watchWithGroup =>
+        _syncPlayAvailable || _plexWatchTogetherAvailable,
       // Only merged libraries put several servers' copies of a title on one
       // card, so only they give the page another server to switch to.
       DetailButton.server => MultiServerRepository.mergesLibraries,
@@ -161,7 +163,20 @@ enum DetailButton {
             (syncPlay.syncPlayConfigured &&
                 (party.activeSiloClient != null || party.moonbaseAvailable));
       }
-      return GetIt.instance<UserPreferences>().get(UserPreferences.syncPlayEnabled);
+      return GetIt.instance<UserPreferences>().get(
+        UserPreferences.syncPlayEnabled,
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Plex Watch Together is independent of Jellyfin SyncPlay, so the detail
+  /// button has to stay offered on every signed-in Plex title.
+  static bool get _plexWatchTogetherAvailable {
+    try {
+      if (!GetIt.instance.isRegistered<MediaServerClient>()) return false;
+      return GetIt.instance<MediaServerClient>().serverType == ServerType.plex;
     } catch (_) {
       return false;
     }
@@ -202,7 +217,8 @@ enum DetailButton {
     DetailButton.server => l10n.server,
     DetailButton.cast => l10n.cast,
     DetailButton.trailer => l10n.trailer,
-    DetailButton.watchWithGroup => l10n.watchWithGroup,
+    DetailButton.watchWithGroup =>
+      _plexWatchTogetherAvailable ? 'Watch Together' : l10n.watchWithGroup,
     DetailButton.watched => l10n.watched,
     DetailButton.favorite => l10n.favorite,
     DetailButton.personalRating => l10n.rate,

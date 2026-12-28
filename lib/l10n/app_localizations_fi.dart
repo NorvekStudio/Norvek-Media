@@ -10,7 +10,7 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Täytejakso';
@@ -2973,13 +2973,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get playerLoadingStream => 'Loading Stream...';
+  String get playerLoadingStream => 'Lataa streamia...';
 
   @override
-  String get playerStoppingPrevious => 'Stopping previous playback...';
+  String get playerStoppingPrevious => 'Pysäytetään edellistä toistoa...';
 
   @override
-  String get playerRestoringPosition => 'Restoring position...';
+  String get playerRestoringPosition => 'Palautetaan sijaintia...';
 
   @override
   String get failedToLoadRecordings => 'Tallenteiden lataaminen epäonnistui';
@@ -16189,7 +16189,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get transcodeContainerBitrateExceedsLimit =>
-      'Tiedoston bittinopeus ylittää soittimen suoratoistorajan.';
+      'Tiedoston bittinopeus ylittää suoratoistorajan.';
 
   @override
   String get transcodeVideoBitrateExceedsLimit =>
@@ -20545,128 +20545,131 @@ class AppLocalizationsFi extends AppLocalizations {
   String get favoriteSongsRow => 'Suosikkikappaleet';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'IMDb-listat';
 
   @override
-  String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
+  String get imdbListsSubtitle => 'Lajittele IMDb-taulukon rivit.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'TMDB Listat';
 
   @override
-  String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
+  String get tmdbListsSubtitle => 'Lajittele TMDB-taulukon rivit.';
 
   @override
   String get tmdbListsNeedsKey =>
-      'TMDB API key must be configured in Moonbase settings to use this feature.';
+      'TMDB API-avain täytyy määrittää Moonbase-asetuksissa tätä ominaisuutta varten.';
 
   @override
-  String get seerrRowsTitle => 'Seerr Rows';
+  String get seerrRowsTitle => 'Seerr Rivit';
 
   @override
-  String get seerrRowsSubtitle => 'Configure Seerr Discovery Rows.';
+  String get seerrRowsSubtitle => 'Määritä Seerr Discovery -rivit.';
 
   @override
-  String get customRowsTitle => 'Custom Rows';
+  String get customRowsTitle => 'Mukautetut rivit';
 
   @override
   String get customRowsSubtitle =>
-      'ADVANCED: Configure customized home rows from a variety of sources.';
+      'LISÄASETUKSET: Määritä mukautetut aloitusrivit useista eri lähteistä.';
 
   @override
-  String get mediaTypeBadgesTitle => 'Media type badges';
+  String get mediaTypeBadgesTitle => 'Mediatyypin merkit';
 
   @override
   String get mediaTypeBadgesSubtitle =>
-      'Show MOVIE / SERIES labels on external home-row cards';
+      'Näytä ELOKUVA / SARJA merkinnät ulkoisissa kotirivin korteissa';
 
   @override
-  String get refreshCustomRowsTitle => 'Refresh Custom Rows';
+  String get refreshCustomRowsTitle => 'Päivitä Mukautetut Rivit';
 
   @override
   String get refreshCustomRowsSubtitle =>
-      'Force a full update of the custom row caches.';
+      'Pakota mukautettujen rivivälimuistien täysi päivitys.';
 
   @override
-  String get refreshCustomRowsProgressTitle => 'Refreshing Custom Rows';
+  String get refreshCustomRowsProgressTitle =>
+      'Päivitetään Mukautettuja Rivejä';
 
   @override
   String get refreshCustomRowsProgressBody =>
-      'Refreshing your custom rows and updating their caches...';
+      'Päivitetään mukautettuja rivejä ja niiden välimuisteja...';
 
   @override
-  String get refreshCustomRowsDone => 'Refreshed your custom rows.';
+  String get refreshCustomRowsDone => 'Mukautetut rivit on päivitetty.';
 
   @override
   String refreshCustomRowsFailed(String detail) {
-    return 'Failed to refresh custom rows: $detail';
+    return 'Mukautettujen rivien päivitys epäonnistui: $detail';
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Katso uudelleen';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'Näytä ”Katso uudelleen” -rivi';
 
   @override
-  String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
+  String get displayRewatchRowSubtitle =>
+      'Näytä Katso uudelleen -rivi aloitusnäytön osioissa';
 
   @override
   String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+      'Valitse valmiiden kohteiden lajittelutapa';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Viimeksi katsotut';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Satunnainen';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'Sisällytä elokuvat';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'Näytä katsotut elokuvat ”Katso uudelleen” -rivillä';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'Lisää ohjelmat';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'Näytä katsotut TV-ohjelmat ”Katso uudelleen” -rivillä';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'Sisällytä kokoelmat';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'Näytä katsotut kokoelmat ”Katso uudelleen” -rivillä';
 
   @override
-  String get homeRowKindCollections => 'Collections row';
+  String get homeRowKindCollections => 'Kokoelmien rivi';
 
   @override
   String homeRowKindCollectionsFrom(String server) {
-    return 'Collections row from $server';
+    return 'Kokoelmien rivi palvelimelta $server';
   }
 
   @override
-  String get homeRowKindGenres => 'Genres row';
+  String get homeRowKindGenres => 'Genret rivi';
 
   @override
-  String get homeRowKindPlaylists => 'Playlists row';
+  String get homeRowKindPlaylists => 'Soittolistojen rivi';
 
   @override
-  String get homeRowKindAudio => 'Audio row';
+  String get homeRowKindAudio => 'Äänirivi';
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'Kehote jatkaa katsomista, kun X peräkkäistä jaksoa on katsottu.';
 
   @override
-  String get audioRedetectTitle => 'Re-detect & apply recommended';
+  String get audioRedetectTitle =>
+      'Tunnista uudelleen ja ota suositellut käyttöön';
 
   @override
   String get audioRedetectSubtitle =>
-      'Re-run audio detection and reset to the recommended settings.';
+      'Suorita äänentunnistus uudelleen ja palauta suositellut asetukset.';
 }

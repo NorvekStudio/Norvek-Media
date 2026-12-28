@@ -10,7 +10,7 @@ class AppLocalizationsSk extends AppLocalizations {
   AppLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Výplň';
@@ -3002,7 +3002,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get playerLoadingStream => 'Loading Stream...';
+  String get playerLoadingStream => 'Načítava sa stream...';
 
   @override
   String get playerStoppingPrevious => 'Stopping previous playback...';
@@ -20621,16 +20621,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get favoriteSongsRow => 'Obľúbené skladby';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'Zoznamy IMDb';
 
   @override
-  String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
+  String get imdbListsSubtitle => 'Zoraďte riadky rebríčkov IMDb.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'Zoznamy TMDB';
 
   @override
-  String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
+  String get tmdbListsSubtitle => 'Zoraďte riadky rebríčkov TMDB.';
 
   @override
   String get tmdbListsNeedsKey =>
@@ -20640,10 +20640,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get seerrRowsTitle => 'Seerr Rows';
 
   @override
-  String get seerrRowsSubtitle => 'Configure Seerr Discovery Rows.';
+  String get seerrRowsSubtitle => 'Nakonfigurujte riadky objavovania Seerr.';
 
   @override
-  String get customRowsTitle => 'Custom Rows';
+  String get customRowsTitle => 'Vlastné riadky';
 
   @override
   String get customRowsSubtitle =>
@@ -20654,7 +20654,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get mediaTypeBadgesSubtitle =>
-      'Show MOVIE / SERIES labels on external home-row cards';
+      'Zobraziť štítky FILM / SERIÁL na kartách externých riadkov domovskej obrazovky';
 
   @override
   String get refreshCustomRowsTitle => 'Refresh Custom Rows';
@@ -20679,65 +20679,65 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Opätovné pozretie';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'Zobraziť riadok Pozrieť znova';
 
   @override
   String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
 
   @override
   String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+      'Vyberte spôsob radenia dokončených položiek';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Nedávno sledované';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Náhodne';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'Zahrnúť filmy';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'Zobraziť pozreté filmy v riadku Pozrieť znova';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'Zahrnúť seriály';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'Zobraziť pozreté seriály v riadku Pozrieť znova';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'Zahrnúť kolekcie';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'Zobraziť pozreté kolekcie v riadku Pozrieť znova';
 
   @override
-  String get homeRowKindCollections => 'Collections row';
+  String get homeRowKindCollections => 'Riadok kolekcií';
 
   @override
   String homeRowKindCollectionsFrom(String server) {
-    return 'Collections row from $server';
+    return 'Riadok kolekcií zo servera $server';
   }
 
   @override
-  String get homeRowKindGenres => 'Genres row';
+  String get homeRowKindGenres => 'Riadok žánrov';
 
   @override
-  String get homeRowKindPlaylists => 'Playlists row';
+  String get homeRowKindPlaylists => 'Riadok playlistov';
 
   @override
   String get homeRowKindAudio => 'Audio row';
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'Zobraziť výzvu na pokračovanie v pozeraní po X po sebe idúcich epizódach.';
 
   @override
   String get audioRedetectTitle => 'Re-detect & apply recommended';

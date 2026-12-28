@@ -70,14 +70,20 @@ class _DetailButtonsScreenState extends State<_DetailButtonsScreen> {
                       (button) =>
                           button.isOffered &&
                           ((button != DetailButton.keepAsComplete &&
-                              button != DetailButton.addToMyRecordings) ||
+                                  button != DetailButton.addToMyRecordings) ||
                               _hasLiveTv),
                     ))
                       ButtonLayoutEntry(
                         id: button.id,
                         title: button.label(l10n),
                         subtitle: button == DetailButton.watchWithGroup
-                            ? l10n.buttonShownInSyncPlayGroup
+                            ? (GetIt.instance
+                                          .isRegistered<MediaServerClient>() &&
+                                      GetIt.instance<MediaServerClient>()
+                                              .serverType ==
+                                          ServerType.plex
+                                  ? 'Shows on series, seasons, episodes, and movies'
+                                  : l10n.buttonShownInSyncPlayGroup)
                             : null,
                         icon: button.icon,
                         canHide: button.canHide,

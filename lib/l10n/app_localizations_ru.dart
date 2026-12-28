@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Филлер';
@@ -20735,7 +20735,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Повторный просмотр';
 
   @override
   String get displayRewatchRow => 'Display Rewatch Row';
@@ -20748,10 +20748,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Choose sorting method for completed items';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Недавно просмотренное';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Случайно';
 
   @override
   String get rewatchIncludeMovies => 'Include Movies';

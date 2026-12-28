@@ -153,6 +153,7 @@ import '../../../playback/server_shuffle_queue.dart';
 import '../../../syncplay/syncplay_manager.dart';
 import '../../../watch_party/silo_watch_party_manager.dart';
 import '../livetv/recording_from_start.dart';
+import '../watch_party/plex_watch_together_screen.dart';
 import '../watch_party/silo_watch_party_screen.dart';
 import '../watch_party/watch_together_route.dart';
 import '../../../util/audio_labels.dart';

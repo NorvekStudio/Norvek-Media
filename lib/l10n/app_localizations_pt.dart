@@ -10,7 +10,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -673,7 +673,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'Override the detected layout when this device is read wrong. Restart Moonfin for changes to take effect.';
+      'Override the detected layout when this device is read wrong. Restart Norvek Media for changes to take effect.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automático';
@@ -2447,7 +2447,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Fullscreen on or off';
 
   @override
-  String get shortcutQuit => 'Quit Moonfin';
+  String get shortcutQuit => 'Quit Norvek Media';
 
   @override
   String get shortcutPlayPause => 'Play or pause';
@@ -20599,7 +20599,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -23191,6 +23191,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String liveReconnecting(int attempt, int total) {
     return 'Reconectando… ($attempt de $total)';
   }
+
+  @override
+  String get playerLoadingStream => 'Carregando transmissão...';
 
   @override
   String get failedToLoadRecordings => 'Falha ao carregar gravações';
@@ -36111,6 +36114,63 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get favoriteSongsRow => 'Músicas favoritas';
+
+  @override
+  String get imdbListsTitle => 'Listas do IMDb';
+
+  @override
+  String get tmdbListsTitle => 'Listas TMDB';
+
+  @override
+  String get seerrRowsSubtitle => 'Configure as linhas de descoberta do Seerr.';
+
+  @override
+  String get customRowsTitle => 'Linhas personalizadas';
+
+  @override
+  String get rewatchRowTitle => 'Reassistir';
+
+  @override
+  String get displayRewatchRow => 'Exibir linha de reassistir';
+
+  @override
+  String get displayRewatchRowSubtitle =>
+      'Mostrar linha de reassistir nas seções iniciais';
+
+  @override
+  String get rewatchSortDescription =>
+      'Escolha o método de ordenação para itens concluídos';
+
+  @override
+  String get rewatchSortRecentlyWatched => 'Assistidos recentemente';
+
+  @override
+  String get rewatchSortRandom => 'Aleatório';
+
+  @override
+  String get rewatchIncludeMovies => 'Incluir filmes';
+
+  @override
+  String get rewatchIncludeMoviesSubtitle =>
+      'Mostrar filmes assistidos na linha de reassistir';
+
+  @override
+  String get rewatchIncludeShows => 'Incluir séries';
+
+  @override
+  String get rewatchIncludeShowsSubtitle =>
+      'Mostrar séries assistidas na linha de reassistir';
+
+  @override
+  String get rewatchIncludeCollections => 'Incluir coleções';
+
+  @override
+  String get rewatchIncludeCollectionsSubtitle =>
+      'Mostrar coleções assistidas na linha de reassistir';
+
+  @override
+  String get stillWatchingPromptDescription =>
+      'Perguntar para continuar assistindo após X episódios consecutivos.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -36118,7 +36178,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   AppLocalizationsPtPt() : super('pt_PT');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Não canónico';
@@ -38632,6 +38692,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String liveReconnecting(int attempt, int total) {
     return 'A restabelecer a ligação… ($attempt de $total)';
   }
+
+  @override
+  String get playerLoadingStream => 'A carregar fluxo...';
 
   @override
   String get failedToLoadRecordings => 'Falha ao carregar gravações';
@@ -49838,4 +49901,62 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get favoriteSongsRow => 'Músicas favoritas';
+
+  @override
+  String get imdbListsTitle => 'Listas do IMDb';
+
+  @override
+  String get tmdbListsTitle => 'Listas TMDB';
+
+  @override
+  String get seerrRowsSubtitle =>
+      'Configurar as secções de descoberta do Seerr.';
+
+  @override
+  String get customRowsTitle => 'Secções personalizadas';
+
+  @override
+  String get rewatchRowTitle => 'Voltar a ver';
+
+  @override
+  String get displayRewatchRow => 'Mostrar secção Voltar a ver';
+
+  @override
+  String get displayRewatchRowSubtitle =>
+      'Mostrar a secção Voltar a ver na página inicial';
+
+  @override
+  String get rewatchSortDescription =>
+      'Escolher o método de ordenação dos itens concluídos';
+
+  @override
+  String get rewatchSortRecentlyWatched => 'Vistos recentemente';
+
+  @override
+  String get rewatchSortRandom => 'Aleatório';
+
+  @override
+  String get rewatchIncludeMovies => 'Incluir filmes';
+
+  @override
+  String get rewatchIncludeMoviesSubtitle =>
+      'Mostrar filmes já vistos na secção Voltar a ver';
+
+  @override
+  String get rewatchIncludeShows => 'Incluir séries';
+
+  @override
+  String get rewatchIncludeShowsSubtitle =>
+      'Mostrar séries já vistas na secção Voltar a ver';
+
+  @override
+  String get rewatchIncludeCollections => 'Incluir coleções';
+
+  @override
+  String get rewatchIncludeCollectionsSubtitle =>
+      'Mostrar coleções já vistas na secção Voltar a ver';
+
+  @override
+  String get stillWatchingPromptDescription =>
+      'Perguntar se queres continuar a ver após o número escolhido de episódios consecutivos.';
 }

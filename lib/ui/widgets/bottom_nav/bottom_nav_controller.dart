@@ -24,6 +24,7 @@ import '../../../util/signed_in_server_features.dart';
 import '../../../util/user_image_url.dart';
 import '../downloads_nav_slot.dart';
 import '../friends_nav_slot.dart';
+import '../../screens/watch_party/watch_together_route.dart';
 import 'bottom_nav_model.dart';
 
 /// Everything the bottom navbar knows beyond its own layout: which tabs are
@@ -138,9 +139,10 @@ class BottomNavController extends ChangeNotifier {
       );
 
   List<BottomNavHubTile> hubTiles() {
-    final syncPlay = !kidsMode &&
-        _prefs.get(UserPreferences.syncPlayEnabled) &&
-        _prefs.get(UserPreferences.showSyncPlayButton);
+    final syncPlay = showWatchTogetherNav(
+      kidsMode: kidsMode,
+      prefs: _prefs,
+    );
     return resolveHubTiles(
       gates: gates,
       barItems: barItems(),

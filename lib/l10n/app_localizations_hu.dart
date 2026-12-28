@@ -10,7 +10,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -20490,7 +20490,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get favoriteSongsRow => 'Kedvenc dalok';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'IMDb-listák';
 
   @override
   String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
@@ -20564,7 +20564,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get rewatchSortRecentlyWatched => 'Recently Watched';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Véletlenszerű';
 
   @override
   String get rewatchIncludeMovies => 'Include Movies';

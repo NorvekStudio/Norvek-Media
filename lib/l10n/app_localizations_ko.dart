@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => '필러';
@@ -19805,7 +19805,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => '다시 보기';
 
   @override
   String get displayRewatchRow => 'Display Rewatch Row';
@@ -19818,10 +19818,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Choose sorting method for completed items';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => '최근 시청한 항목';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => '무작위';
 
   @override
   String get rewatchIncludeMovies => 'Include Movies';

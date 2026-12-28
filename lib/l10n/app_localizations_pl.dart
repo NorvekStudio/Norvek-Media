@@ -10,7 +10,7 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -20761,13 +20761,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get favoriteSongsRow => 'Ulubione utwory';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'Listy IMDb';
 
   @override
   String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'Listy TMDB';
 
   @override
   String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
@@ -20819,44 +20819,44 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Obejrzyj ponownie';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'Pokaż sekcję „Obejrzyj ponownie”';
 
   @override
   String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
 
   @override
   String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+      'Wybierz sposób sortowania ukończonych pozycji';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Ostatnio oglądane';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Losowo';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'Uwzględnij filmy';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'Pokazuj obejrzane filmy w sekcji „Obejrzyj ponownie”';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'Uwzględnij seriale';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'Pokazuj obejrzane seriale w sekcji „Obejrzyj ponownie”';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'Uwzględnij kolekcje';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'Pokazuj obejrzane kolekcje w sekcji „Obejrzyj ponownie”';
 
   @override
   String get homeRowKindCollections => 'Collections row';
@@ -20877,7 +20877,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'Pytaj, czy oglądać dalej po X odcinkach z rzędu.';
 
   @override
   String get audioRedetectTitle => 'Re-detect & apply recommended';

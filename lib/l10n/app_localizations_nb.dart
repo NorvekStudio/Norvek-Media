@@ -10,7 +10,7 @@ class AppLocalizationsNb extends AppLocalizations {
   AppLocalizationsNb([String locale = 'nb']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -1621,7 +1621,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get extras => 'Ekstramateriale';
 
   @override
-  String get additionalParts => 'Additional Parts';
+  String get additionalParts => 'Tileggsdeler';
 
   @override
   String get behindTheScenes => 'Bak kulissene';
@@ -2441,7 +2441,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Fullscreen on or off';
 
   @override
-  String get shortcutQuit => 'Quit Moonfin';
+  String get shortcutQuit => 'Quit Norvek Media';
 
   @override
   String get shortcutPlayPause => 'Play or pause';
@@ -3510,7 +3510,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get loadingAnimationImageNeonfinPhases => 'Neonfin Phases';
 
   @override
-  String get loadingAnimationSize => 'Animation Size';
+  String get loadingAnimationSize => 'Animasjonsstørrelse';
 
   @override
   String get loadingAnimationSizeThumbnail => 'Miniatyrbilde';
@@ -3525,7 +3525,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get loadingAnimationSizeLarge => 'Stor';
 
   @override
-  String get loadingAnimationPosition => 'Animation Position';
+  String get loadingAnimationPosition => 'Animasjonsposisjon';
 
   @override
   String get loadingAnimationPositionTopLeft => 'Top-Left';
@@ -3558,7 +3558,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get loadingAnimationPositionBouncing => 'Sprettende';
 
   @override
-  String get loadingAnimationSpeed => 'Animation Speed';
+  String get loadingAnimationSpeed => 'Animasjonshastighet';
 
   @override
   String get loadingAnimationSpeedSlow => 'Slow';
@@ -3945,7 +3945,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get actionButtonsOnScreenAuto => 'Auto (Theme Default)';
 
   @override
-  String get actionButtonsOnScreenPlayOnly => '1 (Play only)';
+  String get actionButtonsOnScreenPlayOnly => '1 (avspilling)';
 
   @override
   String get actionButtonsOnScreenAll => 'All (Horizontal Scroll)';
@@ -4045,7 +4045,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get detailSectionCast => 'Medvirkende';
 
   @override
-  String get detailSectionCastSubtitle => 'Also on collection pages';
+  String get detailSectionCastSubtitle => 'Også på samlesider';
 
   @override
   String get detailSectionCrew => 'Directors & writers';
@@ -4067,7 +4067,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get detailSectionMoreLikeThisSubtitle =>
-      'Also similar albums and artists';
+      'Også lignende album og artister';
 
   @override
   String get detailSectionMoreEpisodes => 'More episodes';
@@ -5273,7 +5273,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get libraryShowLabel => 'Show';
 
   @override
-  String get libraryAToZ => 'A to Z';
+  String get libraryAToZ => 'A til Å';
 
   @override
   String get libraryJumpToLetter => 'Jump to letter';
@@ -5992,7 +5992,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'This device syncs with the profile you pick until you pick another.';
 
   @override
-  String get profileAppliesEverywhere => 'Applies everywhere';
+  String get profileAppliesEverywhere => 'Gjelder overalt';
 
   @override
   String get profileOverridesGlobal => 'Overrides Global';
@@ -14597,7 +14597,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get watchPartyReplyBrb => 'Brb';
 
   @override
-  String get watchPartyReplyAgain => 'Again!';
+  String get watchPartyReplyAgain => 'Igjen!';
 
   @override
   String get watchPartyReactionLove => 'Love';
@@ -14697,7 +14697,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Show a notification when you unlock a badge';
 
   @override
-  String get achievementsUnlockedNotification => 'Achievement unlocked';
+  String get achievementsUnlockedNotification => 'Prestasjon opplåst';
 
   @override
   String achievementsUnlockedCount(int count) {
@@ -15148,7 +15148,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get friendsAdd => 'Add friends';
+  String get friendsAdd => 'Legg til venner';
 
   @override
   String get friendsAddSubtitle => 'Find people on this server';
@@ -15201,7 +15201,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get friendsNoRequests => 'No friend requests.';
 
   @override
-  String get friendsAccept => 'Accept';
+  String get friendsAccept => 'Aksepter';
 
   @override
   String get friendsDecline => 'Avslå';
@@ -15231,7 +15231,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get friendsSendRequest => 'Add as friend';
+  String get friendsSendRequest => 'Legg til som venn';
 
   @override
   String get friendsSendMessage => 'Send message';
@@ -15413,7 +15413,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get chatRemoveMember => 'Remove from group';
 
   @override
-  String get chatAddMember => 'Add people';
+  String get chatAddMember => 'Legg til personer';
 
   @override
   String get chatNobodyToAdd => 'No one left to add.';
@@ -16474,7 +16474,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get personalRatingThumbs => 'Like / dislike';
 
   @override
-  String get personalRatingStars => '5 stars';
+  String get personalRatingStars => '5 stjerner';
 
   @override
   String get personalRatingNumeric => 'Numeric score out of 10';
@@ -16813,7 +16813,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get setupDetailQuickLookHint =>
-      'A drawer over the screen you were on, with play and the basics, and the full page a press away.';
+      'En meny over skjermen du var på, med avspillingsknapp og det grunnleggende, og en full side ett trykk unna.';
 
   @override
   String get setupStyleFrost => 'Frost';
@@ -16981,11 +16981,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get setupCurrent => 'Current';
 
   @override
-  String get setupMoonbaseTitle => 'Add Moonbase to your server';
+  String get setupMoonbaseTitle => 'Legg til Moonbase til din server';
 
   @override
   String get setupMoonbaseHint =>
-      'A free server plugin that unlocks more of Moonfin';
+      'En gratis server plugin som låser opp mer av Moonfin';
 
   @override
   String get setupMoonbaseIntro =>
@@ -17023,7 +17023,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get moonbaseFeatureGames => 'Retro games with synced saves';
 
   @override
-  String get moonbaseFeatureCalendar => 'A calendar of what\'s coming up';
+  String get moonbaseFeatureCalendar => 'En kalender med hva som kommer';
 
   @override
   String get moonbaseFeatureCollections => 'Your own order for each collection';
@@ -17044,7 +17044,8 @@ class AppLocalizationsNb extends AppLocalizations {
   String get setupNavbarTopHint => 'Tabs across the top of the screen.';
 
   @override
-  String get setupNavbarLeftHint => 'A slim rail of icons down the left side.';
+  String get setupNavbarLeftHint =>
+      'En tynn meny med ikoner nede på venstre side.';
 
   @override
   String get setupNavbarBottomHint =>
@@ -17067,7 +17068,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get setupMediaBarBannerHint =>
-      'A shorter banner above your rows, so more of them fit on screen.';
+      'En kortere banner over dine rader, så mer av de kan få plass på skjermen.';
 
   @override
   String get setupMediaBarAyaHint =>
@@ -17428,7 +17429,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get modernCardsTransitionSpeedSubtitle =>
-      'Adjusts animation speed when expanding focused modern cards';
+      'Endre animasjonshastighet når du utvider moderne kort';
 
   @override
   String get animationSpeedExtraSlow => 'Extra Slow';
@@ -18247,11 +18248,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get recordPromptAlsoRecordLater =>
-      'Also record the future showing to get a complete recording?';
+      'Ta også opp fremtidige serier for å få et komplett opptak?';
 
   @override
   String get recordPromptSearchLater =>
-      'Also record a future showing automatically once one is found, to get a complete recording?';
+      'Også ta opp fremtidige, når en er funnet for å få et komplett opptak';
 
   @override
   String get recordPromptNow => 'Nå';
@@ -18284,7 +18285,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get recordPromptAlreadyScheduled => 'Already set to record';
+  String get recordPromptAlreadyScheduled => 'Allerede satt til å ta opp';
 
   @override
   String get recordPromptTomorrow => 'Tomorrow';
@@ -18658,7 +18659,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get allArtists => 'All Artists';
+  String get allArtists => 'Alle artister';
 
   @override
   String get libraryZToA => 'Z to A';
@@ -18679,7 +18680,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get openPlaylist => 'Open Playlist';
 
   @override
-  String get allSongsAToZ => 'All Songs A to Z';
+  String get allSongsAToZ => 'Alle sanger fra A til Å';
 
   @override
   String get musicMix => 'Mix';
@@ -18688,7 +18689,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get musicMixEverything => 'Everything';
 
   @override
-  String get musicMixEverythingSubtitle => '300 songs at random';
+  String get musicMixEverythingSubtitle => '300 tilfeldige sanger';
 
   @override
   String get mostPlayed => 'Most Played';
@@ -18909,7 +18910,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get calendarAllDay => 'All day';
+  String get calendarAllDay => 'Hele dagen';
 
   @override
   String get calendarBadgeSeriesPremiere => 'Series premiere';
@@ -18997,7 +18998,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get calendarSettingsUnmonitoredSubtitle =>
-      'Also list episodes and movies Sonarr and Radarr aren\'t set to download';
+      'Også list episoder og filmer Sonarr og Radarr ikke laster ned';
 
   @override
   String get calendarSettingsSpecials => 'Spesialtilbud';
@@ -19671,7 +19672,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get siloSectionSeasonalFamilyMovieNight => 'Family Movie Night';
 
   @override
-  String get siloSectionSeasonalHalloweenAnimated => 'Animated Halloween';
+  String get siloSectionSeasonalHalloweenAnimated => 'Animert Halloween';
 
   @override
   String get siloSectionSeasonalHalloweenFamily => 'Family Halloween';
@@ -19698,7 +19699,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get siloSectionSeasonalSaturdayMorningNineties =>
-      '90s Saturday Mornings';
+      '90-tallets lørdagsmorgen';
 
   @override
   String get siloSectionSeasonalStPatricksIrishFilm => 'Irish Film';

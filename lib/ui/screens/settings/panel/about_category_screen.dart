@@ -22,6 +22,13 @@ class _AboutCategoryScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
+          const SizedBox(height: 8),
+          const Center(
+            child: Text(
+              'Based on Moonfin, GPL-3.0',
+              textAlign: TextAlign.center,
+            ),
+          ),
           const SizedBox(height: 16),
           const Divider(),
           _SectionHeader(l10n.settingsAppInfo),
@@ -43,7 +50,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.sourceCodeUrl),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url: 'https://github.com/Moonfin-Client/Moonfin-Core',
+                  url: 'https://github.com/NorvekStudio/Moonfin-Core',
                   title: l10n.sourceCode,
                 ),
               ),
@@ -53,7 +60,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.settingsReportAnIssueSubtitle),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url: 'https://github.com/Moonfin-Client/Moonfin-Core/issues',
+                  url: 'https://github.com/NorvekStudio/Moonfin-Core/issues',
                   title: l10n.settingsReportAnIssue,
                 ),
               ),
@@ -115,7 +122,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 onTap: () => showQrOrLaunch(
                   context,
                   url:
-                      'https://github.com/Moonfin-Client/Moonfin-Core/blob/main/LICENSE',
+                      'https://github.com/NorvekStudio/Moonfin-Core/blob/main/LICENSE',
                   title: l10n.settingsLicenses,
                 ),
               ),

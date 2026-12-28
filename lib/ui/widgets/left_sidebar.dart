@@ -753,10 +753,10 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
     final seerrPrefs = GetIt.instance<SeerrPreferences>();
     final showLibraries =
         !kidsMode && _prefs.get(UserPreferences.showLibrariesInToolbar);
-    final showSyncPlay =
-        !kidsMode &&
-        _prefs.get(UserPreferences.syncPlayEnabled) &&
-        _prefs.get(UserPreferences.showSyncPlayButton);
+    final showSyncPlay = showWatchTogetherNav(
+      kidsMode: kidsMode,
+      prefs: _prefs,
+    );
     final getIt = GetIt.instance;
     final messages = getIt.isRegistered<ServerMessagesService>()
         ? getIt<ServerMessagesService>()
@@ -865,7 +865,7 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
       if (showSyncPlay)
         NavEntry(
           id: 'syncplay',
-          label: l10n.watchParties,
+          label: watchTogetherNavLabel(l10n),
           icon: Icons.groups_rounded,
           onSelect: () {
             _collapse();
@@ -1451,10 +1451,10 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
         !kidsMode && _prefs.get(UserPreferences.showLibrariesInToolbar);
     final showLibrariesIndividually =
         _prefs.get(UserPreferences.showLibrariesIndividually);
-    final showSyncPlay =
-        !kidsMode &&
-        _prefs.get(UserPreferences.syncPlayEnabled) &&
-        _prefs.get(UserPreferences.showSyncPlayButton);
+    final showSyncPlay = showWatchTogetherNav(
+      kidsMode: kidsMode,
+      prefs: _prefs,
+    );
     final seerrPrefs = GetIt.instance<SeerrPreferences>();
     final seerrNavLabel = seerrPrefs.labelOrDefault(l10n.seerr);
     final clockBehavior = _prefs.get(UserPreferences.clockBehavior);
@@ -1595,7 +1595,7 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
                   _SidebarItem(
                     key: const ValueKey('sidebar-syncplay'),
                     icon: Icons.groups_rounded,
-                    label: l10n.watchParties,
+                    label: watchTogetherNavLabel(l10n),
                     baseColor: nextMainSidebarColor(),
                     showLabel: _showLabels,
                     onPressed: () {

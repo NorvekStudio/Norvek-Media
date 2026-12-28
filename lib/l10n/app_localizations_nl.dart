@@ -10,7 +10,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -25,13 +25,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get animeMarkerMangaCanon => 'Manga Canon';
 
   @override
-  String get animeMarkerSubbed => 'Subbed';
+  String get animeMarkerSubbed => 'Ondertiteld';
 
   @override
-  String get animeMarkerDubbed => 'Dubbed';
+  String get animeMarkerDubbed => 'Nagesynchroniseerd';
 
   @override
-  String get animeMarkerSubbedAndDubbed => 'Subbed/Dubbed';
+  String get animeMarkerSubbedAndDubbed => 'Ondertiteld/Nagesynchroniseerd';
 
   @override
   String get animeMarkerSubbedShort => 'Sub';
@@ -58,7 +58,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get signIn => 'Inloggen';
 
   @override
-  String get signingIn => 'Signing in...';
+  String get signingIn => 'Inloggen…';
 
   @override
   String get empty => 'Leeg';
@@ -86,21 +86,21 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get quickConnectScanHint =>
-      'Or scan this with a phone that\'s signed in to your server';
+      'Of scan dit met een telefoon die is ingelogd op je server';
 
   @override
   String get quickConnectTapOrScanHint =>
-      'Tap to approve in your browser, or scan this with another device';
+      'Tik om goed te keuren in je browser, of scan dit met een ander apparaat';
 
   @override
-  String get timesUpTitle => 'Time\'s up';
+  String get timesUpTitle => 'De tijd is om';
 
   @override
-  String get timesUpMessage => 'This account isn\'t available right now.';
+  String get timesUpMessage => 'Dit account is momenteel niet beschikbaar.';
 
   @override
   String timesUpMessageNamed(String name) {
-    return '$name\'s account isn\'t available right now.';
+    return 'Het account van $name is momenteel niet beschikbaar.';
   }
 
   @override
@@ -108,25 +108,25 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: 'Back in $minutes minutes',
-      one: 'Back in 1 minute',
+      other: 'Over $minutes minuten weer beschikbaar',
+      one: 'Over 1 minuut weer beschikbaar',
     );
     return '$_temp0';
   }
 
   @override
   String timesUpResumesToday(String time) {
-    return 'You can use it again today at $time.';
+    return 'Je kunt het vandaag om $time weer gebruiken.';
   }
 
   @override
   String timesUpResumesTomorrow(String time) {
-    return 'You can use it again tomorrow at $time.';
+    return 'Je kunt het morgen om $time weer gebruiken.';
   }
 
   @override
   String timesUpResumesOn(String day, String time) {
-    return 'You can use it again on $day at $time.';
+    return 'Je kunt het $day om $time weer gebruiken.';
   }
 
   @override
@@ -2448,7 +2448,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Fullscreen on or off';
 
   @override
-  String get shortcutQuit => 'Quit Moonfin';
+  String get shortcutQuit => 'Quit Norvek Media';
 
   @override
   String get shortcutPlayPause => 'Play or pause';
@@ -20515,7 +20515,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get rewatchSortRecentlyWatched => 'Recently Watched';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Willekeurig';
 
   @override
   String get rewatchIncludeMovies => 'Include Movies';

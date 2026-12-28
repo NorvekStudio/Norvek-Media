@@ -74,6 +74,7 @@ import '../../ui/screens/setup/setup_wizard_gate.dart';
 import '../../ui/widgets/finished_download_dialog.dart';
 import '../../watch_party/silo_watch_party_manager.dart';
 import '../../watch_party/watch_party_rooms_service.dart';
+import '../../watch_together/plex_together_service.dart';
 
 final _getIt = GetIt.instance;
 
@@ -114,6 +115,9 @@ void resetUserScopedSingletons() {
   }
   if (_getIt.isRegistered<WatchPartyRoomsService>()) {
     _getIt<WatchPartyRoomsService>().reset();
+  }
+  if (_getIt.isRegistered<PlexTogetherService>()) {
+    unawaited(_getIt<PlexTogetherService>().onSessionChanged());
   }
 
   _registerUserScopedSingletons();

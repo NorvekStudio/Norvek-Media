@@ -10,7 +10,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -2980,7 +2980,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get playerLoadingStream => 'Loading Stream...';
+  String get playerLoadingStream => 'Caricamento Stream…';
 
   @override
   String get playerStoppingPrevious => 'Stopping previous playback...';
@@ -20564,13 +20564,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get favoriteSongsRow => 'Brani Preferiti';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'Liste IMDb';
 
   @override
   String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'Liste TMDB';
 
   @override
   String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
@@ -20583,10 +20583,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get seerrRowsTitle => 'Seerr Rows';
 
   @override
-  String get seerrRowsSubtitle => 'Configure Seerr Discovery Rows.';
+  String get seerrRowsSubtitle => 'Configura le Righe Scopri di Seerr.';
 
   @override
-  String get customRowsTitle => 'Custom Rows';
+  String get customRowsTitle => 'Righe Personalizzate';
 
   @override
   String get customRowsSubtitle =>
@@ -20622,65 +20622,66 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'Riguarda';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'Mostra Riga Da Riguardare';
 
   @override
-  String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
+  String get displayRewatchRowSubtitle =>
+      'Mostra la riga Da Riguardare nelle Sezioni Home';
 
   @override
   String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+      'Scegli l\'ordinamento degli elementi completati';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'Visti di Recente';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'Casuale';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'Includi Film';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'Mostra i film visti nella riga Da Riguardare';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'Includi Serie';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'Mostra le serie TV viste nella riga Da Riguardare';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'Includi Collezioni';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'Mostra le collezioni viste nella riga Da Riguardare';
 
   @override
-  String get homeRowKindCollections => 'Collections row';
+  String get homeRowKindCollections => 'Riga Collezioni';
 
   @override
   String homeRowKindCollectionsFrom(String server) {
-    return 'Collections row from $server';
+    return 'Riga Collezioni da $server';
   }
 
   @override
-  String get homeRowKindGenres => 'Genres row';
+  String get homeRowKindGenres => 'Riga Generi';
 
   @override
-  String get homeRowKindPlaylists => 'Playlists row';
+  String get homeRowKindPlaylists => 'Riga Playlist';
 
   @override
   String get homeRowKindAudio => 'Audio row';
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'Chiedi se continuare a guardare dopo X episodi consecutivi.';
 
   @override
   String get audioRedetectTitle => 'Re-detect & apply recommended';

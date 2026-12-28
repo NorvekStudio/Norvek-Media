@@ -10,7 +10,7 @@ class AppLocalizationsHe extends AppLocalizations {
   AppLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'Norvek Media';
 
   @override
   String get animeMarkerFiller => 'פילר';
@@ -2948,7 +2948,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get playerLoadingStream => 'Loading Stream...';
+  String get playerLoadingStream => 'טוען הזרמה...';
 
   @override
   String get playerStoppingPrevious => 'Stopping previous playback...';
@@ -20127,16 +20127,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get favoriteSongsRow => 'שירים מועדפים';
 
   @override
-  String get imdbListsTitle => 'IMDb Lists';
+  String get imdbListsTitle => 'רשימות IMDb';
 
   @override
-  String get imdbListsSubtitle => 'Sort the IMDb chart rows.';
+  String get imdbListsSubtitle => 'מיין את שורות הדירוג של IMDb.';
 
   @override
-  String get tmdbListsTitle => 'TMDB Lists';
+  String get tmdbListsTitle => 'רשימות TMDB';
 
   @override
-  String get tmdbListsSubtitle => 'Sort the TMDB chart rows.';
+  String get tmdbListsSubtitle => 'מיין את שורות הדירוג של TMDB.';
 
   @override
   String get tmdbListsNeedsKey =>
@@ -20146,10 +20146,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get seerrRowsTitle => 'Seerr Rows';
 
   @override
-  String get seerrRowsSubtitle => 'Configure Seerr Discovery Rows.';
+  String get seerrRowsSubtitle => 'הגדר את שורות הגילוי של Seerr.';
 
   @override
-  String get customRowsTitle => 'Custom Rows';
+  String get customRowsTitle => 'שורות מותאמות אישית';
 
   @override
   String get customRowsSubtitle =>
@@ -20160,7 +20160,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get mediaTypeBadgesSubtitle =>
-      'Show MOVIE / SERIES labels on external home-row cards';
+      'הצג תוויות סרט / סדרה על כרטיסיות משורות חיצוניות במסך הבית';
 
   @override
   String get refreshCustomRowsTitle => 'Refresh Custom Rows';
@@ -20185,65 +20185,64 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get rewatchRowTitle => 'Rewatch';
+  String get rewatchRowTitle => 'צפייה חוזרת';
 
   @override
-  String get displayRewatchRow => 'Display Rewatch Row';
+  String get displayRewatchRow => 'הצג שורת צפייה חוזרת';
 
   @override
   String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
 
   @override
-  String get rewatchSortDescription =>
-      'Choose sorting method for completed items';
+  String get rewatchSortDescription => 'בחר שיטת מיון לפריטים שהושלמו';
 
   @override
-  String get rewatchSortRecentlyWatched => 'Recently Watched';
+  String get rewatchSortRecentlyWatched => 'נצפו לאחרונה';
 
   @override
-  String get rewatchSortRandom => 'Random';
+  String get rewatchSortRandom => 'אקראי';
 
   @override
-  String get rewatchIncludeMovies => 'Include Movies';
+  String get rewatchIncludeMovies => 'כלול סרטים';
 
   @override
   String get rewatchIncludeMoviesSubtitle =>
-      'Show watched movies in the rewatch row';
+      'הצג סרטים שנצפו בשורת הצפייה החוזרת';
 
   @override
-  String get rewatchIncludeShows => 'Include Shows';
+  String get rewatchIncludeShows => 'כלול סדרות';
 
   @override
   String get rewatchIncludeShowsSubtitle =>
-      'Show watched TV shows in the rewatch row';
+      'הצג סדרות שנצפו בשורת הצפייה החוזרת';
 
   @override
-  String get rewatchIncludeCollections => 'Include Collections';
+  String get rewatchIncludeCollections => 'כלול אוספים';
 
   @override
   String get rewatchIncludeCollectionsSubtitle =>
-      'Show watched collections in the rewatch row';
+      'הצג אוספים שנצפו בשורת הצפייה החוזרת';
 
   @override
-  String get homeRowKindCollections => 'Collections row';
+  String get homeRowKindCollections => 'שורת אוספים';
 
   @override
   String homeRowKindCollectionsFrom(String server) {
-    return 'Collections row from $server';
+    return 'שורת אוספים מ-$server';
   }
 
   @override
-  String get homeRowKindGenres => 'Genres row';
+  String get homeRowKindGenres => 'שורת ז\'אנרים';
 
   @override
-  String get homeRowKindPlaylists => 'Playlists row';
+  String get homeRowKindPlaylists => 'שורת פלייליסטים';
 
   @override
   String get homeRowKindAudio => 'Audio row';
 
   @override
   String get stillWatchingPromptDescription =>
-      'Prompt to Continue Watching after X consecutive episodes.';
+      'שאל אם להמשיך לצפות לאחר X פרקים רצופים.';
 
   @override
   String get audioRedetectTitle => 'Re-detect & apply recommended';

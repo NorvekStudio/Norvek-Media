@@ -10,10 +10,13 @@ import 'package:moonfin/preference/user_preferences.dart';
 import 'package:moonfin/ui/screens/detail/detail_buttons.dart';
 import 'package:moonfin/util/download_utils.dart';
 import 'package:moonfin/util/platform_detection.dart';
+import 'package:server_core/server_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _IncompleteRecordings extends Mock
     implements IncompleteRecordingsService {}
+
+class _Client extends Mock implements MediaServerClient {}
 
 /// Seeds the arrangement through the layout itself, so the test follows
 /// whichever per-device preference this platform reads.
@@ -56,8 +59,7 @@ void main() {
       expect(_arrangedIds(prefs).take(2), ['seerrRequest', 'seerrRequest4k']);
     });
 
-    test('the request buttons still lead a row arranged before they existed',
-        () async {
+    test('the request buttons still lead a row arranged before they existed', () async {
       // What an existing viewer has stored, with no idea the Seerr buttons are
       // coming. Anything declared before the first placed button keeps rank -1,
       // so the new ones land at the head rather than the end.
@@ -71,23 +73,25 @@ void main() {
       );
     });
 
-    test('the trailing Seerr buttons follow the one they were declared after',
-        () async {
-      final prefs = await _prefs(order: 'goToSeries,admin');
-      final ids = _arrangedIds(prefs);
+    test(
+      'the trailing Seerr buttons follow the one they were declared after',
+      () async {
+        final prefs = await _prefs(order: 'goToSeries,admin');
+        final ids = _arrangedIds(prefs);
 
-      // Declared between goToSeries and admin, so they inherit goToSeries'
-      // place rather than jumping to either end.
-      expect(ids.sublist(ids.indexOf('goToSeries')), [
-        'goToSeries',
-        'seerrWatchlist',
-        'seerrReportIssue',
-        'seerrManage',
-        'keepAsComplete',
-        'addToMyRecordings',
-        'admin',
-      ]);
-    });
+        // Declared between goToSeries and admin, so they inherit goToSeries'
+        // place rather than jumping to either end.
+        expect(ids.sublist(ids.indexOf('goToSeries')), [
+          'goToSeries',
+          'seerrWatchlist',
+          'seerrReportIssue',
+          'seerrManage',
+          'keepAsComplete',
+          'addToMyRecordings',
+          'admin',
+        ]);
+      },
+    );
 
     test('hiding a Seerr button is honoured like any other', () async {
       final prefs = await _prefs(hidden: 'seerrWatchlist');
@@ -110,30 +114,42 @@ void main() {
       expect(DetailButton.watchWithGroup.isOffered, isFalse);
     });
 
-    test('Keep as Complete is only offered to someone who can manage Live TV', () {
-      final incomplete = _IncompleteRecordings();
-      when(() => incomplete.supported).thenReturn(true);
-      final users = UserRepository();
-      GetIt.instance
-        ..registerSingleton<IncompleteRecordingsService>(incomplete)
-        ..registerSingleton<UserRepository>(users);
+    test('watchWithGroup is offered for a signed-in Plex server', () {
+      final client = _Client();
+      when(() => client.serverType).thenReturn(ServerType.plex);
+      GetIt.instance.registerSingleton<MediaServerClient>(client);
       addTearDown(GetIt.instance.reset);
 
-      PrivateUser user({required bool canManageLiveTv}) => PrivateUser(
-        id: 'u1',
-        name: 'viewer',
-        serverId: 's1',
-        accessToken: 'token',
-        lastUsed: DateTime(2026),
-        canManageLiveTv: canManageLiveTv,
-      );
-
-      users.setCurrentUser(user(canManageLiveTv: false));
-      expect(DetailButton.keepAsComplete.isOffered, isFalse);
-
-      users.setCurrentUser(user(canManageLiveTv: true));
-      expect(DetailButton.keepAsComplete.isOffered, isTrue);
+      expect(DetailButton.watchWithGroup.isOffered, isTrue);
     });
+
+    test(
+      'Keep as Complete is only offered to someone who can manage Live TV',
+      () {
+        final incomplete = _IncompleteRecordings();
+        when(() => incomplete.supported).thenReturn(true);
+        final users = UserRepository();
+        GetIt.instance
+          ..registerSingleton<IncompleteRecordingsService>(incomplete)
+          ..registerSingleton<UserRepository>(users);
+        addTearDown(GetIt.instance.reset);
+
+        PrivateUser user({required bool canManageLiveTv}) => PrivateUser(
+          id: 'u1',
+          name: 'viewer',
+          serverId: 's1',
+          accessToken: 'token',
+          lastUsed: DateTime(2026),
+          canManageLiveTv: canManageLiveTv,
+        );
+
+        users.setCurrentUser(user(canManageLiveTv: false));
+        expect(DetailButton.keepAsComplete.isOffered, isFalse);
+
+        users.setCurrentUser(user(canManageLiveTv: true));
+        expect(DetailButton.keepAsComplete.isOffered, isTrue);
+      },
+    );
   });
 
   group('showsTvDownloadActions', () {

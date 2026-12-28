@@ -119,7 +119,10 @@ import '../../../watch_party/silo_watch_party_manager.dart';
 import '../../../l10n/current_app_localizations.dart';
 import '../../../watch_party/moonbase_watch_party_api.dart';
 import '../../../watch_party/watch_party_rooms_service.dart';
+import '../../../watch_together/plex_together_models.dart';
+import '../../../watch_together/plex_together_service.dart';
 import '../../widgets/watch_party/watch_party_home_card.dart';
+import '../watch_party/plex_watch_together_screen.dart';
 import '../watch_party/silo_watch_party_screen.dart';
 import '../watch_party/watch_together_route.dart';
 import '../syncplay/syncplay_screen.dart';
@@ -297,8 +300,10 @@ class _HomeShellState extends State<_HomeShell>
     _maybeRegisterThemeMusic();
     _viewModel.load(preserveExisting: _viewModel.rows.isNotEmpty);
     _partyRooms?.addListener(_onPartyRoomsChanged);
+    _plexTogether?.addListener(_onPartyRoomsChanged);
     _onPartyRoomsChanged();
     _partyRooms?.setHomeVisible(_isHomeRouteActive());
+    if (_isHomeRouteActive()) _plexTogether?.startPolling();
   }
 
   final WatchPartyRoomsService? _partyRooms =
@@ -306,8 +311,40 @@ class _HomeShellState extends State<_HomeShell>
       ? GetIt.instance<WatchPartyRoomsService>()
       : null;
 
+  final PlexTogetherService? _plexTogether =
+      GetIt.instance.isRegistered<PlexTogetherService>()
+      ? GetIt.instance<PlexTogetherService>()
+      : null;
+
+  bool get _plexHome =>
+      GetIt.instance.isRegistered<MediaServerClient>() &&
+      GetIt.instance<MediaServerClient>().serverType == ServerType.plex;
+
   /// The Watch Parties row leads Home while there are rooms to join.
   void _onPartyRoomsChanged() {
+    if (_plexHome) {
+      final plex = _plexTogether;
+      if (plex == null || plex.rooms.isEmpty) {
+        _viewModel.setWatchPartyRow(null);
+        return;
+      }
+      _viewModel.setWatchPartyRow(
+        HomeRow(
+          id: 'watch_parties',
+          title: 'Watch Together',
+          rowType: HomeRowType.watchParties,
+          items: [
+            for (final room in plex.rooms)
+              AggregatedItem(
+                id: 'plex-together:${room.id}',
+                serverId: '',
+                rawData: {'Name': room.title},
+              ),
+          ],
+        ),
+      );
+      return;
+    }
     final rooms = _partyRooms;
     if (rooms == null || !rooms.hasRooms) {
       _viewModel.setWatchPartyRow(null);
@@ -346,6 +383,7 @@ class _HomeShellState extends State<_HomeShell>
   @override
   void dispose() {
     _partyRooms?.removeListener(_onPartyRoomsChanged);
+    _plexTogether?.removeListener(_onPartyRoomsChanged);
     _partyRooms?.setHomeVisible(false);
     appRouter.routerDelegate.removeListener(_onRouteChanged);
     homeRefreshBus.removeListener(_onHomeRefreshRequested);
@@ -382,6 +420,7 @@ class _HomeShellState extends State<_HomeShell>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _partyRooms?.setForeground(true);
+      _plexTogether?.startPolling();
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       _partyRooms?.setForeground(false);
@@ -549,6 +588,9 @@ class _HomeShellState extends State<_HomeShell>
 
     final onHome = _isHomeRouteActive();
     _partyRooms?.setHomeVisible(onHome);
+    if (onHome) {
+      _plexTogether?.startPolling();
+    }
     if (!onHome) {
       if (_themeMusicRegistered) {
         _themeMusicService.unregisterDetailScreen(this);
@@ -577,6 +619,7 @@ class _HomeShellState extends State<_HomeShell>
   @override
   void didPopNext() {
     _partyRooms?.setHomeVisible(_isHomeRouteActive());
+    if (_isHomeRouteActive()) _plexTogether?.startPolling();
     if (!_isHomeRouteActive()) {
       _themeMusicService.fadeOutAndStop();
       return;
@@ -6065,16 +6108,39 @@ class HomeRowListState extends State<HomeRowList>
     final side = _squarePosterSide(posterSize);
     final rowHeight = side + (56 * metadataScale);
     final width = side * 1.6;
+    final plexHome =
+        GetIt.instance.isRegistered<MediaServerClient>() &&
+        GetIt.instance<MediaServerClient>().serverType == ServerType.plex;
+    final plex = plexHome && GetIt.instance.isRegistered<PlexTogetherService>()
+        ? GetIt.instance<PlexTogetherService>()
+        : null;
     final service = GetIt.instance<WatchPartyRoomsService>();
     final client = GetIt.instance<MediaServerClient>();
     final labels = client.features.supportsSyncPlay;
-    final cards = <Object?>[...service.rooms, ...service.groups, null];
+    final cards = plex != null
+        ? <Object?>[...plex.rooms, null]
+        : <Object?>[...service.rooms, ...service.groups, null];
 
     void open(Object? card) {
-      if (card is MoonbaseRoomSummary) {
+      if (card is PlexTogetherRoom) {
+        unawaited(() async {
+          try {
+            await GetIt.instance<PlexTogetherService>().joinRoom(card.id);
+            if (!context.mounted) return;
+            await openPlexWatchTogether(context, autoPlay: true);
+          } catch (error) {
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('$error')),
+            );
+          }
+        }());
+      } else if (card is MoonbaseRoomSummary) {
         unawaited(joinListedRoom(context, card));
       } else if (card is SyncPlayGroupInfo) {
         unawaited(joinSyncPlayGroup(context, card));
+      } else if (plex != null) {
+        unawaited(openPlexWatchTogether(context));
       } else if (startsSyncPlay()) {
         unawaited(
           Navigator.of(context).push(
@@ -6098,7 +6164,7 @@ class HomeRowListState extends State<HomeRowList>
 
     return _buildTitledRow(
       key: _rowContainerKey(rowIndex),
-      title: l10n.watchParties,
+      title: plex != null ? 'Watch Together' : l10n.watchParties,
       rowIndex: rowIndex,
       hasItems: true,
       height: rowHeight,
@@ -6123,7 +6189,21 @@ class HomeRowListState extends State<HomeRowList>
         onTap: (_, card) => open(card),
         itemBuilder: (ctx, card, idx, isFocused) {
           final Widget body;
-          if (card is MoonbaseRoomSummary) {
+          if (card is PlexTogetherRoom) {
+            body = WatchPartyHomeCard(
+              width: width,
+              height: side,
+              focused: isFocused,
+              focusColor: focusColor,
+              chips: [WatchPartyChip(label: 'Watch Together', accent: true)],
+              title: card.title,
+              line: [
+                if (card.host != null) card.host!.title,
+                '${card.users.length} people',
+              ].join(' · '),
+              onTap: () => open(card),
+            );
+          } else if (card is MoonbaseRoomSummary) {
             final contentId = card.selectedContentId;
             body = WatchPartyHomeCard(
               width: width,

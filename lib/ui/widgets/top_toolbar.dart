@@ -1418,10 +1418,10 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
     final showLibrariesIndividually =
         _prefs.get(UserPreferences.showLibrariesIndividually);
     final alwaysExpanded = _prefs.get(UserPreferences.navbarAlwaysExpanded);
-    final showSyncPlay =
-        !kidsMode &&
-        _prefs.get(UserPreferences.syncPlayEnabled) &&
-        _prefs.get(UserPreferences.showSyncPlayButton);
+    final showSyncPlay = showWatchTogetherNav(
+      kidsMode: kidsMode,
+      prefs: _prefs,
+    );
     final seerrPrefs = GetIt.instance<SeerrPreferences>();
     final showSeerr =
         !kidsMode &&
@@ -1590,7 +1590,7 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
                     key: const ValueKey('toolbar_syncplay'),
                     forceExpanded: alwaysExpanded,
                     icon: Icons.groups_rounded,
-                    label: l10n.watchParties,
+                    label: watchTogetherNavLabel(l10n),
                     baseColor: nextNavColor(),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(

@@ -15,6 +15,7 @@ import '../../../watch_party/silo_watch_party_manager.dart';
 import '../../navigation/deep_link_navigator.dart';
 import '../../navigation/destinations.dart';
 import '../syncplay/syncplay_screen.dart';
+import 'plex_watch_together_screen.dart';
 import 'silo_watch_party_screen.dart';
 
 /// The Watch Parties screen for the active server. Silo has its own Watch
@@ -25,9 +26,39 @@ import 'silo_watch_party_screen.dart';
 /// The widget type only depends on the server, so a route that rebuilds
 /// when a party starts or ends keeps its screen, and a join code is only
 /// used once.
-Widget watchTogetherScreen({String? joinCode}) => _hasSyncPlay
-    ? _JellyfinWatchParties(joinCode: joinCode)
-    : SiloWatchPartyScreen(joinCode: joinCode);
+Widget watchTogetherScreen({String? joinCode}) {
+  final getIt = GetIt.instance;
+  if (getIt.isRegistered<MediaServerClient>() &&
+      getIt<MediaServerClient>().serverType == ServerType.plex) {
+    return const PlexWatchTogetherScreen();
+  }
+  return _hasSyncPlay
+      ? _JellyfinWatchParties(joinCode: joinCode)
+      : SiloWatchPartyScreen(joinCode: joinCode);
+}
+
+bool get isPlexWatchTogether {
+  final getIt = GetIt.instance;
+  return getIt.isRegistered<MediaServerClient>() &&
+      getIt<MediaServerClient>().serverType == ServerType.plex;
+}
+
+String watchTogetherNavLabel(AppLocalizations l10n) =>
+    isPlexWatchTogether ? 'Watch Together' : l10n.watchParties;
+
+bool showWatchTogetherNav({
+  required bool kidsMode,
+  required UserPreferences prefs,
+}) {
+  if (kidsMode) return false;
+  final getIt = GetIt.instance;
+  if (getIt.isRegistered<MediaServerClient>() &&
+      getIt<MediaServerClient>().serverType == ServerType.plex) {
+    return true;
+  }
+  return prefs.get(UserPreferences.syncPlayEnabled) &&
+      prefs.get(UserPreferences.showSyncPlayButton);
+}
 
 bool get _hasSyncPlay {
   final getIt = GetIt.instance;

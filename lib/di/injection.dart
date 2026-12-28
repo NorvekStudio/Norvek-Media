@@ -59,7 +59,7 @@ String _clientName() {
   if (PlatformDetection.isAndroid) return 'Moonfin for Android';
   if (PlatformDetection.isIOS) return 'Moonfin for iOS';
   if (PlatformDetection.isMacOS) return 'Moonfin for macOS';
-  if (PlatformDetection.isWindows) return 'Moonfin for Windows';
+  if (PlatformDetection.isWindows) return 'Norvek Media';
   if (PlatformDetection.isLinux) return 'Moonfin for Linux';
   return 'Moonfin';
 }
