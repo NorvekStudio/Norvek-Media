@@ -311,7 +311,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String detailScreenStyleTreeDescription(String themeName) {
-    return 'Used for music, books and playlists while $themeName\'s layout is on';
+    return 'בשימוש עבור מוזיקה, ספרים ופלייליסטים כשהפריסה של $themeName פעילה';
   }
 
   @override
@@ -1923,10 +1923,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get downloadUnwatchedMovies => 'כל הסרטים שלא נצפו';
 
   @override
-  String get downloadAllItems => 'All items';
+  String get downloadAllItems => 'כל הפריטים';
 
   @override
-  String get downloadUnwatchedItems => 'All unwatched items';
+  String get downloadUnwatchedItems => 'כל הפריטים שלא נצפו';
 
   @override
   String get downloadScopeLoading => 'טוען פריטים...';
@@ -2312,7 +2312,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get unknown => 'לא ידוע';
 
   @override
-  String get unknownSize => 'Unknown Size';
+  String get unknownSize => 'גודל לא ידוע';
 
   @override
   String get unknownCodec => 'קודק לא ידוע';
@@ -2951,10 +2951,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get playerLoadingStream => 'טוען הזרמה...';
 
   @override
-  String get playerStoppingPrevious => 'Stopping previous playback...';
+  String get playerStoppingPrevious => 'עוצר את ההפעלה הקודמת...';
 
   @override
-  String get playerRestoringPosition => 'Restoring position...';
+  String get playerRestoringPosition => 'חוזר לנקודת העצירה...';
 
   @override
   String get failedToLoadRecordings => 'טעינת ההקלטות נכשלה';
@@ -12302,7 +12302,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get contextMenuRemoveFromFavorites => 'הסר מהמועדפים';
 
   @override
-  String get contextMenuGoToSeason => 'Go to Season';
+  String get contextMenuGoToSeason => 'מעבר לעונה';
 
   @override
   String get contextMenuGoToSeries => 'לך לסדרה';
@@ -16024,12 +16024,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String playlistSortPill(String sort) {
-    return 'Sort: $sort';
+    return 'מיון: $sort';
   }
 
   @override
   String playlistFilterPill(String filter) {
-    return 'Filter: $filter';
+    return 'סינון: $filter';
   }
 
   @override
@@ -17395,19 +17395,17 @@ class AppLocalizationsHe extends AppLocalizations {
   String get advancedPlaybackSubtitle => 'ניתוב נגנים, נגנים חיצוניים ו-mpv';
 
   @override
-  String get advancedPlaybackOpenInExternalPlayer => 'Open in External Player';
+  String get advancedPlaybackOpenInExternalPlayer => 'פתיחה בנגן חיצוני';
 
   @override
-  String get advancedPlaybackTranscodeHigh =>
-      'Transcode Stream: High Quality (1080p)';
+  String get advancedPlaybackTranscodeHigh => 'המרת שידור: איכות גבוהה (1080p)';
 
   @override
   String get advancedPlaybackTranscodeMedium =>
-      'Transcode Stream: Medium Quality (720p)';
+      'המרת שידור: איכות בינונית (720p)';
 
   @override
-  String get advancedPlaybackTranscodeLow =>
-      'Transcode Stream: Low Quality (480p)';
+  String get advancedPlaybackTranscodeLow => 'המרת שידור: איכות נמוכה (480p)';
 
   @override
   String get settingsAccountSubtitle =>
@@ -20140,10 +20138,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get tmdbListsNeedsKey =>
-      'TMDB API key must be configured in Moonbase settings to use this feature.';
+      'יש להגדיר מפתח API של TMDB בהגדרות Moonbase כדי להשתמש בתכונה זו.';
 
   @override
-  String get seerrRowsTitle => 'Seerr Rows';
+  String get seerrRowsTitle => 'שורות Seerr';
 
   @override
   String get seerrRowsSubtitle => 'הגדר את שורות הגילוי של Seerr.';
@@ -20153,35 +20151,35 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get customRowsSubtitle =>
-      'ADVANCED: Configure customized home rows from a variety of sources.';
+      'מתקדם: הגדרת שורות מותאמות אישית למסך הבית ממגוון מקורות.';
 
   @override
-  String get mediaTypeBadgesTitle => 'Media type badges';
+  String get mediaTypeBadgesTitle => 'תגיות סוג מדיה';
 
   @override
   String get mediaTypeBadgesSubtitle =>
       'הצג תוויות סרט / סדרה על כרטיסיות משורות חיצוניות במסך הבית';
 
   @override
-  String get refreshCustomRowsTitle => 'Refresh Custom Rows';
+  String get refreshCustomRowsTitle => 'רענון שורות מותאמות אישית';
 
   @override
   String get refreshCustomRowsSubtitle =>
-      'Force a full update of the custom row caches.';
+      'אילוץ עדכון מלא למטמון של השורות המותאמות אישית.';
 
   @override
-  String get refreshCustomRowsProgressTitle => 'Refreshing Custom Rows';
+  String get refreshCustomRowsProgressTitle => 'מרענן שורות מותאמות אישית';
 
   @override
   String get refreshCustomRowsProgressBody =>
-      'Refreshing your custom rows and updating their caches...';
+      'מרענן את השורות המותאמות אישית שלך ומעדכן את המטמון שלהן...';
 
   @override
-  String get refreshCustomRowsDone => 'Refreshed your custom rows.';
+  String get refreshCustomRowsDone => 'השורות המותאמות אישית שלך רועננו.';
 
   @override
   String refreshCustomRowsFailed(String detail) {
-    return 'Failed to refresh custom rows: $detail';
+    return 'רענון השורות המותאמות אישית נכשל: $detail';
   }
 
   @override
@@ -20191,7 +20189,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get displayRewatchRow => 'הצג שורת צפייה חוזרת';
 
   @override
-  String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
+  String get displayRewatchRowSubtitle =>
+      'הצגת שורת צפייה חוזרת במקטעי מסך הבית';
 
   @override
   String get rewatchSortDescription => 'בחר שיטת מיון לפריטים שהושלמו';
@@ -20238,16 +20237,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get homeRowKindPlaylists => 'שורת פלייליסטים';
 
   @override
-  String get homeRowKindAudio => 'Audio row';
+  String get homeRowKindAudio => 'שורת שמע';
 
   @override
   String get stillWatchingPromptDescription =>
       'שאל אם להמשיך לצפות לאחר X פרקים רצופים.';
 
   @override
-  String get audioRedetectTitle => 'Re-detect & apply recommended';
+  String get audioRedetectTitle => 'זיהוי מחדש והחלת ההגדרות המומלצות';
 
   @override
   String get audioRedetectSubtitle =>
-      'Re-run audio detection and reset to the recommended settings.';
+      'ביצוע זיהוי שמע מחדש ואיפוס להגדרות המומלצות.';
 }

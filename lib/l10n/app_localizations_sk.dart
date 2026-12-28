@@ -1962,10 +1962,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get downloadUnwatchedMovies => 'Všetky nepozreté filmy';
 
   @override
-  String get downloadAllItems => 'All items';
+  String get downloadAllItems => 'Všetky položky';
 
   @override
-  String get downloadUnwatchedItems => 'All unwatched items';
+  String get downloadUnwatchedItems => 'Všetky nepozreté položky';
 
   @override
   String get downloadScopeLoading => 'Načítavajú sa položky...';
@@ -3005,10 +3005,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get playerLoadingStream => 'Načítava sa stream...';
 
   @override
-  String get playerStoppingPrevious => 'Stopping previous playback...';
+  String get playerStoppingPrevious =>
+      'Zastavovanie predchádzajúceho prehrávania...';
 
   @override
-  String get playerRestoringPosition => 'Restoring position...';
+  String get playerRestoringPosition => 'Obnovovanie pozície...';
 
   @override
   String get failedToLoadRecordings => 'Nepodarilo sa načítať nahrávky';
@@ -20634,10 +20635,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tmdbListsNeedsKey =>
-      'TMDB API key must be configured in Moonbase settings to use this feature.';
+      'Na používanie tejto funkcie je potrebné nastaviť kľúč TMDB API v nastaveniach Moonbase.';
 
   @override
-  String get seerrRowsTitle => 'Seerr Rows';
+  String get seerrRowsTitle => 'Riadky Seerr';
 
   @override
   String get seerrRowsSubtitle => 'Nakonfigurujte riadky objavovania Seerr.';
@@ -20647,35 +20648,35 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get customRowsSubtitle =>
-      'ADVANCED: Configure customized home rows from a variety of sources.';
+      'POKROČILÉ: Nastavte si vlastné riadky domovskej obrazovky z rôznych zdrojov.';
 
   @override
-  String get mediaTypeBadgesTitle => 'Media type badges';
+  String get mediaTypeBadgesTitle => 'Štítky typu médií';
 
   @override
   String get mediaTypeBadgesSubtitle =>
       'Zobraziť štítky FILM / SERIÁL na kartách externých riadkov domovskej obrazovky';
 
   @override
-  String get refreshCustomRowsTitle => 'Refresh Custom Rows';
+  String get refreshCustomRowsTitle => 'Obnoviť vlastné riadky';
 
   @override
   String get refreshCustomRowsSubtitle =>
-      'Force a full update of the custom row caches.';
+      'Vynútiť úplnú aktualizáciu vyrovnávacej pamäte vlastných riadkov.';
 
   @override
-  String get refreshCustomRowsProgressTitle => 'Refreshing Custom Rows';
+  String get refreshCustomRowsProgressTitle => 'Obnovovanie vlastných riadkov';
 
   @override
   String get refreshCustomRowsProgressBody =>
-      'Refreshing your custom rows and updating their caches...';
+      'Obnovujú sa vlastné riadky a aktualizuje sa ich vyrovnávacia pamäť...';
 
   @override
-  String get refreshCustomRowsDone => 'Refreshed your custom rows.';
+  String get refreshCustomRowsDone => 'Vlastné riadky boli obnovené.';
 
   @override
   String refreshCustomRowsFailed(String detail) {
-    return 'Failed to refresh custom rows: $detail';
+    return 'Nepodarilo sa obnoviť vlastné riadky: $detail';
   }
 
   @override
@@ -20685,7 +20686,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get displayRewatchRow => 'Zobraziť riadok Pozrieť znova';
 
   @override
-  String get displayRewatchRowSubtitle => 'Show Rewatch row in Home Sections';
+  String get displayRewatchRowSubtitle =>
+      'Zobraziť riadok Pozrieť znova v sekciách domovskej obrazovky';
 
   @override
   String get rewatchSortDescription =>
@@ -20733,16 +20735,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get homeRowKindPlaylists => 'Riadok playlistov';
 
   @override
-  String get homeRowKindAudio => 'Audio row';
+  String get homeRowKindAudio => 'Zvukový riadok';
 
   @override
   String get stillWatchingPromptDescription =>
       'Zobraziť výzvu na pokračovanie v pozeraní po X po sebe idúcich epizódach.';
 
   @override
-  String get audioRedetectTitle => 'Re-detect & apply recommended';
+  String get audioRedetectTitle => 'Znova rozpoznať a použiť odporúčané';
 
   @override
   String get audioRedetectSubtitle =>
-      'Re-run audio detection and reset to the recommended settings.';
+      'Znova spustiť rozpoznávanie zvuku a obnoviť odporúčané nastavenia.';
 }

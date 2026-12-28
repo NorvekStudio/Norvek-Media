@@ -5,9 +5,18 @@ This file records the Norvek changes on top of Moonfin 3.2.0.
 
 ## 3.2.0 — 2026-12-28
 
-Commit: `e3fb2c18d`  
 Author: QuirkyCarlos  
 Source: https://github.com/NorvekStudio/Moonfin-Core
+
+### Upstream sync
+
+- Merged 95 newer commits from [Moonfin-Client/Moonfin-Core](https://github.com/Moonfin-Client/Moonfin-Core) `main`.
+- Kept the Norvek Media rebrand and Plex Watch Together on top of those updates.
+- Regenerated localization files so the new Moonfin translations and the Norvek Media name both stay in the app.
+
+### Norvek changes
+
+Commit: `e3fb2c18d`
 
 ### Added
 
