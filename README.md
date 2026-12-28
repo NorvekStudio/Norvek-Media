@@ -1,9 +1,7 @@
-<h1 align="center">Norvek Media</h1>
-<h3 align="center">Windows media client for Plex, based on Moonfin</h3>
-
 <p align="center">
-  <img src="assets/icons/app_icon.png" width="128" alt="Norvek Media icon" />
+  <img src="assets/images/logo_and_text.png" width="420" alt="Norvek Media" />
 </p>
+<h3 align="center">Windows media client for Plex, based on Moonfin</h3>
 
 [![License](https://img.shields.io/github/license/NorvekStudio/Norvek-Media.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/NorvekStudio/Norvek-Media)](https://github.com/NorvekStudio/Norvek-Media/releases)
