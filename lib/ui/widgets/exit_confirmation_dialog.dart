@@ -104,10 +104,11 @@ class _ExitConfirmationContentState extends State<_ExitConfirmationContent> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.exit_to_app_rounded,
-              size: 40,
-              color: AppColorScheme.accent,
+            Image.asset(
+              'assets/images/logo_and_text.png',
+              height: 56,
+              filterQuality: FilterQuality.high,
+              semanticLabel: 'Norvek Media',
             ),
             const SizedBox(height: 24),
             Text(

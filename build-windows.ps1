@@ -317,6 +317,7 @@ DisableProgramGroupPage=yes
 OutputDir=$OutputDir
 OutputBaseFilename=$InstallerBaseName
 SetupIconFile=$IconPath
+UninstallDisplayIcon={app}\app_icon.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -336,8 +337,8 @@ Name: "desktopicon"; Description: "Create a desktop icon"; GroupDescription: "Ad
 Source: "$ReleaseDir\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\app_icon.ico"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\app_icon.ico"; Tasks: desktopicon
 
 [Registry]
 Root: HKCU; Subkey: "Software\Classes\moonfin"; Flags: dontcreatekey uninsdeletekey
@@ -397,6 +398,12 @@ try {
 
   Copy-VcpkgRuntimeDlls -VcpkgRoot $env:VCPKG_ROOT -ReleaseDir $releaseDir -Triplet $vcpkgTriplet
   Copy-VcRuntimeDlls -ReleaseDir $releaseDir -Architecture $Architecture
+
+  $iconPath = Join-Path $repoRoot "windows\runner\resources\app_icon.ico"
+  if (-not (Test-Path $iconPath)) {
+    throw "Missing app icon: $iconPath"
+  }
+  Copy-Item -Path $iconPath -Destination (Join-Path $releaseDir "app_icon.ico") -Force
 
   if ($Store) {
     $rootMsix = Join-Path $repoRoot "$storePackageBaseName.msix"

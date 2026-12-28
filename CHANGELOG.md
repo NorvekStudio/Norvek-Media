@@ -13,6 +13,8 @@ Source: https://github.com/NorvekStudio/Norvek-Media
 - Remaining in-app Moonfin labels changed to Norvek Media, including the close prompt.
 - About and update links now point at NorvekStudio/Norvek-Media.
 - Windows launch no longer restores fullscreen, so minimise and maximise stay available.
+- The exit confirmation now shows the Norvek Media logo and name.
+- The Windows installer desktop and Start Menu shortcuts use the new Norvek Media icon.
 - GitHub Windows builds look for the Norvek Media installer names.
 
 ## 3.2.0 — 2026-12-28
