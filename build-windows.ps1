@@ -363,9 +363,13 @@ if ($Architecture -eq 'arm64') {
 } else {
   $installerBaseName = "Norvek-Media_Windows_v$appVersion"
 }
-# Named outside Moonfin_* so the release job doesn't attach it, since an
-# unsigned MSIX only installs through the Store.
-$storePackageBaseName = $installerBaseName -replace '^Moonfin_', 'MoonfinStore_'
+# Named outside the GitHub installer so the release job doesn't attach it,
+# since an unsigned MSIX only installs through the Store.
+if ($Architecture -eq 'arm64') {
+  $storePackageBaseName = "Norvek-Media_Store_WindowsARM64_v$appVersion"
+} else {
+  $storePackageBaseName = "Norvek-Media_Store_Windows_v$appVersion"
+}
 $distributionChannel = if ($Store) { 'msstore' } else { 'windows' }
 
 Push-Location $repoRoot

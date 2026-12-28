@@ -91,6 +91,7 @@ app.*.map.json
 /Moonfin-Setup-x64.exe
 /Moonfin_Windows_v*.exe
 /Norvek-Media_Windows_v*.exe
+/Norvek-Media_Store_Windows*_v*.msix
 /MoonfinStore_Windows*_v*.msix
 
 # Android APK artifacts
