@@ -243,7 +243,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin versie $version';
+    return 'Norvek Media versie $version';
   }
 
   @override
@@ -296,7 +296,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get secureStorageUnavailableMessage =>
-      'Moonfin heeft geen toegang tot uw systeemsleutel. Inloggen kan doorgaan, maar veilige tokenopslag is mogelijk niet beschikbaar totdat de sleutel wordt ontgrendeld.';
+      'Norvek Media heeft geen toegang tot uw systeemsleutel. Inloggen kan doorgaan, maar veilige tokenopslag is mogelijk niet beschikbaar totdat de sleutel wordt ontgrendeld.';
 
   @override
   String get ok => 'OK';
@@ -309,7 +309,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get detailScreenStyleSubtitle =>
-      'Klassiek is de oorspronkelijke gecentreerde Moonfin-lay-out. Modern is een responsieve, filmische lay-out.';
+      'Klassiek is de oorspronkelijke gecentreerde Norvek Media-lay-out. Modern is een responsieve, filmische lay-out.';
 
   @override
   String detailScreenStyleTreeDescription(String themeName) {
@@ -588,10 +588,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Gebruik het lokale bibliotheekalgoritme van Moonfin Recommends of de online gelijkeniswaarden van TMDb. Let op: online aanbevelingen vereisen Seerr-integratie.';
+      'Gebruik het lokale bibliotheekalgoritme van Norvek Recommends of de online gelijkeniswaarden van TMDb. Let op: online aanbevelingen vereisen Seerr-integratie.';
 
   @override
-  String get recommendationSystemMoonfin => 'Aanbeveling Moonfin';
+  String get recommendationSystemMoonfin => 'Aanbeveling Norvek Media';
 
   @override
   String get recommendationSystemJellyfin => 'Aanbevolen door server';
@@ -608,7 +608,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recommendationsApplyParentalRatingCapSubtitle =>
-      'Beperk suggesties van Moonfin Recommends op basis van de leeftijdsclassificatie van de betreffende media';
+      'Beperk suggesties van Norvek Recommends op basis van de leeftijdsclassificatie van de betreffende media';
 
   @override
   String get interfaceStyle => 'Interfacestijl';
@@ -658,7 +658,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin wordt gesloten om het symbool te wijzigen. Open de app opnieuw via het nieuwe symbool.';
+      'Norvek Media wordt gesloten om het symbool te wijzigen. Open de app opnieuw via het nieuwe symbool.';
 
   @override
   String get interfaceStyleAutomatic => 'Automatisch';
@@ -674,7 +674,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'De gedetecteerde lay-out overschrijven als dit apparaat onjuist wordt gelezen. Start Moonfin opnieuw op om de wijzigingen door te voeren.';
+      'De gedetecteerde lay-out overschrijven als dit apparaat onjuist wordt gelezen. Start Norvek Media opnieuw op om de wijzigingen door te voeren.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automatisch';
@@ -759,14 +759,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get customThemeSubtitle =>
-      'Aangepaste thema\'s veranderen visuele elementen in heel Moonfin. Kies een van deze opties die bij uw stijl past.';
+      'Aangepaste thema\'s veranderen visuele elementen in heel Norvek Media. Kies een van deze opties die bij uw stijl past.';
 
   @override
   String get keyboardStyle => 'Toetsenbordstijl';
 
   @override
   String get keyboardStyleDescription =>
-      'Systeemeigen gebruikt het eigen toetsenbord van je tv. Klassiek is het originele Moonfin-toetsenbord. Glas is een matglazen paneel met grotere toetsen. Vastgezet vult de onderkant van het scherm en laat boven de toetsen zien wat je typt.';
+      'Systeemeigen gebruikt het eigen toetsenbord van je tv. Klassiek is het originele Norvek Media-toetsenbord. Glas is een matglazen paneel met grotere toetsen. Vastgezet vult de onderkant van het scherm en laat boven de toetsen zien wat je typt.';
 
   @override
   String get keyboardStyleNative => 'Systeemeigen';
@@ -800,10 +800,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Laat een aangesloten gamecontroller de focus verplaatsen en items selecteren';
 
   @override
-  String get themeMoonfin => 'Moonfin';
+  String get themeMoonfin => 'Norvek Media';
 
   @override
-  String get themeMoonfinSubtitle => 'De originele, schone Moonfin-standaard.';
+  String get themeMoonfinSubtitle =>
+      'De originele, schone Norvek Media-standaard.';
 
   @override
   String get themeNeonPulse => 'Neonpuls';
@@ -900,7 +901,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get exitApp => 'Moonfin verlaten?';
+  String get exitApp => 'Norvek Media verlaten?';
 
   @override
   String get exitAppConfirmation => 'Weet u zeker dat u wilt afsluiten?';
@@ -2119,7 +2120,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shuffleAllMusic => 'Alle muziek willekeurig afspelen';
 
   @override
-  String get carSignInPrompt => 'Meld u aan bij Moonfin op uw telefoon';
+  String get carSignInPrompt => 'Meld u aan bij Norvek Media op uw telefoon';
 
   @override
   String get carServerUnreachable => 'Kan uw server niet bereiken';
@@ -2449,7 +2450,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Volledig scherm aan of uit';
 
   @override
-  String get shortcutQuit => 'Moonfin afsluiten';
+  String get shortcutQuit => 'Norvek Media afsluiten';
 
   @override
   String get shortcutPlayPause => 'Afspelen of pauzeren';
@@ -2624,7 +2625,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get bookReadingUnavailableMessage =>
-      'Open dit in Moonfin op een telefoon, tablet of computer om het te lezen. Luisterboeken worden hier nog wel afgespeeld.';
+      'Open dit in Norvek Media op een telefoon, tablet of computer om het te lezen. Luisterboeken worden hier nog wel afgespeeld.';
 
   @override
   String formatCannotRenderInApp(String extension) {
@@ -3496,7 +3497,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get loadingAnimationDescription =>
-      'Pas de laadanimaties aan die in heel Moonfin worden gebruikt';
+      'Pas de laadanimaties aan die in heel Norvek Media worden gebruikt';
 
   @override
   String get loadingAnimationConfiguration => 'Instellingen voor laadanimatie';
@@ -3505,7 +3506,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get loadingAnimationImage => 'Afbeelding';
 
   @override
-  String get loadingAnimationImageMoonfinLogo => 'Moonfin-logo';
+  String get loadingAnimationImageMoonfinLogo => 'Norvek Media-logo';
 
   @override
   String get loadingAnimationImageSpinner => 'Spinner';
@@ -3517,7 +3518,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get loadingAnimationImageMoonPhases => 'Maanfasen';
 
   @override
-  String get loadingAnimationImageMoonfinPhases => 'Moonfin-fasen';
+  String get loadingAnimationImageMoonfinPhases => 'Norvek Media-fasen';
 
   @override
   String get loadingAnimationImageNeonfinPhases => 'Neonfin-fasen';
@@ -4687,7 +4688,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notSetMpvConf =>
-      'Niet ingesteld. Moonfin zal een standaard mpv.conf proberen in app/data-mappen.';
+      'Niet ingesteld. Norvek Media zal een standaard mpv.conf proberen in app/data-mappen.';
 
   @override
   String get selectMpvConf => 'Selecteer mpv.conf';
@@ -4989,7 +4990,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android laat Moonfin alleen toe in de folders die door Moonfin gemaakt zijn. Dit apparaat heeft geen verwijderbare opslag. Zet \'opslaan naar downloadmap\' aan om de downloads op te slaan op een plek waar Moonfin bij kan.';
+      'Android laat Norvek Media alleen toe in de folders die door Norvek Media gemaakt zijn. Dit apparaat heeft geen verwijderbare opslag. Zet \'opslaan naar downloadmap\' aan om de downloads op te slaan op een plek waar Norvek Media bij kan.';
 
   @override
   String get saveToDownloadsFolder => 'Opslaan in de map Downloads';
@@ -5321,7 +5322,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get libraryVisibilityDescription =>
-      'Schakel de zichtbaarheid van de startpagina per bibliotheek in. Start Moonfin opnieuw op zodat de wijzigingen van kracht worden.';
+      'Schakel de zichtbaarheid van de startpagina per bibliotheek in. Start Norvek Media opnieuw op zodat de wijzigingen van kracht worden.';
 
   @override
   String get showInNavigation => 'Toon in navigatie';
@@ -5392,7 +5393,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toon de bovenste helft van de eerste rij langs de onderkant van de mediabalk';
 
   @override
-  String get mediaBarModeMoonfin => 'Moonfin';
+  String get mediaBarModeMoonfin => 'Norvek Media';
 
   @override
   String get mediaBarModeMakd => 'MakD';
@@ -5818,11 +5819,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sleepAfterIdleDescriptionAndroid =>
-      'Sluit Moonfin na deze tijd zonder knopdruk, zodat de screensaver en slaaptimer van je tv het kunnen overnemen. Alles wat gepauzeerd is, wordt eerst gestopt zodat het hervatpunt behouden blijft.';
+      'Sluit Norvek Media na deze tijd zonder knopdruk, zodat de screensaver en slaaptimer van je tv het kunnen overnemen. Alles wat gepauzeerd is, wordt eerst gestopt zodat het hervatpunt behouden blijft.';
 
   @override
   String get sleepAfterIdleDescriptionAppleTv =>
-      'Geef het scherm na deze tijd zonder knopdruk terug aan de eigen screensaver en sluimerstand van je Apple TV. Moonfin blijft open, dus je gaat precies verder waar je gebleven was.';
+      'Geef het scherm na deze tijd zonder knopdruk terug aan de eigen screensaver en sluimerstand van je Apple TV. Norvek Media blijft open, dus je gaat precies verder waar je gebleven was.';
 
   @override
   String get maxAgeRating => 'Maximale leeftijdsclassificatie';
@@ -5867,7 +5868,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get screensaverBackdropBlack => 'Zwart';
 
   @override
-  String get screensaverBackdropMoonfin => 'Moonfin';
+  String get screensaverBackdropMoonfin => 'Norvek Media';
 
   @override
   String get screensaverBackdropCalm => 'Rustig';
@@ -5882,7 +5883,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get screensaverAdditionalComponent => 'Extra onderdeel';
 
   @override
-  String get screensaverComponentMoonfinLogo => 'Moonfin-logo';
+  String get screensaverComponentMoonfinLogo => 'Norvek Media-logo';
 
   @override
   String get screensaverComponentRunner => 'Hardloper';
@@ -6402,7 +6403,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sourceCode => 'Broncode';
 
   @override
-  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+  String get sourceCodeUrl => 'https://github.com/NorvekStudio/Norvek-Media';
 
   @override
   String get checkForUpdatesNow => 'Controleer nu op updates';
@@ -6630,7 +6631,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cancelRequest4k => 'Verwijder de 4K-vraag';
 
   @override
-  String get playInMoonfin => 'Speel in Moonfin';
+  String get playInMoonfin => 'Speel in Norvek Media';
 
   @override
   String get requestedByLabel => 'Aangevraagd door';
@@ -6697,7 +6698,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get itemNotFoundInLibrary =>
-      'Item niet gevonden in uw Moonfin-bibliotheek';
+      'Item niet gevonden in uw Norvek Media-bibliotheek';
 
   @override
   String get errorSearchingLibrary => 'Fout bij zoeken in bibliotheek';
@@ -8811,7 +8812,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get adminServerRebootMessage =>
-      'Het opnieuw opstarten van de server wordt uitgevoerd. Start Moonfin opnieuw op';
+      'Het opnieuw opstarten van de server wordt uitgevoerd. Start Norvek Media opnieuw op';
 
   @override
   String get adminActiveSessions => 'Actieve sessies';
@@ -12762,7 +12763,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsLibraryVisibilitySubtitle =>
-      'Schakel de zichtbaarheid van de startpagina per bibliotheek in. Start Moonfin opnieuw op zodat de wijzigingen van kracht worden.';
+      'Schakel de zichtbaarheid van de startpagina per bibliotheek in. Start Norvek Media opnieuw op zodat de wijzigingen van kracht worden.';
 
   @override
   String get settingsMediaBarAndLocalPreviews =>
@@ -12885,7 +12886,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsJoinTheDiscord => 'Sluit je aan bij de Discord';
 
   @override
-  String get settingsSupportMoonfin => 'Steun Moonfin';
+  String get settingsSupportMoonfin => 'Steun Norvek Media';
 
   @override
   String get settingsSupportMoonfinSubtitle =>
@@ -12906,14 +12907,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsPrivacyPolicySubtitle =>
-      'Hoe Moonfin met uw gegevens omgaat';
+      'Hoe Norvek Media met uw gegevens omgaat';
 
   @override
   String get settingsCheckForUpdates => 'Controleer op updates';
 
   @override
   String get settingsCheckForUpdatesSubtitle =>
-      'Kijk voor de nieuwste Moonfin-release';
+      'Kijk voor de nieuwste Norvek Media-release';
 
   @override
   String get settingsBoth => 'Beide';
@@ -13455,7 +13456,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get themeEditorSubtitle =>
-      'Open de Moonfin Thema-editor in uw browser';
+      'Open de Norvek Media Thema-editor in uw browser';
 
   @override
   String get homeScreen => 'Startscherm';
@@ -13678,10 +13679,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sinceYouWatchedSourceDescription =>
-      'Kies de aanbevelingsbron (Moonfin-aanbevelingen met een eigen lokaal algoritme, serveraanbevelingen van je mediaserver of de vergelijkbaarheidsstatistieken van TMDb. Let op: online aanbevelingen vereisen Seerr-integratie).';
+      'Kies de aanbevelingsbron (Norvek Media-aanbevelingen met een eigen lokaal algoritme, serveraanbevelingen van je mediaserver of de vergelijkbaarheidsstatistieken van TMDb. Let op: online aanbevelingen vereisen Seerr-integratie).';
 
   @override
-  String get sinceYouWatchedSourceLocal => 'Aanbeveling Moonfin';
+  String get sinceYouWatchedSourceLocal => 'Aanbeveling Norvek Media';
 
   @override
   String get sinceYouWatchedSourceServer => 'Aanbevolen door server';
@@ -13993,7 +13994,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hdrToneMappingDescription =>
-      'Stel dit in op de piekhelderheid van je scherm. HDR10-titels die helderder zijn gemasterd, worden in Moonfin naar deze waarde getonemapt in plaats van door het scherm. Vereist tvOS of macOS 26. Dolby Vision en HDR10+ worden zoals gewoonlijk afgespeeld. Op Apple TV wordt Dolby Atmos in Dolby Digital Plus als gewone surround afgespeeld.';
+      'Stel dit in op de piekhelderheid van je scherm. HDR10-titels die helderder zijn gemasterd, worden in Norvek Media naar deze waarde getonemapt in plaats van door het scherm. Vereist tvOS of macOS 26. Dolby Vision en HDR10+ worden zoals gewoonlijk afgespeeld. Op Apple TV wordt Dolby Atmos in Dolby Digital Plus als gewone surround afgespeeld.';
 
   @override
   String get binauralHeadphones => 'Binaurale audio voor koptelefoons';
@@ -14041,7 +14042,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cadenceTipSlowdownHint =>
-      'Of schakel 24 fps vloeiend op een 60 Hz-tv in bij Moonfin onder Afspelen > Kwaliteit & decodering.';
+      'Of schakel 24 fps vloeiend op een 60 Hz-tv in bij Norvek Media onder Afspelen > Kwaliteit & decodering.';
 
   @override
   String get useExternalPlayer => 'Use external player';
@@ -14125,7 +14126,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get webDiagnostics => 'Webdiagnostiek';
 
   @override
-  String get webDiagnosticsTitle => 'Moonfin-webdiagnostiek';
+  String get webDiagnosticsTitle => 'Norvek Media-webdiagnostiek';
 
   @override
   String get webDiagnosticsIntro =>
@@ -14141,11 +14142,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin heeft gedetecteerd dat een HTTPS-pagina een HTTP-server-URL probeert aan te roepen. Browsers blokkeren dit verzoek voordat het uw server bereikt.';
+      'Norvek Media heeft gedetecteerd dat een HTTPS-pagina een HTTP-server-URL probeert aan te roepen. Browsers blokkeren dit verzoek voordat het uw server bereikt.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin heeft een verzoekfout op browserniveau gedetecteerd die meestal wordt veroorzaakt door ontbrekende CORS- of preflight-headers op de mediaserver.';
+      'Norvek Media heeft een verzoekfout op browserniveau gedetecteerd die meestal wordt veroorzaakt door ontbrekende CORS- of preflight-headers op de mediaserver.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -14193,7 +14194,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Oplossing: bied uw mediaserver of proxy-eindpunt via HTTPS aan, of laad Moonfin alleen via HTTP op vertrouwde lokale netwerken.';
+      'Oplossing: bied uw mediaserver of proxy-eindpunt via HTTPS aan, of laad Norvek Media alleen via HTTP op vertrouwde lokale netwerken.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -14511,7 +14512,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get watchPartyPasteHint =>
-      'Je kunt hier ook een uitnodigingslink plakken. Op een telefoon opent de link Moonfin direct in de Watch Party.';
+      'Je kunt hier ook een uitnodigingslink plakken. Op een telefoon opent de link Norvek Media direct in de Watch Party.';
 
   @override
   String watchPartyWatchingCount(int count) {
@@ -14566,7 +14567,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get watchPartyInviteHint =>
-      'Plak de link in een willekeurige chat. Deze opent een pagina op deze server met de knop \'Openen in Moonfin\'.';
+      'Plak de link in een willekeurige chat. Deze opent een pagina op deze server met de knop \'Openen in Norvek Media\'.';
 
   @override
   String get watchPartySendInvite => 'Stuur de uitnodiging';
@@ -16378,7 +16379,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller is de moderne GPU-renderer van Flutter voor vloeiendere animaties en minder haperingen. Op sommige tv-boxen en oudere GPU\'s kan dit glitches of zwarte video veroorzaken; zet het dan Uit. Automatisch kiest de beste standaardinstelling voor uw apparaat. Start Moonfin opnieuw op om de wijziging toe te passen.';
+      'Impeller is de moderne GPU-renderer van Flutter voor vloeiendere animaties en minder haperingen. Op sommige tv-boxen en oudere GPU\'s kan dit glitches of zwarte video veroorzaken; zet het dan Uit. Automatisch kiest de beste standaardinstelling voor uw apparaat. Start Norvek Media opnieuw op om de wijziging toe te passen.';
 
   @override
   String get impellerAuto => 'Automatisch';
@@ -16394,7 +16395,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get impellerRestartMessage =>
-      'Moonfin moet opnieuw worden opgestart om de rendering-engine te wijzigen. Sluit de app nu en open hem daarna opnieuw om de wijziging toe te passen.';
+      'Norvek Media moet opnieuw worden opgestart om de rendering-engine te wijzigen. Sluit de app nu en open hem daarna opnieuw om de wijziging toe te passen.';
 
   @override
   String get impellerCloseNow => 'App nu sluiten';
@@ -17114,7 +17115,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get setupMoonbaseHint =>
-      'Een gratis serverplug-in die meer van Moonfin ontgrendelt';
+      'Een gratis serverplug-in die meer van Norvek Media ontgrendelt';
 
   @override
   String get setupMoonbaseIntro =>
@@ -17271,7 +17272,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get autoDownloadTranscodedForegroundNote =>
-      'Getranscodeerde kwaliteiten worden alleen gedownload zolang Moonfin open is. Originele kwaliteit wordt ook op de achtergrond gedownload.';
+      'Getranscodeerde kwaliteiten worden alleen gedownload zolang Norvek Media open is. Originele kwaliteit wordt ook op de achtergrond gedownload.';
 
   @override
   String get autoDownloadTranscodedRunningNote =>
@@ -17279,7 +17280,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get autoDownloadForegroundOnly =>
-      'Downloadt alleen zolang Moonfin open is';
+      'Downloadt alleen zolang Norvek Media open is';
 
   @override
   String get autoDownloadQualityTitle =>
@@ -17303,7 +17304,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get smartDownloadsEnableDescription =>
-      'Zodra je op een apparaat een aflevering hebt afgekeken, downloadt Moonfin de volgende. Afleveringen die Moonfin downloadt, worden na het bekijken verwijderd.';
+      'Zodra je op een apparaat een aflevering hebt afgekeken, downloadt Norvek Media de volgende. Afleveringen die Norvek Media downloadt, worden na het bekijken verwijderd.';
 
   @override
   String get smartDownloadsKeepReady => 'Aantal te bewaren afleveringen';
@@ -17391,15 +17392,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get autoDownloadBackgroundRefreshSubtitle =>
-      'Laat het systeem regelmatig controleren op nieuwe afleveringen terwijl Moonfin is gesloten';
+      'Laat het systeem regelmatig controleren op nieuwe afleveringen terwijl Norvek Media is gesloten';
 
   @override
   String get autoDownloadBackgroundRefreshDenied =>
-      'Ververs op achtergrond is uitgeschakeld voor Moonfin. Schakel dit in bij de iOS-instellingen.';
+      'Ververs op achtergrond is uitgeschakeld voor Norvek Media. Schakel dit in bij de iOS-instellingen.';
 
   @override
   String get autoDownloadBackgroundRestrictedAndroid =>
-      'Achtergrondgebruik is voor Moonfin beperkt in de Android-instellingen.';
+      'Achtergrondgebruik is voor Norvek Media beperkt in de Android-instellingen.';
 
   @override
   String get autoDownloadCheckNow => 'Nu controleren';
@@ -17609,13 +17610,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get topShelfDescription =>
-      'Wat het Apple TV-beginscherm boven het Moonfin-icoon toont wanneer dit is geselecteerd. Deze instelling blijft op dit apparaat bewaard.';
+      'Wat het Apple TV-beginscherm boven het Norvek Media-icoon toont wanneer dit is geselecteerd. Deze instelling blijft op dit apparaat bewaard.';
 
   @override
   String get topShelfLatestMedia => 'Nieuwste media';
 
   @override
-  String get topShelfAppBanner => 'Moonfin-banner';
+  String get topShelfAppBanner => 'Norvek Media-banner';
 
   @override
   String get keepVideoClearOfDynamicIsland =>
@@ -18519,7 +18520,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String siloNativeOfferMessage(String serverName, String address) {
-    return 'Dit adres is de Jellyfin-compatibele service van $serverName. Moonfin kan rechtstreeks met Silo verbinden via $address, met de eigen functies van Silo.';
+    return 'Dit adres is de Jellyfin-compatibele service van $serverName. Norvek Media kan rechtstreeks met Silo verbinden via $address, met de eigen functies van Silo.';
   }
 
   @override
@@ -18530,11 +18531,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get siloAppUpdateRequired =>
-      'Deze Silo-server vereist een nieuwere versie van Moonfin. Werk Moonfin bij om deze te gebruiken.';
+      'Deze Silo-server vereist een nieuwere versie van Norvek Media. Werk Norvek Media bij om deze te gebruiken.';
 
   @override
   String get siloServerUpdateRequired =>
-      'Deze Silo-server is te oud voor deze versie van Moonfin. Werk Silo bij om deze te gebruiken.';
+      'Deze Silo-server is te oud voor deze versie van Norvek Media. Werk Silo bij om deze te gebruiken.';
 
   @override
   String get siloTooManyAttempts =>
@@ -18582,7 +18583,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get siloPlaybackUpdateRequired =>
-      'Deze Silo-server vereist een nieuwere versie van Moonfin om af te spelen.';
+      'Deze Silo-server vereist een nieuwere versie van Norvek Media om af te spelen.';
 
   @override
   String get siloPlaybackEndedOnServer =>
@@ -18677,7 +18678,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rommUnlinkNote =>
-      'Als je het account ontkoppelt, gebruikt Moonfin je RomM-sleutel niet meer. De sleutel blijft in RomM staan totdat je deze daar bij je API-tokens verwijdert.';
+      'Als je het account ontkoppelt, gebruikt Norvek Media je RomM-sleutel niet meer. De sleutel blijft in RomM staan totdat je deze daar bij je API-tokens verwijdert.';
 
   @override
   String get rommUnlink => 'Ontkoppelen';
@@ -18691,7 +18692,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rommUnreachable =>
-      'Moonfin kan RomM niet bereiken. Probeer het zo opnieuw.';
+      'Norvek Media kan RomM niet bereiken. Probeer het zo opnieuw.';
 
   @override
   String get rommNotAvailable => 'Deze server heeft geen RomM-bibliotheek.';
@@ -19092,7 +19093,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get calendarProblemNeedsSeerr =>
-      'Een beheerder moet in Moonfin inloggen bij Seerr voordat de kalender kan worden geladen.';
+      'Een beheerder moet in Norvek Media inloggen bij Seerr voordat de kalender kan worden geladen.';
 
   @override
   String get calendarProblemNotConfigured =>
@@ -19628,10 +19629,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toon de mediabediening van het systeem wanneer je op een ander apparaat kijkt';
 
   @override
-  String get remoteActivityWatching => 'Kijken op Moonfin';
+  String get remoteActivityWatching => 'Kijken op Norvek Media';
 
   @override
-  String get remoteActivityListening => 'Luisteren op Moonfin';
+  String get remoteActivityListening => 'Luisteren op Norvek Media';
 
   @override
   String get clickpadSeeking => 'Spoelen met clickpad toestaan';

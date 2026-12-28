@@ -59,7 +59,6 @@ import 'platform/web_runtime_config.dart';
 import 'preference/preference_constants.dart';
 import 'preference/user_preferences.dart';
 import 'preview/preview_mode.dart';
-import 'util/fullscreen_helper.dart';
 import 'util/window_geometry.dart';
 import 'util/http_overrides_stub.dart'
     if (dart.library.io) 'util/http_overrides_io.dart';
@@ -240,9 +239,14 @@ Future<void> _restoreWindowGeometry() async {
   final h = prefs.get(UserPreferences.windowHeight);
   final x = prefs.get(UserPreferences.windowX);
   final y = prefs.get(UserPreferences.windowY);
-  final startFullscreen = prefs.get(UserPreferences.windowFullscreen);
-  final startMaximized =
-      prefs.get(UserPreferences.windowMaximized) && !startFullscreen;
+  // Fullscreen removes the Windows minimise and maximise buttons. A saved
+  // fullscreen flag then reopened the app covering the screen with no way
+  // back to a normal window, so launch restores the last windowed or
+  // maximised size and clears that flag.
+  if (prefs.get(UserPreferences.windowFullscreen)) {
+    unawaited(prefs.set(UserPreferences.windowFullscreen, false));
+  }
+  final startMaximized = prefs.get(UserPreferences.windowMaximized);
 
   const minW = 800.0;
   const minH = 500.0;
@@ -270,16 +274,6 @@ Future<void> _restoreWindowGeometry() async {
     await windowManager.show();
     await windowManager.focus();
   });
-
-  // Fullscreen resizes the window, and doing that before the engine has drawn
-  // leaves it laid out at the old size with the rest of the window black. The
-  // timer this replaces was standing in for the first frame, which is a race
-  // on a cold start.
-  if (startFullscreen) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(FullscreenHelper.setFullscreen(true));
-    });
-  }
 }
 
 /// Usable areas of the attached displays, or an empty list when they cannot be

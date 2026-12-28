@@ -50,7 +50,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.sourceCodeUrl),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url: 'https://github.com/NorvekStudio/Moonfin-Core',
+                  url: 'https://github.com/NorvekStudio/Norvek-Media',
                   title: l10n.sourceCode,
                 ),
               ),
@@ -60,7 +60,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 subtitle: Text(l10n.settingsReportAnIssueSubtitle),
                 onTap: () => showQrOrLaunch(
                   context,
-                  url: 'https://github.com/NorvekStudio/Moonfin-Core/issues',
+                  url: 'https://github.com/NorvekStudio/Norvek-Media/issues',
                   title: l10n.settingsReportAnIssue,
                 ),
               ),
@@ -122,7 +122,7 @@ class _AboutCategoryScreen extends StatelessWidget {
                 onTap: () => showQrOrLaunch(
                   context,
                   url:
-                      'https://github.com/NorvekStudio/Moonfin-Core/blob/main/LICENSE',
+                      'https://github.com/NorvekStudio/Norvek-Media/blob/main/LICENSE',
                   title: l10n.settingsLicenses,
                 ),
               ),

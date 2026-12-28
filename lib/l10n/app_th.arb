@@ -82,7 +82,7 @@
     "@selectServer": {
         "description": "Button to navigate back to server selection"
     },
-    "appVersionFooter": "Moonfin เวอร์ชั่น {version}",
+    "appVersionFooter": "Norvek Media เวอร์ชั่น {version}",
     "@appVersionFooter": {
         "description": "App version shown in footer",
         "placeholders": {
@@ -156,7 +156,7 @@
     "@secureStorageUnavailable": {
         "description": "Dialog title when system keyring is inaccessible"
     },
-    "secureStorageUnavailableMessage": "Moonfin ไม่สามารถเข้าถึงพวงกุญแจระบบของคุณได้ การเข้าสู่ระบบสามารถดำเนินการต่อได้ แต่พื้นที่เก็บข้อมูลโทเค็นที่ปลอดภัยอาจไม่พร้อมใช้งานจนกว่าจะปลดล็อคพวงกุญแจ",
+    "secureStorageUnavailableMessage": "Norvek Media ไม่สามารถเข้าถึงพวงกุญแจระบบของคุณได้ การเข้าสู่ระบบสามารถดำเนินการต่อได้ แต่พื้นที่เก็บข้อมูลโทเค็นที่ปลอดภัยอาจไม่พร้อมใช้งานจนกว่าจะปลดล็อคพวงกุญแจ",
     "@secureStorageUnavailableMessage": {
         "description": "Explanation when secure storage is not available"
     },
@@ -168,15 +168,15 @@
     "@settingsAppearanceTheme": {
         "description": "Title for the theme selection screen and theme settings entry"
     },
-    "settingsAppearanceThemeSubtitle": "สลับระหว่าง Moonfin และ Neon Pulse โดยไม่ต้องรีสตาร์ทแอป",
+    "settingsAppearanceThemeSubtitle": "สลับระหว่าง Norvek Media และ Neon Pulse โดยไม่ต้องรีสตาร์ทแอป",
     "@settingsAppearanceThemeSubtitle": {
         "description": "Subtitle for the theme selection screen and theme settings entry"
     },
-    "themeMoonfin": "Moonfin",
+    "themeMoonfin": "Norvek Media",
     "@themeMoonfin": {
         "description": "Display name for the Moonfin theme"
     },
-    "themeMoonfinSubtitle": "ปัจจุบัน Moonfin ดูสิ พวกคุณทุกคนต้องหลงรัก",
+    "themeMoonfinSubtitle": "ปัจจุบัน Norvek Media ดูสิ พวกคุณทุกคนต้องหลงรัก",
     "@themeMoonfinSubtitle": {
         "description": "Preview description for the Moonfin theme"
     },
@@ -249,7 +249,7 @@
             }
         }
     },
-    "exitApp": "ออกจาก Moonfin?",
+    "exitApp": "ออกจาก Norvek Media?",
     "@exitApp": {
         "description": "Title of exit confirmation dialog"
     },
@@ -3080,7 +3080,7 @@
     "@customMpvConfPath": {
         "description": "Setting for custom mpv.conf path"
     },
-    "notSetMpvConf": "ไม่ได้ตั้งค่า Moonfin จะลองใช้ค่าเริ่มต้น mpv.conf ในโฟลเดอร์ app/data",
+    "notSetMpvConf": "ไม่ได้ตั้งค่า Norvek Media จะลองใช้ค่าเริ่มต้น mpv.conf ในโฟลเดอร์ app/data",
     "@notSetMpvConf": {
         "description": "Description when no custom mpv.conf is set"
     },
@@ -3475,7 +3475,7 @@
     "@libraryVisibility": {
         "description": "Section title for library visibility"
     },
-    "libraryVisibilityDescription": "สลับการเปิดเผยหน้าแรกต่อห้องสมุด รีสตาร์ท Moonfin เพื่อให้การเปลี่ยนแปลงมีผล",
+    "libraryVisibilityDescription": "สลับการเปิดเผยหน้าแรกต่อห้องสมุด รีสตาร์ท Norvek Media เพื่อให้การเปลี่ยนแปลงมีผล",
     "@libraryVisibilityDescription": {
         "description": "Explanation shown on the library visibility settings screen"
     },
@@ -3520,11 +3520,11 @@
     "@mediaBarMode": {
         "description": "Setting for choosing media bar style"
     },
-    "mediaBarModeDescription": "เลือกระหว่าง Moonfin, MakD หรือปิดแถบสื่อ",
+    "mediaBarModeDescription": "เลือกระหว่าง Norvek Media, MakD หรือปิดแถบสื่อ",
     "@mediaBarModeDescription": {
         "description": "Description for media bar style setting"
     },
-    "mediaBarModeMoonfin": "Moonfin",
+    "mediaBarModeMoonfin": "Norvek Media",
     "@mediaBarModeMoonfin": {
         "description": "Media bar style option: Moonfin"
     },
@@ -4084,7 +4084,7 @@
     "@sourceCode": {
         "description": "Link to source code"
     },
-    "sourceCodeUrl": "https://github.com/Moonfin-Client/Moonfin-Core",
+    "sourceCodeUrl": "https://github.com/NorvekStudio/Norvek-Media",
     "@sourceCodeUrl": {
         "description": "Displayed source code repository URL"
     },
@@ -4252,7 +4252,7 @@
     "@cancelRequest": {
         "description": "Button/dialog title to cancel a media request"
     },
-    "playInMoonfin": "เล่นใน Moonfin",
+    "playInMoonfin": "เล่นใน Norvek Media",
     "@playInMoonfin": {
         "description": "Button to play available media in Moonfin"
     },
@@ -4306,7 +4306,7 @@
     "@keep": {
         "description": "Button to keep/dismiss a cancel dialog"
     },
-    "itemNotFoundInLibrary": "ไม่พบรายการในไลบรารี Moonfin ของคุณ",
+    "itemNotFoundInLibrary": "ไม่พบรายการในไลบรารี Norvek Media ของคุณ",
     "@itemNotFoundInLibrary": {
         "description": "Snackbar when Seerr item cannot be found in Jellyfin"
     },
@@ -4610,7 +4610,7 @@
         }
     },
     "adminServerRebootInProgress": "เซิร์ฟเวอร์กำลังรีบูต",
-    "adminServerRebootMessage": "เซิร์ฟเวอร์กำลังรีบูต โปรดรีสตาร์ท Moonfin",
+    "adminServerRebootMessage": "เซิร์ฟเวอร์กำลังรีบูต โปรดรีสตาร์ท Norvek Media",
     "adminActiveSessions": "เซสชันที่ใช้งานอยู่",
     "adminSessionsLoadFailed": "โหลดเซสชั่นไม่สำเร็จ",
     "adminNoActiveSessions": "ไม่มีเซสชันที่ใช้งานอยู่",
@@ -6498,7 +6498,7 @@
     "settingsShowGenresButtonInNavigation": "แสดงปุ่มประเภทในแถบนำทาง",
     "settingsShowFavoritesButtonInNavigation": "แสดงปุ่มรายการโปรดในแถบนำทาง",
     "settingsShowLibrariesButtonInNavigation": "แสดงปุ่มไลบรารีในแถบนำทาง",
-    "settingsLibraryVisibilitySubtitle": "สลับการเปิดเผยหน้าแรกต่อห้องสมุด รีสตาร์ท Moonfin เพื่อให้การเปลี่ยนแปลงมีผล",
+    "settingsLibraryVisibilitySubtitle": "สลับการเปิดเผยหน้าแรกต่อห้องสมุด รีสตาร์ท Norvek Media เพื่อให้การเปลี่ยนแปลงมีผล",
     "settingsMediaBarAndLocalPreviews": "แถบสื่อและการแสดงตัวอย่างในท้องถิ่น",
     "settingsVisualOverlays": "ภาพซ้อนทับ",
     "settingsSeasonalSurprise": "ความประหลาดใจตามฤดูกาล",
@@ -6517,14 +6517,14 @@
     "settingsJoinDiscord": "เข้าร่วม Discord",
     "settingsJoinDiscordSubtitle": "พูดคุยกับชุมชน",
     "settingsJoinTheDiscord": "เข้าร่วม Discord",
-    "settingsSupportMoonfin": "สนับสนุน Moonfin",
+    "settingsSupportMoonfin": "สนับสนุน Norvek Media",
     "settingsLegal": "ถูกกฎหมาย",
     "settingsLicenses": "ใบอนุญาต",
     "settingsOpenSourceLicenseNotices": "ประกาศเกี่ยวกับใบอนุญาตโอเพ่นซอร์ส",
     "settingsPrivacyPolicy": "นโยบายความเป็นส่วนตัว",
-    "settingsPrivacyPolicySubtitle": "Moonfin จัดการข้อมูลของคุณอย่างไร",
+    "settingsPrivacyPolicySubtitle": "Norvek Media จัดการข้อมูลของคุณอย่างไร",
     "settingsCheckForUpdates": "ตรวจสอบการอัปเดต",
-    "settingsCheckForUpdatesSubtitle": "ตรวจสอบ Moonfin รุ่นล่าสุด",
+    "settingsCheckForUpdatesSubtitle": "ตรวจสอบ Norvek Media รุ่นล่าสุด",
     "settingsPoweredByFlutter": "ขับเคลื่อนโดยกระพือ",
     "settingsLicenseNoticesCount": "{count, plural, one {ประกาศลิขสิทธิ์ # รายการ} other {ประกาศลิขสิทธิ์ # รายการ}}",
     "@settingsLicenseNoticesCount": {
@@ -6994,7 +6994,7 @@
         }
     },
     "savedThemesTitle": "ธีมที่บันทึกไว้",
-    "savedThemesDescription": "ธีมเหล่านี้เป็นธีมที่ดาวน์โหลดจากปลั๊กอิน Moonfin สำหรับเซิร์ฟเวอร์ปัจจุบัน การลบจะลบเฉพาะสำเนาในเครื่องนี้เท่านั้น",
+    "savedThemesDescription": "ธีมเหล่านี้เป็นธีมที่ดาวน์โหลดจากปลั๊กอิน Norvek Media สำหรับเซิร์ฟเวอร์ปัจจุบัน การลบจะลบเฉพาะสำเนาในเครื่องนี้เท่านั้น",
     "savedThemesEmpty": "ไม่พบธีมที่บันทึกไว้สำหรับเซิร์ฟเวอร์นี้",
     "savedThemesCurrentThemeId": "{themeId} • ใช้งานอยู่ในปัจจุบัน",
     "@savedThemesCurrentThemeId": {
@@ -7008,7 +7008,7 @@
     "savedThemesDeleteTooltip": "ลบธีมที่บันทึกไว้",
     "savedThemesManageSubtitle": "จัดการธีมปลั๊กอินที่ดาวน์โหลดบนอุปกรณ์นี้",
     "themeEditor": "ตัวแก้ไขธีม",
-    "themeEditorSubtitle": "เปิด Moonfin Theme Editor ในเบราว์เซอร์ของคุณ",
+    "themeEditorSubtitle": "เปิด Norvek Media Theme Editor ในเบราว์เซอร์ของคุณ",
     "homeScreen": "หน้าจอหลัก",
     "bottomBar": "แถบด้านล่าง",
     "homeRowsStyleClassic": "คลาสสิค",
@@ -7057,12 +7057,12 @@
     "preferSdhSubtitles": "ชอบคำบรรยาย SDH",
     "preferSdhSubtitlesSubtitle": "จัดลำดับความสำคัญของแทร็กคำบรรยาย SDH/CC เมื่อเลือกอัตโนมัติ",
     "webDiagnostics": "การวินิจฉัยเว็บ",
-    "webDiagnosticsTitle": "Moonfin การวินิจฉัยเว็บ",
+    "webDiagnosticsTitle": "Norvek Media การวินิจฉัยเว็บ",
     "webDiagnosticsIntro": "ใช้หน้านี้เพื่อวินิจฉัยปัญหาการเชื่อมต่อเบราว์เซอร์ (CORS, เนื้อหาผสม และการตั้งค่าการค้นพบ)",
     "webDiagnosticsDetectedMixedContentFailure": "ตรวจพบความล้มเหลวของเนื้อหาผสม",
     "webDiagnosticsDetectedCorsPreflightFailure": "ตรวจพบความล้มเหลวของ CORS/Preflight",
-    "webDiagnosticsMixedContentFailureBody": "Moonfin ตรวจพบหน้า HTTPS ที่พยายามเรียก URL ของเซิร์ฟเวอร์ HTTP เบราว์เซอร์บล็อกคำขอนี้ก่อนที่จะเข้าถึงเซิร์ฟเวอร์ของคุณ",
-    "webDiagnosticsCorsFailureBody": "Moonfin ตรวจพบความล้มเหลวของคำขอระดับเบราว์เซอร์ซึ่งโดยทั่วไปมีสาเหตุมาจาก CORS หรือส่วนหัว preflight บนเซิร์ฟเวอร์สื่อหายไป",
+    "webDiagnosticsMixedContentFailureBody": "Norvek Media ตรวจพบหน้า HTTPS ที่พยายามเรียก URL ของเซิร์ฟเวอร์ HTTP เบราว์เซอร์บล็อกคำขอนี้ก่อนที่จะเข้าถึงเซิร์ฟเวอร์ของคุณ",
+    "webDiagnosticsCorsFailureBody": "Norvek Media ตรวจพบความล้มเหลวของคำขอระดับเบราว์เซอร์ซึ่งโดยทั่วไปมีสาเหตุมาจาก CORS หรือส่วนหัว preflight บนเซิร์ฟเวอร์สื่อหายไป",
     "webDiagnosticsTargetUrl": "URL เป้าหมาย: {url}",
     "@webDiagnosticsTargetUrl": {
         "description": "Target URL shown in diagnostics summary",
@@ -7092,7 +7092,7 @@
     "notConfigured": "ไม่ได้กำหนดค่า",
     "webDiagnosticsMixedContent": "เนื้อหาผสม",
     "webDiagnosticsMixedContentDetected": "หน้านี้โหลดผ่าน HTTPS แต่ URL ที่กำหนดค่าอย่างน้อยหนึ่งรายการเป็น HTTP เบราว์เซอร์บล็อกหน้า HTTPS ไม่ให้เรียก HTTP API",
-    "webDiagnosticsMixedContentFix": "แก้ไข: ให้บริการเซิร์ฟเวอร์สื่อหรือจุดสิ้นสุดพร็อกซีของคุณผ่าน HTTPS หรือโหลด Moonfin ผ่าน HTTP บนเครือข่ายท้องถิ่นที่เชื่อถือได้เท่านั้น",
+    "webDiagnosticsMixedContentFix": "แก้ไข: ให้บริการเซิร์ฟเวอร์สื่อหรือจุดสิ้นสุดพร็อกซีของคุณผ่าน HTTPS หรือโหลด Norvek Media ผ่าน HTTP บนเครือข่ายท้องถิ่นที่เชื่อถือได้เท่านั้น",
     "webDiagnosticsNoMixedContentDetected": "ไม่พบการกำหนดค่าเนื้อหาผสมที่ชัดเจนจากการตั้งค่ารันไทม์ปัจจุบัน",
     "webDiagnosticsCorsChecklist": "รายการตรวจสอบ CORS",
     "webDiagnosticsCorsChecklistItem1": "• อนุญาตต้นกำเนิดเบราว์เซอร์ใน Access-Control-Allow-Origin",
@@ -7288,7 +7288,7 @@
     "@detailScreenStyle": {
         "description": "Label for the media detail screen layout style setting"
     },
-    "detailScreenStyleSubtitle": "คลาสสิกคือเลย์เอาต์ Moonfin ดั้งเดิมที่จัดกึ่งกลาง โมเดิร์นคือเลย์เอาต์แนวภาพยนตร์ที่ปรับตามขนาดหน้าจอ",
+    "detailScreenStyleSubtitle": "คลาสสิกคือเลย์เอาต์ Norvek Media ดั้งเดิมที่จัดกึ่งกลาง โมเดิร์นคือเลย์เอาต์แนวภาพยนตร์ที่ปรับตามขนาดหน้าจอ",
     "@detailScreenStyleSubtitle": {
         "description": "Explanation under the detail screen style setting"
     },
@@ -7320,11 +7320,11 @@
     "@recommendationSystem": {
         "description": "Label for the Recommendation System setting"
     },
-    "recommendationSystemSubtitle": "ใช้อัลกอริทึม Moonfin แนะนำ ที่ทำงานกับคลังสื่อในเครื่อง หรือใช้ค่าความคล้ายคลึงออนไลน์ของ TMDb หมายเหตุ: การแนะนำแบบออนไลน์ต้องเชื่อมต่อกับ Seerr",
+    "recommendationSystemSubtitle": "ใช้อัลกอริทึม Norvek Media แนะนำ ที่ทำงานกับคลังสื่อในเครื่อง หรือใช้ค่าความคล้ายคลึงออนไลน์ของ TMDb หมายเหตุ: การแนะนำแบบออนไลน์ต้องเชื่อมต่อกับ Seerr",
     "@recommendationSystemSubtitle": {
         "description": "Explanation under the recommendation system setting"
     },
-    "recommendationSystemMoonfin": "Moonfin แนะนำ",
+    "recommendationSystemMoonfin": "Norvek Media แนะนำ",
     "@recommendationSystemMoonfin": {
         "description": "Recommendation system option: Moonfin Recommends"
     },
@@ -7336,7 +7336,7 @@
     "@recommendationsApplyParentalRatingCap": {
         "description": "Label for the toggle that controls whether similar suggestions are capped by target media parental rating"
     },
-    "recommendationsApplyParentalRatingCapSubtitle": "จำกัดคำแนะนำของ Moonfin แนะนำ ตามเรตผู้ปกครองของสื่อเป้าหมาย",
+    "recommendationsApplyParentalRatingCapSubtitle": "จำกัดคำแนะนำของ Norvek Media แนะนำ ตามเรตผู้ปกครองของสื่อเป้าหมาย",
     "@recommendationsApplyParentalRatingCapSubtitle": {
         "description": "Explanation under the parental rating cap setting toggle"
     },
@@ -7384,7 +7384,7 @@
     "@customThemeTitle": {
         "description": "Title for the custom theme settings section"
     },
-    "customThemeSubtitle": "ธีมกำหนดเองจะเปลี่ยนองค์ประกอบภาพทั่วทั้ง Moonfin เลือกหนึ่งตัวเลือกให้เข้ากับสไตล์ของคุณ",
+    "customThemeSubtitle": "ธีมกำหนดเองจะเปลี่ยนองค์ประกอบภาพทั่วทั้ง Norvek Media เลือกหนึ่งตัวเลือกให้เข้ากับสไตล์ของคุณ",
     "@customThemeSubtitle": {
         "description": "Description under custom themes section"
     },
@@ -7557,7 +7557,7 @@
     "@shuffleAllMusic": {
         "description": "Car browse action that shuffles the whole music library"
     },
-    "carSignInPrompt": "ลงชื่อเข้าใช้ Moonfin บนโทรศัพท์ของคุณ",
+    "carSignInPrompt": "ลงชื่อเข้าใช้ Norvek Media บนโทรศัพท์ของคุณ",
     "@carSignInPrompt": {
         "description": "Shown in the car when no account is signed in"
     },
@@ -8897,7 +8897,7 @@
     "@impellerRendering": {
         "description": "Title of the setting that selects the Flutter rendering engine (Impeller vs. legacy)."
     },
-    "impellerRenderingSubtitle": "Impeller คือตัวเรนเดอร์ GPU สมัยใหม่ของ Flutter ที่ให้ภาพเคลื่อนไหวลื่นไหลและกระตุกน้อยลง บนกล่องทีวีบางรุ่นและ GPU รุ่นเก่าอาจทำให้ภาพผิดเพี้ยนหรือวิดีโอเป็นสีดำ หากพบปัญหาให้ปิดไว้ อัตโนมัติจะเลือกค่าที่ดีที่สุดสำหรับอุปกรณ์ของคุณ รีสตาร์ท Moonfin เพื่อใช้งาน",
+    "impellerRenderingSubtitle": "Impeller คือตัวเรนเดอร์ GPU สมัยใหม่ของ Flutter ที่ให้ภาพเคลื่อนไหวลื่นไหลและกระตุกน้อยลง บนกล่องทีวีบางรุ่นและ GPU รุ่นเก่าอาจทำให้ภาพผิดเพี้ยนหรือวิดีโอเป็นสีดำ หากพบปัญหาให้ปิดไว้ อัตโนมัติจะเลือกค่าที่ดีที่สุดสำหรับอุปกรณ์ของคุณ รีสตาร์ท Norvek Media เพื่อใช้งาน",
     "@impellerRenderingSubtitle": {
         "description": "Explanatory description under the rendering engine setting."
     },
@@ -8908,7 +8908,7 @@
     "@impellerRestartTitle": {
         "description": "Title of the dialog shown after changing the rendering engine."
     },
-    "impellerRestartMessage": "Moonfin ต้องรีสตาร์ทเพื่อเปลี่ยนเอนจินการเรนเดอร์ ปิดแอปตอนนี้ แล้วเปิดใหม่เพื่อใช้งาน",
+    "impellerRestartMessage": "Norvek Media ต้องรีสตาร์ทเพื่อเปลี่ยนเอนจินการเรนเดอร์ ปิดแอปตอนนี้ แล้วเปิดใหม่เพื่อใช้งาน",
     "@impellerRestartMessage": {
         "description": "Body of the dialog shown after changing the rendering engine."
     },
@@ -9065,7 +9065,7 @@
     "@screensaverBackdropBlack": {
         "description": "Screensaver backdrop: Black"
     },
-    "screensaverBackdropMoonfin": "Moonfin",
+    "screensaverBackdropMoonfin": "Norvek Media",
     "@screensaverBackdropMoonfin": {
         "description": "Screensaver backdrop: Moonfin"
     },
@@ -9419,7 +9419,7 @@
     "@keyboardStyleGlass": {
         "description": "Keyboard style option: a frosted glass panel with larger keys"
     },
-    "sinceYouWatchedSourceLocal": "Moonfin แนะนำ",
+    "sinceYouWatchedSourceLocal": "Norvek Media แนะนำ",
     "sinceYouWatchedSourceOnline": "ความคล้ายคลึงจาก TMDb",
     "calendarSettingsView": "ดู",
     "@calendarSettingsView": {
@@ -10061,7 +10061,7 @@
     "@appIconStarlight": {
         "description": "Name of an app icon with a white logo under a navy night sky with stars"
     },
-    "appIconAndroidCloses": "Moonfin จะปิดตัวลงเพื่อเปลี่ยนไอคอน จากนั้นเปิดแอปอีกครั้งผ่านไอคอนใหม่.",
+    "appIconAndroidCloses": "Norvek Media จะปิดตัวลงเพื่อเปลี่ยนไอคอน จากนั้นเปิดแอปอีกครั้งผ่านไอคอนใหม่.",
     "@appIconAndroidCloses": {
         "description": "Shown on Android before the app icon changes, because Android closes the app to switch its launcher icon"
     },
@@ -10069,7 +10069,7 @@
     "@interfaceLayout": {
         "description": "Setting to override which UI layout the app uses"
     },
-    "interfaceLayoutSubtitle": "กำหนดเลย์เอาต์เองหากตรวจพบเลย์เอาต์ของอุปกรณ์นี้ไม่ถูกต้อง รีสตาร์ต Moonfin เพื่อให้การเปลี่ยนแปลงมีผล.",
+    "interfaceLayoutSubtitle": "กำหนดเลย์เอาต์เองหากตรวจพบเลย์เอาต์ของอุปกรณ์นี้ไม่ถูกต้อง รีสตาร์ต Norvek Media เพื่อให้การเปลี่ยนแปลงมีผล.",
     "@interfaceLayoutSubtitle": {
         "description": "Subtitle for the interface layout setting"
     },
@@ -10125,7 +10125,7 @@
     "@keyboardStyle": {
         "description": "Label for the setting that picks how the on-screen keyboard looks, or whether the TV's own keyboard is used"
     },
-    "keyboardStyleDescription": "ของระบบจะใช้แป้นพิมพ์ของทีวีคุณเอง คลาสสิกคือแป้นพิมพ์ดั้งเดิมของ Moonfin กระจกเป็นแผงกระจกฝ้าที่มีปุ่มขนาดใหญ่ขึ้น ติดขอบล่างจะวางเต็มด้านล่างของหน้าจอและแสดงสิ่งที่พิมพ์เหนือปุ่ม.",
+    "keyboardStyleDescription": "ของระบบจะใช้แป้นพิมพ์ของทีวีคุณเอง คลาสสิกคือแป้นพิมพ์ดั้งเดิมของ Norvek Media กระจกเป็นแผงกระจกฝ้าที่มีปุ่มขนาดใหญ่ขึ้น ติดขอบล่างจะวางเต็มด้านล่างของหน้าจอและแสดงสิ่งที่พิมพ์เหนือปุ่ม.",
     "@keyboardStyleDescription": {
         "description": "Explanation under the keyboard style setting"
     },
@@ -10653,7 +10653,7 @@
     "@shortcutToggleFullscreen": {
         "description": "F11 and Alt+Enter anywhere, F in the player"
     },
-    "shortcutQuit": "ออกจาก Moonfin",
+    "shortcutQuit": "ออกจาก Norvek Media",
     "@shortcutQuit": {
         "description": "What Ctrl+Q does on desktop"
     },
@@ -10789,7 +10789,7 @@
     "@bookReadingUnavailableTitle": {
         "description": "Title of the dialog shown on Apple TV when the user tries to open a book or comic, which tvOS has no reader for"
     },
-    "bookReadingUnavailableMessage": "เปิดอ่านผ่าน Moonfin บนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ ส่วนหนังสือเสียงยังเล่นได้ที่นี่.",
+    "bookReadingUnavailableMessage": "เปิดอ่านผ่าน Norvek Media บนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ ส่วนหนังสือเสียงยังเล่นได้ที่นี่.",
     "@bookReadingUnavailableMessage": {
         "description": "Body of the dialog shown on Apple TV when the user tries to open a book or comic"
     },
@@ -11091,7 +11091,7 @@
     "@loadingAnimation": {
         "description": "Setting title for custom loading animation"
     },
-    "loadingAnimationDescription": "ปรับแต่งแอนิเมชันการโหลดที่ใช้ทั่วทั้ง Moonfin",
+    "loadingAnimationDescription": "ปรับแต่งแอนิเมชันการโหลดที่ใช้ทั่วทั้ง Norvek Media",
     "@loadingAnimationDescription": {
         "description": "Description for loading animation customization settings"
     },
@@ -11103,7 +11103,7 @@
     "@loadingAnimationImage": {
         "description": "Title for loading animation image selection"
     },
-    "loadingAnimationImageMoonfinLogo": "โลโก้ Moonfin",
+    "loadingAnimationImageMoonfinLogo": "โลโก้ Norvek Media",
     "@loadingAnimationImageMoonfinLogo": {
         "description": "Loading animation image option: Moonfin Logo"
     },
@@ -11119,7 +11119,7 @@
     "@loadingAnimationImageMoonPhases": {
         "description": "Loading animation image option: Moon Phases"
     },
-    "loadingAnimationImageMoonfinPhases": "Moonfin Phases",
+    "loadingAnimationImageMoonfinPhases": "Norvek Media Phases",
     "@loadingAnimationImageMoonfinPhases": {
         "description": "Loading animation image option: Moonfin Phases in brand gradient"
     },
@@ -11994,7 +11994,7 @@
     "@sdCard": {
         "description": "Download location option for a removable storage volume"
     },
-    "downloadLocationLimitedByAndroid": "Android อนุญาตให้ Moonfin เขียนข้อมูลลงในโฟลเดอร์ของตัวเองเท่านั้น และอุปกรณ์นี้ไม่มีพื้นที่จัดเก็บข้อมูลแบบถอดได้ เปิดใช้ \"บันทึกลงในโฟลเดอร์ดาวน์โหลด\" ด้านบนเพื่อเก็บไฟล์ดาวน์โหลดไว้ในที่ที่แอปอื่นเข้าถึงได้.",
+    "downloadLocationLimitedByAndroid": "Android อนุญาตให้ Norvek Media เขียนข้อมูลลงในโฟลเดอร์ของตัวเองเท่านั้น และอุปกรณ์นี้ไม่มีพื้นที่จัดเก็บข้อมูลแบบถอดได้ เปิดใช้ \"บันทึกลงในโฟลเดอร์ดาวน์โหลด\" ด้านบนเพื่อเก็บไฟล์ดาวน์โหลดไว้ในที่ที่แอปอื่นเข้าถึงได้.",
     "@downloadLocationLimitedByAndroid": {
         "description": "Note shown when the only download location Android allows is the default one"
     },
@@ -12437,11 +12437,11 @@
     "@sleepAfterIdle": {
         "description": "TV setting for how long without a button press before the TV's own screensaver and sleep timer take over"
     },
-    "sleepAfterIdleDescriptionAndroid": "ปิด Moonfin เมื่อไม่มีการกดปุ่มตามระยะเวลานี้ เพื่อให้ภาพพักหน้าจอและตัวตั้งเวลาปิดเครื่องของทีวีทำงานต่อ โดยรายการที่หยุดชั่วคราวจะถูกหยุดก่อนเพื่อบันทึกจุดเล่นต่อไว้.",
+    "sleepAfterIdleDescriptionAndroid": "ปิด Norvek Media เมื่อไม่มีการกดปุ่มตามระยะเวลานี้ เพื่อให้ภาพพักหน้าจอและตัวตั้งเวลาปิดเครื่องของทีวีทำงานต่อ โดยรายการที่หยุดชั่วคราวจะถูกหยุดก่อนเพื่อบันทึกจุดเล่นต่อไว้.",
     "@sleepAfterIdleDescriptionAndroid": {
         "description": "Description under the Let TV Sleep After setting on Android TV, where the app closes"
     },
-    "sleepAfterIdleDescriptionAppleTv": "หากไม่มีการกดปุ่มตามระยะเวลานี้ ระบบจะคืนหน้าจอให้กับภาพพักหน้าจอและการตั้งค่าพักเครื่องของ Apple TV โดย Moonfin จะยังเปิดอยู่ คุณจึงใช้งานต่อจากจุดที่ค้างไว้ได้ทันที.",
+    "sleepAfterIdleDescriptionAppleTv": "หากไม่มีการกดปุ่มตามระยะเวลานี้ ระบบจะคืนหน้าจอให้กับภาพพักหน้าจอและการตั้งค่าพักเครื่องของ Apple TV โดย Norvek Media จะยังเปิดอยู่ คุณจึงใช้งานต่อจากจุดที่ค้างไว้ได้ทันที.",
     "@sleepAfterIdleDescriptionAppleTv": {
         "description": "Description under the Let TV Sleep After setting on Apple TV, where the app stays open"
     },
@@ -12465,7 +12465,7 @@
     "@screensaverAdditionalComponent": {
         "description": "Setting for screensaver additional component"
     },
-    "screensaverComponentMoonfinLogo": "โลโก้ Moonfin",
+    "screensaverComponentMoonfinLogo": "โลโก้ Norvek Media",
     "@screensaverComponentMoonfinLogo": {
         "description": "Screensaver component: Moonfin Logo"
     },
@@ -14540,7 +14540,7 @@
     "displaySinceYouWatchedRows": "แสดงแถว \"เพราะคุณดู\"",
     "displaySinceYouWatchedRowsSubtitle": "แสดงและปรับแต่งแถว \"เพราะคุณดู\" ในส่วนหน้าแรก.",
     "sinceYouWatchedSource": "แหล่งที่มาของคำแนะนำ",
-    "sinceYouWatchedSourceDescription": "เลือกแหล่งที่มาของคำแนะนำ (Moonfin แนะนำซึ่งใช้อัลกอริทึมในเครื่อง, เซิร์ฟเวอร์แนะนำจากเซิร์ฟเวอร์สื่อของคุณ หรือค่าความคล้ายคลึงของ TMDb หมายเหตุ: คำแนะนำออนไลน์ต้องเชื่อมต่อกับ Seerr).",
+    "sinceYouWatchedSourceDescription": "เลือกแหล่งที่มาของคำแนะนำ (Norvek Media แนะนำซึ่งใช้อัลกอริทึมในเครื่อง, เซิร์ฟเวอร์แนะนำจากเซิร์ฟเวอร์สื่อของคุณ หรือค่าความคล้ายคลึงของ TMDb หมายเหตุ: คำแนะนำออนไลน์ต้องเชื่อมต่อกับ Seerr).",
     "sinceYouWatchedSourceServer": "แนะนำจากเซิร์ฟเวอร์",
     "sinceYouWatchedSourceType": "ประเภทแหล่งที่มา",
     "sinceYouWatchedSourceTypeDescription": "เลือกประเภทรายการที่ต้องการแนะนำ",
@@ -14615,7 +14615,7 @@
     "@hdrToneMapping": {
         "description": "Apple TV and Mac player setting that picks the screen's peak brightness so Moonfin tone maps brighter HDR10 video to it"
     },
-    "hdrToneMappingDescription": "ตั้งค่าให้ตรงกับความสว่างสูงสุดของหน้าจอ แล้ว Moonfin จะทำโทนแมปปิงให้เนื้อหา HDR10 ที่สว่างกว่านั้นแทนหน้าจอ ต้องใช้ tvOS หรือ macOS 26 ส่วน Dolby Vision และ HDR10+ จะเล่นตามปกติ บน Apple TV เสียง Dolby Atmos ใน Dolby Digital Plus จะเล่นเป็นเสียงเซอร์ราวด์ทั่วไป.",
+    "hdrToneMappingDescription": "ตั้งค่าให้ตรงกับความสว่างสูงสุดของหน้าจอ แล้ว Norvek Media จะทำโทนแมปปิงให้เนื้อหา HDR10 ที่สว่างกว่านั้นแทนหน้าจอ ต้องใช้ tvOS หรือ macOS 26 ส่วน Dolby Vision และ HDR10+ จะเล่นตามปกติ บน Apple TV เสียง Dolby Atmos ใน Dolby Digital Plus จะเล่นเป็นเสียงเซอร์ราวด์ทั่วไป.",
     "@hdrToneMappingDescription": {
         "description": "Description for the HDR tone mapping setting. HDR10, HDR10+, Dolby Vision, Dolby Atmos and Dolby Digital Plus are product names"
     },
@@ -14665,7 +14665,7 @@
     },
     "cadenceTipTitle": "เปิดใช้จับคู่อัตราเฟรม",
     "cadenceTipMessage": "วิดีโอนี้ไม่สามารถเล่นได้ลื่นไหลที่อัตรารีเฟรชปัจจุบันของทีวี บน Apple TV ให้ไปที่ การตั้งค่า > วิดีโอและเสียง > จับคู่คอนเทนต์ แล้วเปิดจับคู่อัตราเฟรม.",
-    "cadenceTipSlowdownHint": "หรือเปิด \"เล่น 24 fps ลื่นไหลบนทีวี 60 Hz\" ใน Moonfin ที่ การเล่น > คุณภาพและการถอดรหัส.",
+    "cadenceTipSlowdownHint": "หรือเปิด \"เล่น 24 fps ลื่นไหลบนทีวี 60 Hz\" ใน Norvek Media ที่ การเล่น > คุณภาพและการถอดรหัส.",
     "externalPlayerLiveTvOnly": "ทีวีสดเท่านั้น",
     "@externalPlayerLiveTvOnly": {
         "description": "Setting that limits the external player to Live TV channels"
@@ -14969,7 +14969,7 @@
     "@watchPartyRoomsEmpty": {
         "description": "Empty room list on the Watch Parties screen"
     },
-    "watchPartyPasteHint": "วางลิงก์คำเชิญที่นี่ก็ได้เช่นกัน บนโทรศัพท์ ลิงก์จะเปิด Moonfin เข้าสู่ปาร์ตี้ทันที.",
+    "watchPartyPasteHint": "วางลิงก์คำเชิญที่นี่ก็ได้เช่นกัน บนโทรศัพท์ ลิงก์จะเปิด Norvek Media เข้าสู่ปาร์ตี้ทันที.",
     "@watchPartyPasteHint": {
         "description": "Hint under the room code field on the Watch Parties screen"
     },
@@ -15035,7 +15035,7 @@
     "@watchPartyYours": {
         "description": "Title of the lobby and party controls"
     },
-    "watchPartyInviteHint": "วางในแชทใดก็ได้ ลิงก์จะเปิดหน้าเว็บของเซิร์ฟเวอร์นี้พร้อมปุ่ม \"เปิดใน Moonfin\".",
+    "watchPartyInviteHint": "วางในแชทใดก็ได้ ลิงก์จะเปิดหน้าเว็บของเซิร์ฟเวอร์นี้พร้อมปุ่ม \"เปิดใน Norvek Media\".",
     "@watchPartyInviteHint": {
         "description": "Hint under Copy invite link in the lobby"
     },
@@ -17255,7 +17255,7 @@
     "@setupMoonbaseTitle": {
         "description": "Row on the last setup wizard step that opens the Moonbase server plugin dialog"
     },
-    "setupMoonbaseHint": "ปลั๊กอินเซิร์ฟเวอร์ฟรีที่ช่วยปลดล็อกฟีเจอร์เพิ่มเติมของ Moonfin",
+    "setupMoonbaseHint": "ปลั๊กอินเซิร์ฟเวอร์ฟรีที่ช่วยปลดล็อกฟีเจอร์เพิ่มเติมของ Norvek Media",
     "@setupMoonbaseHint": {
         "description": "Line under the Moonbase row on the last setup wizard step"
     },
@@ -17430,7 +17430,7 @@
             }
         }
     },
-    "autoDownloadTranscodedForegroundNote": "คุณภาพแบบแปลงรหัสจะดาวน์โหลดได้เฉพาะขณะเปิด Moonfin เท่านั้น ส่วนคุณภาพต้นฉบับจะดาวน์โหลดในพื้นหลังได้ด้วย.",
+    "autoDownloadTranscodedForegroundNote": "คุณภาพแบบแปลงรหัสจะดาวน์โหลดได้เฉพาะขณะเปิด Norvek Media เท่านั้น ส่วนคุณภาพต้นฉบับจะดาวน์โหลดในพื้นหลังได้ด้วย.",
     "@autoDownloadTranscodedForegroundNote": {
         "description": "Shown under transcoded options when choosing the quality of an auto-download subscription"
     },
@@ -17438,7 +17438,7 @@
     "@autoDownloadTranscodedRunningNote": {
         "description": "Shown under a running transcoded download that a subscription queued"
     },
-    "autoDownloadForegroundOnly": "ดาวน์โหลดเฉพาะขณะเปิด Moonfin",
+    "autoDownloadForegroundOnly": "ดาวน์โหลดเฉพาะขณะเปิด Norvek Media",
     "@autoDownloadForegroundOnly": {
         "description": "Short note next to a followed series in a transcoded quality"
     },
@@ -17472,7 +17472,7 @@
     "@smartDownloadsEnable": {
         "description": "Switch that swaps a watched downloaded episode for the next episodes of the series"
     },
-    "smartDownloadsEnableDescription": "เมื่อคุณดูตอนใดจบในอุปกรณ์ใดก็ตาม Moonfin จะดาวน์โหลดตอนถัดไปให้ ตอนที่ระบบดาวน์โหลดไว้จะถูกลบเมื่อดูจบแล้ว.",
+    "smartDownloadsEnableDescription": "เมื่อคุณดูตอนใดจบในอุปกรณ์ใดก็ตาม Norvek Media จะดาวน์โหลดตอนถัดไปให้ ตอนที่ระบบดาวน์โหลดไว้จะถูกลบเมื่อดูจบแล้ว.",
     "@smartDownloadsEnableDescription": {
         "description": "Explains the smart downloads switch, including that watched episodes are deleted"
     },
@@ -17570,15 +17570,15 @@
     "@autoDownloadBackgroundRefresh": {
         "description": "Setting that lets the system wake the app to check for new episodes"
     },
-    "autoDownloadBackgroundRefreshSubtitle": "อนุญาตให้ระบบตรวจสอบตอนใหม่เป็นระยะขณะที่ปิด Moonfin อยู่",
+    "autoDownloadBackgroundRefreshSubtitle": "อนุญาตให้ระบบตรวจสอบตอนใหม่เป็นระยะขณะที่ปิด Norvek Media อยู่",
     "@autoDownloadBackgroundRefreshSubtitle": {
         "description": "Explains the background refresh setting"
     },
-    "autoDownloadBackgroundRefreshDenied": "การดึงข้อมูลแอปอยู่เบื้องหลังถูกปิดใช้งานสำหรับ Moonfin เปิดใช้ได้ในการตั้งค่า iOS.",
+    "autoDownloadBackgroundRefreshDenied": "การดึงข้อมูลแอปอยู่เบื้องหลังถูกปิดใช้งานสำหรับ Norvek Media เปิดใช้ได้ในการตั้งค่า iOS.",
     "@autoDownloadBackgroundRefreshDenied": {
         "description": "Shown when iOS forbids background refresh for the app"
     },
-    "autoDownloadBackgroundRestrictedAndroid": "การใช้งานในพื้นหลังของ Moonfin ถูกจำกัดในการตั้งค่า Android.",
+    "autoDownloadBackgroundRestrictedAndroid": "การใช้งานในพื้นหลังของ Norvek Media ถูกจำกัดในการตั้งค่า Android.",
     "@autoDownloadBackgroundRestrictedAndroid": {
         "description": "Shown when Android restricts the app from running in the background"
     },
@@ -17852,7 +17852,7 @@
     "@topShelf": {
         "description": "Apple TV settings label for what the tvOS home screen shows above the Moonfin icon. Top Shelf is Apple's name for that area"
     },
-    "topShelfDescription": "สิ่งที่หน้าจอโฮมของ Apple TV แสดงเหนือไอคอน Moonfin เมื่อเลือกอยู่ การตั้งค่านี้จะบันทึกไว้บนอุปกรณ์นี้เท่านั้น.",
+    "topShelfDescription": "สิ่งที่หน้าจอโฮมของ Apple TV แสดงเหนือไอคอน Norvek Media เมื่อเลือกอยู่ การตั้งค่านี้จะบันทึกไว้บนอุปกรณ์นี้เท่านั้น.",
     "@topShelfDescription": {
         "description": "Apple TV settings subtitle for the Top Shelf option"
     },
@@ -17860,7 +17860,7 @@
     "@topShelfLatestMedia": {
         "description": "Top Shelf option that shows a carousel of the newest items from the home screen's Latest rows"
     },
-    "topShelfAppBanner": "แบนเนอร์ Moonfin",
+    "topShelfAppBanner": "แบนเนอร์ Norvek Media",
     "@topShelfAppBanner": {
         "description": "Top Shelf option that shows only the static Moonfin logo banner, nothing from the library"
     },
@@ -19003,7 +19003,7 @@
     "@siloNativeOfferTitle": {
         "description": "Title of the dialog shown when the address being added is Silo's Jellyfin-compatible service and Silo's own API answers on another port of the same host"
     },
-    "siloNativeOfferMessage": "ที่อยู่นี้เป็นบริการที่รองรับ Jellyfin ของ {serverName} โดย Moonfin สามารถเชื่อมต่อกับ Silo โดยตรงได้ที่ {address} พร้อมฟีเจอร์เฉพาะของ Silo.",
+    "siloNativeOfferMessage": "ที่อยู่นี้เป็นบริการที่รองรับ Jellyfin ของ {serverName} โดย Norvek Media สามารถเชื่อมต่อกับ Silo โดยตรงได้ที่ {address} พร้อมฟีเจอร์เฉพาะของ Silo.",
     "@siloNativeOfferMessage": {
         "description": "Body of the dialog offering to add a Silo server natively instead of through its Jellyfin-compatible service",
         "placeholders": {
@@ -19023,11 +19023,11 @@
     "@siloNativeOfferKeep": {
         "description": "Button: add the address as a Jellyfin server, as entered"
     },
-    "siloAppUpdateRequired": "เซิร์ฟเวอร์ Silo นี้ต้องใช้ Moonfin เวอร์ชันใหม่กว่า. อัปเดต Moonfin เพื่อใช้งาน.",
+    "siloAppUpdateRequired": "เซิร์ฟเวอร์ Silo นี้ต้องใช้ Norvek Media เวอร์ชันใหม่กว่า. อัปเดต Norvek Media เพื่อใช้งาน.",
     "@siloAppUpdateRequired": {
         "description": "Shown when a Silo server no longer speaks the API this version of Moonfin uses (its API is newer)"
     },
-    "siloServerUpdateRequired": "เซิร์ฟเวอร์ Silo นี้เก่าเกินไปสำหรับ Moonfin เวอร์ชันนี้. อัปเดต Silo เพื่อใช้งาน.",
+    "siloServerUpdateRequired": "เซิร์ฟเวอร์ Silo นี้เก่าเกินไปสำหรับ Norvek Media เวอร์ชันนี้. อัปเดต Silo เพื่อใช้งาน.",
     "@siloServerUpdateRequired": {
         "description": "Shown when a Silo server's API is older than the one this version of Moonfin uses"
     },
@@ -19079,7 +19079,7 @@
     "@siloPlaybackUnavailable": {
         "description": "Player message: the Silo server has playback switched off for this account"
     },
-    "siloPlaybackUpdateRequired": "เซิร์ฟเวอร์ Silo นี้ต้องใช้ Moonfin เวอร์ชันใหม่กว่าจึงจะเล่นได้.",
+    "siloPlaybackUpdateRequired": "เซิร์ฟเวอร์ Silo นี้ต้องใช้ Norvek Media เวอร์ชันใหม่กว่าจึงจะเล่นได้.",
     "@siloPlaybackUpdateRequired": {
         "description": "Player message: the Silo server no longer speaks the playback protocol this version of Moonfin uses"
     },
@@ -19201,7 +19201,7 @@
     "@rommLinked": {
         "description": "Shown when the user's RomM account is linked and the server sent no user name"
     },
-    "rommUnlinkNote": "การยกเลิกการเชื่อมโยงจะทำให้ Moonfin หยุดใช้คีย์ RomM ของคุณ โดยคีย์จะยังคงอยู่ใน RomM จนกว่าคุณจะลบออกจากโทเค็น API ใน RomM.",
+    "rommUnlinkNote": "การยกเลิกการเชื่อมโยงจะทำให้ Norvek Media หยุดใช้คีย์ RomM ของคุณ โดยคีย์จะยังคงอยู่ใน RomM จนกว่าคุณจะลบออกจากโทเค็น API ใน RomM.",
     "@rommUnlinkNote": {
         "description": "Explains what Unlink does on the RomM account screen"
     },
@@ -19217,7 +19217,7 @@
     "@rommLinkDenied": {
         "description": "Error when the user declined the RomM link request"
     },
-    "rommUnreachable": "Moonfin ไม่สามารถเชื่อมต่อกับ RomM ได้ ลองอีกครั้งในอีกสักครู่.",
+    "rommUnreachable": "Norvek Media ไม่สามารถเชื่อมต่อกับ RomM ได้ ลองอีกครั้งในอีกสักครู่.",
     "@rommUnreachable": {
         "description": "Error when the server couldn't reach RomM while linking"
     },
@@ -19746,7 +19746,7 @@
     "@calendarProblemAdminsOnly": {
         "description": "Calendar message when the server admin keeps the calendar to admins"
     },
-    "calendarProblemNeedsSeerr": "ผู้ดูแลระบบต้องเข้าสู่ระบบ Seerr ใน Moonfin ก่อนจึงจะโหลดปฏิทินได้.",
+    "calendarProblemNeedsSeerr": "ผู้ดูแลระบบต้องเข้าสู่ระบบ Seerr ใน Norvek Media ก่อนจึงจะโหลดปฏิทินได้.",
     "@calendarProblemNeedsSeerr": {
         "description": "Calendar message when the server can't reach Sonarr and Radarr yet"
     },
@@ -20354,11 +20354,11 @@
     "@remoteMediaNotificationSubtitle": {
         "description": "Subtitle for the remote playback notification toggle in General settings on Android mobile"
     },
-    "remoteActivityWatching": "กำลังดูบน Moonfin",
+    "remoteActivityWatching": "กำลังดูบน Norvek Media",
     "@remoteActivityWatching": {
         "description": "Line in the Android media notification that mirrors a video another device on the same account is playing. Moonfin is the app name"
     },
-    "remoteActivityListening": "กำลังฟังบน Moonfin",
+    "remoteActivityListening": "กำลังฟังบน Norvek Media",
     "@remoteActivityListening": {
         "description": "Line in the Android media notification that mirrors music or an audiobook another device on the same account is playing. Moonfin is the app name"
     },

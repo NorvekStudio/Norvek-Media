@@ -245,7 +245,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin verzia $version';
+    return 'Norvek Media verzia $version';
   }
 
   @override
@@ -298,7 +298,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get secureStorageUnavailableMessage =>
-      'Moonfin nemá prístup k vášmu systémovému zväzku kľúčov. Prihlasovanie môže pokračovať, ale bezpečné úložisko tokenov môže byť nedostupné, kým sa kľúčenka neodomkne.';
+      'Norvek Media nemá prístup k vášmu systémovému zväzku kľúčov. Prihlasovanie môže pokračovať, ale bezpečné úložisko tokenov môže byť nedostupné, kým sa kľúčenka neodomkne.';
 
   @override
   String get ok => 'OK';
@@ -604,10 +604,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Použite algoritmus miestnej knižnice Odporúčania Moonfin, Odporúčania servera z vášho mediálneho servera alebo online metriky podobnosti TMDb. Poznámka: Online odporúčania vyžadujú integráciu so Seerr.';
+      'Použite algoritmus miestnej knižnice Odporúčania Norvek Media, Odporúčania servera z vášho mediálneho servera alebo online metriky podobnosti TMDb. Poznámka: Online odporúčania vyžadujú integráciu so Seerr.';
 
   @override
-  String get recommendationSystemMoonfin => 'Moonfin odporúča';
+  String get recommendationSystemMoonfin => 'Norvek Media odporúča';
 
   @override
   String get recommendationSystemJellyfin => 'Odporúčania servera';
@@ -624,7 +624,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get recommendationsApplyParentalRatingCapSubtitle =>
-      'Obmedziť návrhy funkcie Moonfin odporúča podľa rodičovského hodnotenia cieľového média';
+      'Obmedziť návrhy funkcie Norvek Media odporúča podľa rodičovského hodnotenia cieľového média';
 
   @override
   String get interfaceStyle => 'Štýl rozhrania';
@@ -674,7 +674,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin sa zatvorí, aby zmenil svoju ikonu. Otvorte ho znova cez novú ikonu.';
+      'Norvek Media sa zatvorí, aby zmenil svoju ikonu. Otvorte ho znova cez novú ikonu.';
 
   @override
   String get interfaceStyleAutomatic => 'Automatický';
@@ -690,7 +690,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'Prepísať rozpoznané rozloženie, ak je toto zariadenie nesprávne detegované. Aby sa zmeny prejavili, reštartujte Moonfin.';
+      'Prepísať rozpoznané rozloženie, ak je toto zariadenie nesprávne detegované. Aby sa zmeny prejavili, reštartujte Norvek Media.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automatický';
@@ -775,14 +775,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get customThemeSubtitle =>
-      'Vlastné témy menia vizuálne prvky v celej aplikácii Moonfin. Vyberte si možnosť, ktorá vyhovuje vášmu štýlu.';
+      'Vlastné témy menia vizuálne prvky v celej aplikácii Norvek Media. Vyberte si možnosť, ktorá vyhovuje vášmu štýlu.';
 
   @override
   String get keyboardStyle => 'Štýl klávesnice';
 
   @override
   String get keyboardStyleDescription =>
-      'Natívna používa vlastnú klávesnicu vášho TV. Klasická je pôvodná klávesnica Moonfin. Sklenená je matný panel s väčšími klávesmi. Uchytená vypĺňa spodnú časť obrazovky a nad klávesmi zobrazuje zadávaný text.';
+      'Natívna používa vlastnú klávesnicu vášho TV. Klasická je pôvodná klávesnica Norvek Media. Sklenená je matný panel s väčšími klávesmi. Uchytená vypĺňa spodnú časť obrazovky a nad klávesmi zobrazuje zadávaný text.';
 
   @override
   String get keyboardStyleNative => 'Natívna';
@@ -816,10 +816,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Povoliť pripojenému hernému ovládaču presúvať výber a vyberať položky';
 
   @override
-  String get themeMoonfin => 'Moonfin';
+  String get themeMoonfin => 'Norvek Media';
 
   @override
-  String get themeMoonfinSubtitle => 'Pôvodný čistý predvolený vzhľad Moonfin.';
+  String get themeMoonfinSubtitle =>
+      'Pôvodný čistý predvolený vzhľad Norvek Media.';
 
   @override
   String get themeNeonPulse => 'Neónový pulz';
@@ -915,7 +916,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get exitApp => 'Odísť z Moonfin?';
+  String get exitApp => 'Odísť z Norvek Media?';
 
   @override
   String get exitAppConfirmation => 'Naozaj chcete skončiť?';
@@ -2145,7 +2146,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get shuffleAllMusic => 'Prehrať všetku hudbu náhodne';
 
   @override
-  String get carSignInPrompt => 'Prihláste sa do Moonfin v telefóne';
+  String get carSignInPrompt => 'Prihláste sa do Norvek Media v telefóne';
 
   @override
   String get carServerUnreachable => 'Server je nedostupný';
@@ -2474,7 +2475,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get shortcutToggleFullscreen => 'Zapnúť alebo vypnúť celú obrazovku';
 
   @override
-  String get shortcutQuit => 'Ukončiť Moonfin';
+  String get shortcutQuit => 'Ukončiť Norvek Media';
 
   @override
   String get shortcutPlayPause => 'Prehrať alebo pozastaviť';
@@ -2647,7 +2648,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bookReadingUnavailableMessage =>
-      'Otvorte ju v aplikácii Moonfin v telefóne, tablete alebo počítači. Audioknihy sa tu prehrávajú aj naďalej.';
+      'Otvorte ju v aplikácii Norvek Media v telefóne, tablete alebo počítači. Audioknihy sa tu prehrávajú aj naďalej.';
 
   @override
   String formatCannotRenderInApp(String extension) {
@@ -3526,7 +3527,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get loadingAnimationDescription =>
-      'Prispôsobte si animácie načítania používané v aplikácii Moonfin';
+      'Prispôsobte si animácie načítania používané v aplikácii Norvek Media';
 
   @override
   String get loadingAnimationConfiguration => 'Konfigurácia animácie načítania';
@@ -3535,7 +3536,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get loadingAnimationImage => 'Obrázok';
 
   @override
-  String get loadingAnimationImageMoonfinLogo => 'Logo Moonfin';
+  String get loadingAnimationImageMoonfinLogo => 'Logo Norvek Media';
 
   @override
   String get loadingAnimationImageSpinner => 'Rotujúci indikátor';
@@ -3547,7 +3548,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get loadingAnimationImageMoonPhases => 'Fázy Mesiaca';
 
   @override
-  String get loadingAnimationImageMoonfinPhases => 'Fázy Moonfin';
+  String get loadingAnimationImageMoonfinPhases => 'Fázy Norvek Media';
 
   @override
   String get loadingAnimationImageNeonfinPhases => 'Fázy Neonfin';
@@ -4723,7 +4724,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get notSetMpvConf =>
-      'Nie je nastavené. Moonfin vyskúša predvolený súbor mpv.conf v priečinkoch aplikácií/údajov.';
+      'Nie je nastavené. Norvek Media vyskúša predvolený súbor mpv.conf v priečinkoch aplikácií/údajov.';
 
   @override
   String get selectMpvConf => 'Vyberte mpv.conf';
@@ -5022,7 +5023,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android umožňuje aplikácii Moonfin zapisovať len do priečinkov, ktoré vlastní, a toto zariadenie nemá žiadne vymeniteľné úložisko. Ak chcete sťahované súbory ukladať na miesto prístupné aj iným aplikáciám, zapnite vyššie možnosť Uložiť do priečinka Stiahnuté.';
+      'Android umožňuje aplikácii Norvek Media zapisovať len do priečinkov, ktoré vlastní, a toto zariadenie nemá žiadne vymeniteľné úložisko. Ak chcete sťahované súbory ukladať na miesto prístupné aj iným aplikáciám, zapnite vyššie možnosť Uložiť do priečinka Stiahnuté.';
 
   @override
   String get saveToDownloadsFolder => 'Uložiť do priečinka Stiahnuté';
@@ -5357,7 +5358,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get libraryVisibilityDescription =>
-      'Prepnúť viditeľnosť domovskej stránky podľa knižnice. Reštartujte Moonfin, aby sa zmeny prejavili.';
+      'Prepnúť viditeľnosť domovskej stránky podľa knižnice. Reštartujte Norvek Media, aby sa zmeny prejavili.';
 
   @override
   String get showInNavigation => 'Zobraziť v navigácii';
@@ -5427,7 +5428,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť hornú polovicu prvého riadka pozdĺž spodného okraja mediálneho panela';
 
   @override
-  String get mediaBarModeMoonfin => 'Moonfin';
+  String get mediaBarModeMoonfin => 'Norvek Media';
 
   @override
   String get mediaBarModeMakd => 'MakD';
@@ -5852,11 +5853,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sleepAfterIdleDescriptionAndroid =>
-      'Zavrie Moonfin po tomto čase bez stlačenia tlačidla, aby mohol prevziať kontrolu šetrič obrazovky a časovač spánku vášho TV. Pozastavené prehrávanie sa najprv zastaví, takže sa zachová bod obnovenia.';
+      'Zavrie Norvek Media po tomto čase bez stlačenia tlačidla, aby mohol prevziať kontrolu šetrič obrazovky a časovač spánku vášho TV. Pozastavené prehrávanie sa najprv zastaví, takže sa zachová bod obnovenia.';
 
   @override
   String get sleepAfterIdleDescriptionAppleTv =>
-      'Po tomto čase bez stlačenia tlačidla odovzdá obrazovku späť šetriču obrazovky a nastaveniu spánku vášho Apple TV. Moonfin zostane otvorený, takže môžete pokračovať presne tam, kde ste prestali.';
+      'Po tomto čase bez stlačenia tlačidla odovzdá obrazovku späť šetriču obrazovky a nastaveniu spánku vášho Apple TV. Norvek Media zostane otvorený, takže môžete pokračovať presne tam, kde ste prestali.';
 
   @override
   String get maxAgeRating => 'Maximálne vekové hodnotenie';
@@ -5901,7 +5902,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get screensaverBackdropBlack => 'Čierna';
 
   @override
-  String get screensaverBackdropMoonfin => 'Moonfin';
+  String get screensaverBackdropMoonfin => 'Norvek Media';
 
   @override
   String get screensaverBackdropCalm => 'Pokojné';
@@ -5916,7 +5917,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get screensaverAdditionalComponent => 'Doplnkový prvok';
 
   @override
-  String get screensaverComponentMoonfinLogo => 'Logo Moonfin';
+  String get screensaverComponentMoonfinLogo => 'Logo Norvek Media';
 
   @override
   String get screensaverComponentRunner => 'Bežec';
@@ -6440,7 +6441,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get sourceCode => 'Zdrojový kód';
 
   @override
-  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+  String get sourceCodeUrl => 'https://github.com/NorvekStudio/Norvek-Media';
 
   @override
   String get checkForUpdatesNow => 'Skontrolujte aktualizácie';
@@ -6668,7 +6669,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cancelRequest4k => 'Zrušiť žiadosť o 4K';
 
   @override
-  String get playInMoonfin => 'Hrajte v Moonfin';
+  String get playInMoonfin => 'Hrajte v Norvek Media';
 
   @override
   String get requestedByLabel => 'Žiadateľ';
@@ -6735,7 +6736,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get itemNotFoundInLibrary =>
-      'Položka sa nenašla vo vašej knižnici Moonfin';
+      'Položka sa nenašla vo vašej knižnici Norvek Media';
 
   @override
   String get errorSearchingLibrary => 'Chyba pri vyhľadávaní knižnice';
@@ -8835,7 +8836,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get adminServerRebootMessage =>
-      'Prebieha reštart servera, reštartujte prosím Moonfin';
+      'Prebieha reštart servera, reštartujte prosím Norvek Media';
 
   @override
   String get adminActiveSessions => 'Aktívne relácie';
@@ -12786,7 +12787,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsLibraryVisibilitySubtitle =>
-      'Prepnúť viditeľnosť domovskej stránky podľa knižnice. Reštartujte Moonfin, aby sa zmeny prejavili.';
+      'Prepnúť viditeľnosť domovskej stránky podľa knižnice. Reštartujte Norvek Media, aby sa zmeny prejavili.';
 
   @override
   String get settingsMediaBarAndLocalPreviews => 'Panel médií a miestne ukážky';
@@ -12910,7 +12911,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsJoinTheDiscord => 'Pripojte sa k Discordu';
 
   @override
-  String get settingsSupportMoonfin => 'Podporte Moonfina';
+  String get settingsSupportMoonfin => 'Podporte Norvek Mediaa';
 
   @override
   String get settingsSupportMoonfinSubtitle => 'Kúpte vývojárovi kávu';
@@ -12930,14 +12931,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsPrivacyPolicySubtitle =>
-      'Ako Moonfin narába s vašimi údajmi';
+      'Ako Norvek Media narába s vašimi údajmi';
 
   @override
   String get settingsCheckForUpdates => 'Skontrolujte aktualizácie';
 
   @override
   String get settingsCheckForUpdatesSubtitle =>
-      'Pozrite si najnovšie vydanie Moonfin';
+      'Pozrite si najnovšie vydanie Norvek Media';
 
   @override
   String get settingsBoth => 'Obaja';
@@ -13477,7 +13478,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get themeEditor => 'Editor tém';
 
   @override
-  String get themeEditorSubtitle => 'Otvoriť editor tém Moonfin v prehliadači';
+  String get themeEditorSubtitle =>
+      'Otvoriť editor tém Norvek Media v prehliadači';
 
   @override
   String get homeScreen => 'Domovská obrazovka';
@@ -13702,10 +13704,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sinceYouWatchedSourceDescription =>
-      'Vyberte zdroj odporúčaní (vlastný lokálny algoritmus Moonfin odporúča, Server odporúča z vášho mediálneho servera alebo metriky podobnosti TMDB. Poznámka: Online odporúčania vyžadujú integráciu Seerr).';
+      'Vyberte zdroj odporúčaní (vlastný lokálny algoritmus Norvek Media odporúča, Server odporúča z vášho mediálneho servera alebo metriky podobnosti TMDB. Poznámka: Online odporúčania vyžadujú integráciu Seerr).';
 
   @override
-  String get sinceYouWatchedSourceLocal => 'Moonfin odporúča';
+  String get sinceYouWatchedSourceLocal => 'Norvek Media odporúča';
 
   @override
   String get sinceYouWatchedSourceServer => 'Server odporúča';
@@ -14020,7 +14022,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hdrToneMappingDescription =>
-      'Nastavte túto hodnotu na maximálny jas vašej obrazovky a tituly HDR10 s vyšším jasom sa v aplikácii Moonfin namapujú na tento jas namiesto toho, aby to robila obrazovka. Vyžaduje tvOS alebo macOS 26. Dolby Vision a HDR10+ sa prehrávajú ako zvyčajne. Na Apple TV sa Dolby Atmos v Dolby Digital Plus prehráva ako bežný priestorový zvuk.';
+      'Nastavte túto hodnotu na maximálny jas vašej obrazovky a tituly HDR10 s vyšším jasom sa v aplikácii Norvek Media namapujú na tento jas namiesto toho, aby to robila obrazovka. Vyžaduje tvOS alebo macOS 26. Dolby Vision a HDR10+ sa prehrávajú ako zvyčajne. Na Apple TV sa Dolby Atmos v Dolby Digital Plus prehráva ako bežný priestorový zvuk.';
 
   @override
   String get binauralHeadphones => 'Binaurálny zvuk pre slúchadlá';
@@ -14068,7 +14070,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get cadenceTipSlowdownHint =>
-      'Alebo zapnite Plynulých 24 fps na 60 Hz TV v aplikácii Moonfin v časti Prehrávanie > Kvalita a dekódovanie.';
+      'Alebo zapnite Plynulých 24 fps na 60 Hz TV v aplikácii Norvek Media v časti Prehrávanie > Kvalita a dekódovanie.';
 
   @override
   String get useExternalPlayer => 'Vždy používať externý prehrávač';
@@ -14152,7 +14154,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get webDiagnostics => 'Webová diagnostika';
 
   @override
-  String get webDiagnosticsTitle => 'Webová diagnostika Moonfin';
+  String get webDiagnosticsTitle => 'Webová diagnostika Norvek Media';
 
   @override
   String get webDiagnosticsIntro =>
@@ -14168,11 +14170,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin zistil, že stránka HTTPS sa pokúša volať URL servera cez HTTP. Prehliadače túto požiadavku zablokujú skôr, než sa dostane na váš server.';
+      'Norvek Media zistil, že stránka HTTPS sa pokúša volať URL servera cez HTTP. Prehliadače túto požiadavku zablokujú skôr, než sa dostane na váš server.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin zistil zlyhanie požiadavky na úrovni prehliadača, ktoré býva spôsobené chýbajúcimi hlavičkami CORS alebo preflight na mediálnom serveri.';
+      'Norvek Media zistil zlyhanie požiadavky na úrovni prehliadača, ktoré býva spôsobené chýbajúcimi hlavičkami CORS alebo preflight na mediálnom serveri.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -14220,7 +14222,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Riešenie: sprístupnite mediálny server alebo proxy koncový bod cez HTTPS, alebo načítavajte Moonfin cez HTTP len v dôveryhodných lokálnych sieťach.';
+      'Riešenie: sprístupnite mediálny server alebo proxy koncový bod cez HTTPS, alebo načítavajte Norvek Media cez HTTP len v dôveryhodných lokálnych sieťach.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -14545,7 +14547,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get watchPartyPasteHint =>
-      'Sem môžete vložiť aj odkaz na pozvánku. Na telefóne tento odkaz otvorí Moonfin priamo v spoločnom sledovaní.';
+      'Sem môžete vložiť aj odkaz na pozvánku. Na telefóne tento odkaz otvorí Norvek Media priamo v spoločnom sledovaní.';
 
   @override
   String watchPartyWatchingCount(int count) {
@@ -14602,7 +14604,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get watchPartyInviteHint =>
-      'Vložte ho do ľubovoľného chatu. Otvorí stránku na tomto serveri s tlačidlom Otvoriť v Moonfin.';
+      'Vložte ho do ľubovoľného chatu. Otvorí stránku na tomto serveri s tlačidlom Otvoriť v Norvek Media.';
 
   @override
   String get watchPartySendInvite => 'Pošlite pozvánku';
@@ -16423,7 +16425,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller je moderný GPU renderer Flutteru pre plynulejšie animácie a menej trhania. Na niektorých TV boxoch a starších GPU môže spôsobovať chyby zobrazenia alebo čierne video; v takom prípade ho vypnite. Automatický vyberie najlepšiu predvoľbu pre vaše zariadenie. Zmena sa prejaví po reštarte Moonfin.';
+      'Impeller je moderný GPU renderer Flutteru pre plynulejšie animácie a menej trhania. Na niektorých TV boxoch a starších GPU môže spôsobovať chyby zobrazenia alebo čierne video; v takom prípade ho vypnite. Automatický vyberie najlepšiu predvoľbu pre vaše zariadenie. Zmena sa prejaví po reštarte Norvek Media.';
 
   @override
   String get impellerAuto => 'Automatický';
@@ -16439,7 +16441,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get impellerRestartMessage =>
-      'Moonfin sa musí reštartovať, aby sa zmenil vykresľovací engine. Zatvorte teraz aplikáciu a znova ju otvorte.';
+      'Norvek Media sa musí reštartovať, aby sa zmenil vykresľovací engine. Zatvorte teraz aplikáciu a znova ju otvorte.';
 
   @override
   String get impellerCloseNow => 'Zatvoriť aplikáciu';
@@ -17163,7 +17165,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get setupMoonbaseHint =>
-      'Bezplatný doplnok servera, ktorý odomyká ďalšie funkcie Moonfin';
+      'Bezplatný doplnok servera, ktorý odomyká ďalšie funkcie Norvek Media';
 
   @override
   String get setupMoonbaseIntro =>
@@ -17318,7 +17320,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get autoDownloadTranscodedForegroundNote =>
-      'Prekódované kvality sa sťahujú len vtedy, keď je Moonfin otvorený. Pôvodná kvalita sa sťahuje aj na pozadí.';
+      'Prekódované kvality sa sťahujú len vtedy, keď je Norvek Media otvorený. Pôvodná kvalita sa sťahuje aj na pozadí.';
 
   @override
   String get autoDownloadTranscodedRunningNote =>
@@ -17326,7 +17328,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get autoDownloadForegroundOnly =>
-      'Sťahuje sa len vtedy, keď je Moonfin otvorený';
+      'Sťahuje sa len vtedy, keď je Norvek Media otvorený';
 
   @override
   String get autoDownloadQualityTitle => 'Kvalita automatického sťahovania';
@@ -17349,7 +17351,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get smartDownloadsEnableDescription =>
-      'Keď dopozeráte epizódu na ľubovoľnom zariadení, Moonfin stiahne ďalšie. Takto stiahnuté epizódy sa po pozretí vymažú.';
+      'Keď dopozeráte epizódu na ľubovoľnom zariadení, Norvek Media stiahne ďalšie. Takto stiahnuté epizódy sa po pozretí vymažú.';
 
   @override
   String get smartDownloadsKeepReady => 'Počet vopred stiahnutých epizód';
@@ -17438,15 +17440,15 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get autoDownloadBackgroundRefreshSubtitle =>
-      'Povoliť systému pravidelne kontrolovať nové epizódy, keď je Moonfin zatvorený';
+      'Povoliť systému pravidelne kontrolovať nové epizódy, keď je Norvek Media zatvorený';
 
   @override
   String get autoDownloadBackgroundRefreshDenied =>
-      'Osviežovanie na pozadí je pre Moonfin vypnuté. Povoľte ho v Nastaveniach systému iOS.';
+      'Osviežovanie na pozadí je pre Norvek Media vypnuté. Povoľte ho v Nastaveniach systému iOS.';
 
   @override
   String get autoDownloadBackgroundRestrictedAndroid =>
-      'Používanie na pozadí je pre Moonfin obmedzené v Nastaveniach systému Android.';
+      'Používanie na pozadí je pre Norvek Media obmedzené v Nastaveniach systému Android.';
 
   @override
   String get autoDownloadCheckNow => 'Skontrolovať teraz';
@@ -17661,13 +17663,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get topShelfDescription =>
-      'Čo zobrazuje domovská obrazovka Apple TV nad ikonou Moonfin, keď je vybraná. Toto nastavenie zostáva v tomto zariadení.';
+      'Čo zobrazuje domovská obrazovka Apple TV nad ikonou Norvek Media, keď je vybraná. Toto nastavenie zostáva v tomto zariadení.';
 
   @override
   String get topShelfLatestMedia => 'Najnovšie médiá';
 
   @override
-  String get topShelfAppBanner => 'Banner Moonfin';
+  String get topShelfAppBanner => 'Banner Norvek Media';
 
   @override
   String get keepVideoClearOfDynamicIsland =>
@@ -18576,7 +18578,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String siloNativeOfferMessage(String serverName, String address) {
-    return 'Táto adresa je služba kompatibilná s Jellyfinom pre server $serverName. Moonfin sa môže pripojiť k Silo priamo na adrese $address s vlastnými funkciami Silo.';
+    return 'Táto adresa je služba kompatibilná s Jellyfinom pre server $serverName. Norvek Media sa môže pripojiť k Silo priamo na adrese $address s vlastnými funkciami Silo.';
   }
 
   @override
@@ -18587,11 +18589,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get siloAppUpdateRequired =>
-      'Tento server Silo vyžaduje novšiu verziu aplikácie Moonfin. Ak ho chcete používať, aktualizujte Moonfin.';
+      'Tento server Silo vyžaduje novšiu verziu aplikácie Norvek Media. Ak ho chcete používať, aktualizujte Norvek Media.';
 
   @override
   String get siloServerUpdateRequired =>
-      'Tento server Silo je pre túto verziu aplikácie Moonfin príliš starý. Ak ho chcete používať, aktualizujte Silo.';
+      'Tento server Silo je pre túto verziu aplikácie Norvek Media príliš starý. Ak ho chcete používať, aktualizujte Silo.';
 
   @override
   String get siloTooManyAttempts =>
@@ -18641,7 +18643,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get siloPlaybackUpdateRequired =>
-      'Tento server Silo vyžaduje na prehrávanie novšiu verziu aplikácie Moonfin.';
+      'Tento server Silo vyžaduje na prehrávanie novšiu verziu aplikácie Norvek Media.';
 
   @override
   String get siloPlaybackEndedOnServer =>
@@ -18735,7 +18737,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rommUnlinkNote =>
-      'Odpojením prestane Moonfin používať váš kľúč RomM. Kľúč zostane v RomM, kým ho tam neodstránite zo svojich tokenov API.';
+      'Odpojením prestane Norvek Media používať váš kľúč RomM. Kľúč zostane v RomM, kým ho tam neodstránite zo svojich tokenov API.';
 
   @override
   String get rommUnlink => 'Odpojiť';
@@ -18749,7 +18751,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rommUnreachable =>
-      'Moonfin sa nepodarilo spojiť s RomM. Skúste to znova o chvíľu.';
+      'Norvek Media sa nepodarilo spojiť s RomM. Skúste to znova o chvíľu.';
 
   @override
   String get rommNotAvailable => 'Tento server nemá žiadnu knižnicu RomM.';
@@ -19156,7 +19158,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get calendarProblemNeedsSeerr =>
-      'Pred načítaním kalendára sa správca musí prihlásiť do služby Seerr v aplikácii Moonfin.';
+      'Pred načítaním kalendára sa správca musí prihlásiť do služby Seerr v aplikácii Norvek Media.';
 
   @override
   String get calendarProblemNotConfigured =>
@@ -19691,10 +19693,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť systémové ovládanie médií pri sledovaní na inom zariadení';
 
   @override
-  String get remoteActivityWatching => 'Sledovanie v aplikácii Moonfin';
+  String get remoteActivityWatching => 'Sledovanie v aplikácii Norvek Media';
 
   @override
-  String get remoteActivityListening => 'Počúvanie v aplikácii Moonfin';
+  String get remoteActivityListening => 'Počúvanie v aplikácii Norvek Media';
 
   @override
   String get clickpadSeeking => 'Povoliť posúvanie klikacím poľom';

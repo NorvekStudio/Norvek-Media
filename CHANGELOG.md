@@ -3,6 +3,18 @@
 Norvek Media is a GPL-3.0 fork of [Moonfin](https://github.com/Moonfin-Client/Moonfin-Core).
 This file records the Norvek changes on top of Moonfin 3.2.0.
 
+## 3.2.1 — 2026-12-28
+
+Author: QuirkyCarlos  
+Source: https://github.com/NorvekStudio/Norvek-Media
+
+- New Norvek Media logo, lockup, splash, and Windows icon.
+- README now uses `assets/images/logo_and_text.png`.
+- Remaining in-app Moonfin labels changed to Norvek Media, including the close prompt.
+- About and update links now point at NorvekStudio/Norvek-Media.
+- Windows launch no longer restores fullscreen, so minimise and maximise stay available.
+- GitHub Windows builds look for the Norvek Media installer names.
+
 ## 3.2.0 — 2026-12-28
 
 Author: QuirkyCarlos  

@@ -246,7 +246,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin versija $version';
+    return 'Norvek Media versija $version';
   }
 
   @override
@@ -298,7 +298,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get secureStorageUnavailableMessage =>
-      'Moonfin negalėjo pasiekti jūsų sistemos raktų pakabuko. Prisijungimas gali būti tęsiamas, tačiau saugi žetonų saugykla gali būti nepasiekiama, kol nebus atrakintas raktų pakabukas.';
+      'Norvek Media negalėjo pasiekti jūsų sistemos raktų pakabuko. Prisijungimas gali būti tęsiamas, tačiau saugi žetonų saugykla gali būti nepasiekiama, kol nebus atrakintas raktų pakabukas.';
 
   @override
   String get ok => 'OK';
@@ -604,10 +604,10 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Naudokite „Moonfin rekomenduoja“ vietinės bibliotekos algoritmą, „Serverio rekomendacijas“ iš savo medijos serverio arba internetinius TMDb panašumo rodiklius. Pastaba: internetinėms rekomendacijoms reikalinga Seerr integracija.';
+      'Naudokite „Norvek Media rekomenduoja“ vietinės bibliotekos algoritmą, „Serverio rekomendacijas“ iš savo medijos serverio arba internetinius TMDb panašumo rodiklius. Pastaba: internetinėms rekomendacijoms reikalinga Seerr integracija.';
 
   @override
-  String get recommendationSystemMoonfin => 'Moonfin rekomenduoja';
+  String get recommendationSystemMoonfin => 'Norvek Media rekomenduoja';
 
   @override
   String get recommendationSystemJellyfin => 'Serveris rekomenduoja';
@@ -624,7 +624,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get recommendationsApplyParentalRatingCapSubtitle =>
-      'Riboti Moonfin Recommends pasiūlymus pagal pasirinktos medijos amžiaus cenzą';
+      'Riboti Norvek Recommends pasiūlymus pagal pasirinktos medijos amžiaus cenzą';
 
   @override
   String get interfaceStyle => 'Sąsajos stilius';
@@ -674,7 +674,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin užsidarys, kad pakeistų savo piktogramą. Vėl atidarykite programėlę naudodami naująją piktogramą.';
+      'Norvek Media užsidarys, kad pakeistų savo piktogramą. Vėl atidarykite programėlę naudodami naująją piktogramą.';
 
   @override
   String get interfaceStyleAutomatic => 'Automatinis';
@@ -690,7 +690,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get interfaceLayoutSubtitle =>
-      'Pakeisti aptiktą išdėstymą, jei šis įrenginys atpažįstamas neteisingai. Kad pakeitimai įsigaliotų, paleiskite „Moonfin“ iš naujo.';
+      'Pakeisti aptiktą išdėstymą, jei šis įrenginys atpažįstamas neteisingai. Kad pakeitimai įsigaliotų, paleiskite „Norvek Media“ iš naujo.';
 
   @override
   String get interfaceLayoutAutomatic => 'Automatinis';
@@ -775,14 +775,14 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get customThemeSubtitle =>
-      'Pasirinktinės temos keičia vaizdinius elementus visoje Moonfin programoje. Pasirinkite vieną iš šių parinkčių pagal savo stilių.';
+      'Pasirinktinės temos keičia vaizdinius elementus visoje Norvek Media programoje. Pasirinkite vieną iš šių parinkčių pagal savo stilių.';
 
   @override
   String get keyboardStyle => 'Klaviatūros stilius';
 
   @override
   String get keyboardStyleDescription =>
-      'Native naudoja jūsų televizoriaus klaviatūrą. Classic yra originali Moonfin klaviatūra. Glass yra matinio stiklo skydelis su didesniais klavišais. Docked užpildo apatinę ekrano dalį, o tai, ką renkate, rodo virš klavišų.';
+      'Native naudoja jūsų televizoriaus klaviatūrą. Classic yra originali Norvek Media klaviatūra. Glass yra matinio stiklo skydelis su didesniais klavišais. Docked užpildo apatinę ekrano dalį, o tai, ką renkate, rodo virš klavišų.';
 
   @override
   String get keyboardStyleNative => 'Native';
@@ -817,10 +817,11 @@ class AppLocalizationsLt extends AppLocalizations {
       'Leiskite prijungtam žaidimų valdikliui perkelti žymeklį ir pasirinkti elementus';
 
   @override
-  String get themeMoonfin => 'Moonfin';
+  String get themeMoonfin => 'Norvek Media';
 
   @override
-  String get themeMoonfinSubtitle => 'Originalus švarus Moonfin numatytasis.';
+  String get themeMoonfinSubtitle =>
+      'Originalus švarus Norvek Media numatytasis.';
 
   @override
   String get themeNeonPulse => 'Neon Pulse';
@@ -917,7 +918,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get exitApp => 'Išeiti iš Moonfin?';
+  String get exitApp => 'Išeiti iš Norvek Media?';
 
   @override
   String get exitAppConfirmation => 'Ar tikrai norite išeiti?';
@@ -2132,7 +2133,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get shuffleAllMusic => 'Maišyti visą muziką';
 
   @override
-  String get carSignInPrompt => 'Prisijunkite prie Moonfin telefone';
+  String get carSignInPrompt => 'Prisijunkite prie Norvek Media telefone';
 
   @override
   String get carServerUnreachable => 'Nepavyksta pasiekti serverio';
@@ -2459,7 +2460,7 @@ class AppLocalizationsLt extends AppLocalizations {
       'Įjungti arba išjungti viso ekrano režimą';
 
   @override
-  String get shortcutQuit => 'Išeiti iš „Moonfin“';
+  String get shortcutQuit => 'Išeiti iš „Norvek Media“';
 
   @override
   String get shortcutPlayPause => 'Leisti arba pristabdyti';
@@ -2632,7 +2633,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get bookReadingUnavailableMessage =>
-      'Norėdami skaityti, atidarykite programoje „Moonfin“ telefone, planšetėje arba kompiuteryje. Audioknygos čia ir toliau atkuriamos.';
+      'Norėdami skaityti, atidarykite programoje „Norvek Media“ telefone, planšetėje arba kompiuteryje. Audioknygos čia ir toliau atkuriamos.';
 
   @override
   String formatCannotRenderInApp(String extension) {
@@ -3509,7 +3510,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get loadingAnimationDescription =>
-      'Tinkinkite įkėlimo animacijas, naudojamas visoje Moonfin programoje';
+      'Tinkinkite įkėlimo animacijas, naudojamas visoje Norvek Media programoje';
 
   @override
   String get loadingAnimationConfiguration =>
@@ -3519,7 +3520,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get loadingAnimationImage => 'Vaizdas';
 
   @override
-  String get loadingAnimationImageMoonfinLogo => 'Moonfin logotipas';
+  String get loadingAnimationImageMoonfinLogo => 'Norvek Media logotipas';
 
   @override
   String get loadingAnimationImageSpinner => 'Sukutis';
@@ -3531,7 +3532,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get loadingAnimationImageMoonPhases => 'Mėnulio fazės';
 
   @override
-  String get loadingAnimationImageMoonfinPhases => 'Moonfin fazės';
+  String get loadingAnimationImageMoonfinPhases => 'Norvek Media fazės';
 
   @override
   String get loadingAnimationImageNeonfinPhases => 'Neonfin fazės';
@@ -4716,7 +4717,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get notSetMpvConf =>
-      'Nenustatyta. „Moonfin“ išbandys numatytąjį mpv.conf failą programų / duomenų aplankuose.';
+      'Nenustatyta. „Norvek Media“ išbandys numatytąjį mpv.conf failą programų / duomenų aplankuose.';
 
   @override
   String get selectMpvConf => 'Pasirinkite mpv.conf';
@@ -5019,14 +5020,14 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android leidžia Moonfin rašyti tik į jai priklausančius aplankus, o šiame įrenginyje nėra išimamos atminties. Įjunkite viršuje esančią parinktį „Išsaugoti atsisiuntimų aplanke“, kad atsisiuntimai būtų saugomi vietoje, kurią pasiekia kitos programėlės.';
+      'Android leidžia Norvek Media rašyti tik į jai priklausančius aplankus, o šiame įrenginyje nėra išimamos atminties. Įjunkite viršuje esančią parinktį „Išsaugoti atsisiuntimų aplanke“, kad atsisiuntimai būtų saugomi vietoje, kurią pasiekia kitos programėlės.';
 
   @override
   String get saveToDownloadsFolder => 'Išsaugoti atsisiuntimų aplanke';
 
   @override
   String get downloadsVisibleToOtherApps =>
-      'Atsisiuntimai / Moonfin – matoma kitoms programoms';
+      'Atsisiuntimai / Norvek Media – matoma kitoms programoms';
 
   @override
   String get dangerZone => 'Pavojaus zona';
@@ -5056,7 +5057,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get saveToDownloadsFolderDescription =>
-      'Atsisiųsta medija bus išsaugota jūsų įrenginio aplanke „Atsisiuntimai/Moonfin“. Šiuos failus matys kitos programos, pvz., galerija ar muzikos leistuvas.\n\nEsami atsisiuntimai liks dabartinėje vietoje.';
+      'Atsisiųsta medija bus išsaugota jūsų įrenginio aplanke „Atsisiuntimai/Norvek Media“. Šiuos failus matys kitos programos, pvz., galerija ar muzikos leistuvas.\n\nEsami atsisiuntimai liks dabartinėje vietoje.';
 
   @override
   String get transcodingTimeRemainingUnavailable =>
@@ -5353,7 +5354,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get libraryVisibilityDescription =>
-      'Perjungti pagrindinio puslapio matomumą pagal biblioteką. Iš naujo paleiskite „Moonfin“, kad pakeitimai įsigaliotų.';
+      'Perjungti pagrindinio puslapio matomumą pagal biblioteką. Iš naujo paleiskite „Norvek Media“, kad pakeitimai įsigaliotų.';
 
   @override
   String get showInNavigation => 'Rodyti navigacijoje';
@@ -5423,7 +5424,7 @@ class AppLocalizationsLt extends AppLocalizations {
       'Rodyti viršutinę pirmos eilutės pusę medijos juostos apačioje';
 
   @override
-  String get mediaBarModeMoonfin => 'Moonfin';
+  String get mediaBarModeMoonfin => 'Norvek Media';
 
   @override
   String get mediaBarModeMakd => 'MakD';
@@ -5849,11 +5850,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get sleepAfterIdleDescriptionAndroid =>
-      'Uždaryti Moonfin, kai tiek laiko nepaspaudžiamas joks mygtukas, kad galėtų veikti televizoriaus ekrano užsklanda ir miego laikmatis. Pristabdytas turinys pirmiausia sustabdomas, todėl išlieka vieta, kurioje baigėte žiūrėti.';
+      'Uždaryti Norvek Media, kai tiek laiko nepaspaudžiamas joks mygtukas, kad galėtų veikti televizoriaus ekrano užsklanda ir miego laikmatis. Pristabdytas turinys pirmiausia sustabdomas, todėl išlieka vieta, kurioje baigėte žiūrėti.';
 
   @override
   String get sleepAfterIdleDescriptionAppleTv =>
-      'Jei tiek laiko nepaspaudžiamas joks mygtukas, ekranas perduodamas paties Apple TV ekrano užsklandai ir miego nustatymui. Moonfin lieka atidaryta, todėl tęsite nuo tos pačios vietos.';
+      'Jei tiek laiko nepaspaudžiamas joks mygtukas, ekranas perduodamas paties Apple TV ekrano užsklandai ir miego nustatymui. Norvek Media lieka atidaryta, todėl tęsite nuo tos pačios vietos.';
 
   @override
   String get maxAgeRating => 'Maksimalus amžiaus įvertinimas';
@@ -5898,7 +5899,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get screensaverBackdropBlack => 'Juodas';
 
   @override
-  String get screensaverBackdropMoonfin => 'Moonfin';
+  String get screensaverBackdropMoonfin => 'Norvek Media';
 
   @override
   String get screensaverBackdropCalm => 'Calm';
@@ -5913,7 +5914,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get screensaverAdditionalComponent => 'Papildomas komponentas';
 
   @override
-  String get screensaverComponentMoonfinLogo => 'Moonfin logotipas';
+  String get screensaverComponentMoonfinLogo => 'Norvek Media logotipas';
 
   @override
   String get screensaverComponentRunner => 'Bėgikas';
@@ -6439,7 +6440,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get sourceCode => 'Šaltinio kodas';
 
   @override
-  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+  String get sourceCodeUrl => 'https://github.com/NorvekStudio/Norvek-Media';
 
   @override
   String get checkForUpdatesNow => 'Patikrinti, ar nėra atnaujinimų dabar';
@@ -6667,7 +6668,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancelRequest4k => 'Atšaukti 4K užklausą';
 
   @override
-  String get playInMoonfin => 'Leisti per Moonfin';
+  String get playInMoonfin => 'Leisti per Norvek Media';
 
   @override
   String get requestedByLabel => 'Užklausą pateikė';
@@ -6734,7 +6735,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get itemNotFoundInLibrary =>
-      'Elementas nerastas jūsų Moonfin bibliotekoje';
+      'Elementas nerastas jūsų Norvek Media bibliotekoje';
 
   @override
   String get errorSearchingLibrary => 'Klaida ieškant bibliotekoje';
@@ -8839,7 +8840,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get adminServerRebootMessage =>
-      'Serveris perkraunamas, paleiskite Moonfin iš naujo';
+      'Serveris perkraunamas, paleiskite Norvek Media iš naujo';
 
   @override
   String get adminActiveSessions => 'Aktyvios sesijos';
@@ -12788,7 +12789,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get settingsLibraryVisibilitySubtitle =>
-      'Perjungti pagrindinio puslapio matomumą pagal biblioteką. Iš naujo paleiskite „Moonfin“, kad pakeitimai įsigaliotų.';
+      'Perjungti pagrindinio puslapio matomumą pagal biblioteką. Iš naujo paleiskite „Norvek Media“, kad pakeitimai įsigaliotų.';
 
   @override
   String get settingsMediaBarAndLocalPreviews =>
@@ -12913,7 +12914,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get settingsJoinTheDiscord => 'Prisijunkite prie Discord';
 
   @override
-  String get settingsSupportMoonfin => 'Palaikykite Moonfin';
+  String get settingsSupportMoonfin => 'Palaikykite Norvek Media';
 
   @override
   String get settingsSupportMoonfinSubtitle => 'Pavaišinkite kūrėją kava';
@@ -12933,14 +12934,14 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get settingsPrivacyPolicySubtitle =>
-      'Kaip Moonfin tvarko jūsų duomenis';
+      'Kaip Norvek Media tvarko jūsų duomenis';
 
   @override
   String get settingsCheckForUpdates => 'Patikrinti, ar nėra atnaujinimų';
 
   @override
   String get settingsCheckForUpdatesSubtitle =>
-      'Patikrinti naujausią Moonfin leidimą';
+      'Patikrinti naujausią Norvek Media leidimą';
 
   @override
   String get settingsBoth => 'Abu';
@@ -13483,7 +13484,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get themeEditorSubtitle =>
-      'Naršyklėje atidarykite Moonfin temų rengyklę';
+      'Naršyklėje atidarykite Norvek Media temų rengyklę';
 
   @override
   String get homeScreen => 'Pagrindinis ekranas';
@@ -13711,10 +13712,10 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get sinceYouWatchedSourceDescription =>
-      'Pasirinkite rekomendacijų šaltinį (Moonfin rekomenduoja – pasirinktinis vietinis algoritmas, Serverio rekomendacijos iš jūsų medijos serverio arba TMDb panašumo rodikliai). Pastaba: internetinėms rekomendacijoms reikalinga Seerr integracija.';
+      'Pasirinkite rekomendacijų šaltinį (Norvek Media rekomenduoja – pasirinktinis vietinis algoritmas, Serverio rekomendacijos iš jūsų medijos serverio arba TMDb panašumo rodikliai). Pastaba: internetinėms rekomendacijoms reikalinga Seerr integracija.';
 
   @override
-  String get sinceYouWatchedSourceLocal => 'Moonfin rekomenduoja';
+  String get sinceYouWatchedSourceLocal => 'Norvek Media rekomenduoja';
 
   @override
   String get sinceYouWatchedSourceServer => 'Serveris rekomenduoja';
@@ -14030,7 +14031,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get hdrToneMappingDescription =>
-      'Nustatykite pagal didžiausią ekrano ryškumą: šviesesniam HDR10 turiniui tonų atvaizdavimą atliks Moonfin, o ne ekranas. Reikia tvOS arba macOS 26. Dolby Vision ir HDR10+ leidžiami kaip įprasta. Apple TV įrenginyje Dolby Atmos per Dolby Digital Plus leidžiamas kaip įprastas erdvinis garsas.';
+      'Nustatykite pagal didžiausią ekrano ryškumą: šviesesniam HDR10 turiniui tonų atvaizdavimą atliks Norvek Media, o ne ekranas. Reikia tvOS arba macOS 26. Dolby Vision ir HDR10+ leidžiami kaip įprasta. Apple TV įrenginyje Dolby Atmos per Dolby Digital Plus leidžiamas kaip įprastas erdvinis garsas.';
 
   @override
   String get binauralHeadphones => 'Binauralinis garsas ausinėms';
@@ -14078,7 +14079,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get cadenceTipSlowdownHint =>
-      'Arba Moonfin skiltyje Atkūrimas > Kokybė ir dekodavimas įjunkite „Sklandus 24 kadr./sek. 60 Hz televizoriuje“.';
+      'Arba Norvek Media skiltyje Atkūrimas > Kokybė ir dekodavimas įjunkite „Sklandus 24 kadr./sek. 60 Hz televizoriuje“.';
 
   @override
   String get useExternalPlayer => 'Visada naudoti išorinį leistuvą';
@@ -14163,7 +14164,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get webDiagnostics => 'Žiniatinklio diagnostika';
 
   @override
-  String get webDiagnosticsTitle => 'Moonfin žiniatinklio diagnostika';
+  String get webDiagnosticsTitle => 'Norvek Media žiniatinklio diagnostika';
 
   @override
   String get webDiagnosticsIntro =>
@@ -14179,11 +14180,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin aptiko HTTPS puslapį, bandantį iškviesti HTTP serverio URL. Naršyklės blokuoja šią užklausą, kol ji pasiekia jūsų serverį.';
+      'Norvek Media aptiko HTTPS puslapį, bandantį iškviesti HTTP serverio URL. Naršyklės blokuoja šią užklausą, kol ji pasiekia jūsų serverį.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin aptiko naršyklės lygio užklausos gedimą, kurį dažniausiai sukelia trūkstamos CORS arba išankstinio patikrinimo antraštės medijos serveryje.';
+      'Norvek Media aptiko naršyklės lygio užklausos gedimą, kurį dažniausiai sukelia trūkstamos CORS arba išankstinio patikrinimo antraštės medijos serveryje.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -14233,7 +14234,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Pataisymas: aptarnaukite medijos serverį arba tarpinį serverį per HTTPS arba įkelkite Moonfin per HTTP tik patikimuose vietiniuose tinkluose.';
+      'Pataisymas: aptarnaukite medijos serverį arba tarpinį serverį per HTTPS arba įkelkite Norvek Media per HTTP tik patikimuose vietiniuose tinkluose.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -14556,7 +14557,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get watchPartyPasteHint =>
-      'Čia galima įklijuoti ir kvietimo nuorodą. Telefone ši nuoroda tiesiai atveria vakarėlį per Moonfin.';
+      'Čia galima įklijuoti ir kvietimo nuorodą. Telefone ši nuoroda tiesiai atveria vakarėlį per Norvek Media.';
 
   @override
   String watchPartyWatchingCount(int count) {
@@ -14613,7 +14614,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get watchPartyInviteHint =>
-      'Įklijuokite ją bet kokiame pokalbyje. Ji atveria puslapį šiame serveryje su mygtuku „Atidaryti per Moonfin“.';
+      'Įklijuokite ją bet kokiame pokalbyje. Ji atveria puslapį šiame serveryje su mygtuku „Atidaryti per Norvek Media“.';
 
   @override
   String get watchPartySendInvite => 'Išsiųsti pakvietimą';
@@ -16432,7 +16433,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller – modernus Flutter GPU atvaizdavimo variklis, užtikrinantis sklandesnes animacijas ir mažiau trūkčiojimų. Kai kuriuose TV priedėliuose ir senesniuose GPU jis gali sukelti trikdžius ar juodą vaizdą; tokiu atveju jį išjunkite. „Automatinis“ parenka geriausią numatytąjį variantą jūsų įrenginiui. Kad pakeitimai įsigaliotų, paleiskite Moonfin iš naujo.';
+      'Impeller – modernus Flutter GPU atvaizdavimo variklis, užtikrinantis sklandesnes animacijas ir mažiau trūkčiojimų. Kai kuriuose TV priedėliuose ir senesniuose GPU jis gali sukelti trikdžius ar juodą vaizdą; tokiu atveju jį išjunkite. „Automatinis“ parenka geriausią numatytąjį variantą jūsų įrenginiui. Kad pakeitimai įsigaliotų, paleiskite Norvek Media iš naujo.';
 
   @override
   String get impellerAuto => 'Automatinis';
@@ -16448,7 +16449,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get impellerRestartMessage =>
-      'Kad būtų pakeistas atvaizdavimo variklis, Moonfin reikia paleisti iš naujo. Uždarykite programą dabar ir vėl ją atidarykite.';
+      'Kad būtų pakeistas atvaizdavimo variklis, Norvek Media reikia paleisti iš naujo. Uždarykite programą dabar ir vėl ją atidarykite.';
 
   @override
   String get impellerCloseNow => 'Uždaryti programą dabar';
@@ -17171,7 +17172,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get setupMoonbaseHint =>
-      'Nemokamas serverio papildinys, atrakinantis daugiau Moonfin galimybių';
+      'Nemokamas serverio papildinys, atrakinantis daugiau Norvek Media galimybių';
 
   @override
   String get setupMoonbaseIntro =>
@@ -17331,7 +17332,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get autoDownloadTranscodedForegroundNote =>
-      'Perkoduotos kokybės failai atsisiunčiami tik tada, kai Moonfin atidaryta. Originalios kokybės failai atsisiunčiami ir fone.';
+      'Perkoduotos kokybės failai atsisiunčiami tik tada, kai Norvek Media atidaryta. Originalios kokybės failai atsisiunčiami ir fone.';
 
   @override
   String get autoDownloadTranscodedRunningNote =>
@@ -17339,7 +17340,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get autoDownloadForegroundOnly =>
-      'Atsisiunčiama tik tada, kai Moonfin atidaryta';
+      'Atsisiunčiama tik tada, kai Norvek Media atidaryta';
 
   @override
   String get autoDownloadQualityTitle => 'Automatinio atsisiuntimo kokybė';
@@ -17362,7 +17363,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get smartDownloadsEnableDescription =>
-      'Kai baigiate žiūrėti epizodą bet kuriame įrenginyje, Moonfin atsisiunčia kitus epizodus. Atsisiųsti epizodai ištrinami, kai juos peržiūrite.';
+      'Kai baigiate žiūrėti epizodą bet kuriame įrenginyje, Norvek Media atsisiunčia kitus epizodus. Atsisiųsti epizodai ištrinami, kai juos peržiūrite.';
 
   @override
   String get smartDownloadsKeepReady =>
@@ -17452,15 +17453,15 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get autoDownloadBackgroundRefreshSubtitle =>
-      'Leisti sistemai periodiškai tikrinti, ar yra naujų epizodų, kai Moonfin uždaryta';
+      'Leisti sistemai periodiškai tikrinti, ar yra naujų epizodų, kai Norvek Media uždaryta';
 
   @override
   String get autoDownloadBackgroundRefreshDenied =>
-      'Programėlei Moonfin išjungtas foninis programų atnaujinimas. Įjunkite jį iOS nustatymuose.';
+      'Programėlei Norvek Media išjungtas foninis programų atnaujinimas. Įjunkite jį iOS nustatymuose.';
 
   @override
   String get autoDownloadBackgroundRestrictedAndroid =>
-      'Android nustatymuose programėlei Moonfin apribotas naudojimas fone.';
+      'Android nustatymuose programėlei Norvek Media apribotas naudojimas fone.';
 
   @override
   String get autoDownloadCheckNow => 'Tikrinti dabar';
@@ -17677,13 +17678,13 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get topShelfDescription =>
-      'Ką Apple TV pradžios ekranas rodo virš Moonfin piktogramos, kai ji pasirinkta. Šis nustatymas taikomas tik šiame įrenginyje.';
+      'Ką Apple TV pradžios ekranas rodo virš Norvek Media piktogramos, kai ji pasirinkta. Šis nustatymas taikomas tik šiame įrenginyje.';
 
   @override
   String get topShelfLatestMedia => 'Naujausias turinys';
 
   @override
-  String get topShelfAppBanner => 'Moonfin viršelio juosta';
+  String get topShelfAppBanner => 'Norvek Media viršelio juosta';
 
   @override
   String get keepVideoClearOfDynamicIsland =>
@@ -18593,7 +18594,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String siloNativeOfferMessage(String serverName, String address) {
-    return 'Šis adresas yra su „Jellyfin“ suderinama $serverName paslauga. „Moonfin“ gali prisijungti prie „Silo“ tiesiogiai adresu $address ir naudoti „Silo“ funkcijas.';
+    return 'Šis adresas yra su „Jellyfin“ suderinama $serverName paslauga. „Norvek Media“ gali prisijungti prie „Silo“ tiesiogiai adresu $address ir naudoti „Silo“ funkcijas.';
   }
 
   @override
@@ -18604,11 +18605,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get siloAppUpdateRequired =>
-      'Šiam Silo serveriui reikalinga naujesnė Moonfin versija. Atnaujinkite Moonfin, kad galėtumėte juo naudotis.';
+      'Šiam Silo serveriui reikalinga naujesnė Norvek Media versija. Atnaujinkite Norvek Media, kad galėtumėte juo naudotis.';
 
   @override
   String get siloServerUpdateRequired =>
-      'Šis Silo serveris per senas šiai Moonfin versijai. Atnaujinkite Silo, kad galėtumėte juo naudotis.';
+      'Šis Silo serveris per senas šiai Norvek Media versijai. Atnaujinkite Silo, kad galėtumėte juo naudotis.';
 
   @override
   String get siloTooManyAttempts =>
@@ -18658,7 +18659,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get siloPlaybackUpdateRequired =>
-      'Šiam Silo serveriui leisti reikalinga naujesnė Moonfin versija.';
+      'Šiam Silo serveriui leisti reikalinga naujesnė Norvek Media versija.';
 
   @override
   String get siloPlaybackEndedOnServer =>
@@ -18754,7 +18755,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get rommUnlinkNote =>
-      'Atsiejus „Moonfin“ nustos naudoti jūsų „RomM“ raktą. Raktas liks „RomM“ sistemoje, kol jį ten pašalinsite iš API prieigos raktų.';
+      'Atsiejus „Norvek Media“ nustos naudoti jūsų „RomM“ raktą. Raktas liks „RomM“ sistemoje, kol jį ten pašalinsite iš API prieigos raktų.';
 
   @override
   String get rommUnlink => 'Atsieti';
@@ -18768,7 +18769,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get rommUnreachable =>
-      '„Moonfin“ nepavyko pasiekti „RomM“. Netrukus bandykite dar kartą.';
+      '„Norvek Media“ nepavyko pasiekti „RomM“. Netrukus bandykite dar kartą.';
 
   @override
   String get rommNotAvailable => 'Šiame serveryje nėra „RomM“ bibliotekos.';
@@ -19175,7 +19176,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get calendarProblemNeedsSeerr =>
-      'Administratorius turi prisijungti prie „Seerr“ per „Moonfin“, kad būtų galima įkelti kalendorių.';
+      'Administratorius turi prisijungti prie „Seerr“ per „Norvek Media“, kad būtų galima įkelti kalendorių.';
 
   @override
   String get calendarProblemNotConfigured =>
@@ -19712,10 +19713,10 @@ class AppLocalizationsLt extends AppLocalizations {
       'Rodyti sistemos medijos valdiklius žiūrint kitame įrenginyje';
 
   @override
-  String get remoteActivityWatching => 'Žiūrima per „Moonfin“';
+  String get remoteActivityWatching => 'Žiūrima per „Norvek Media“';
 
   @override
-  String get remoteActivityListening => 'Klausomasi per „Moonfin“';
+  String get remoteActivityListening => 'Klausomasi per „Norvek Media“';
 
   @override
   String get clickpadSeeking => 'Leisti prasukimą spaudžiant jutiklinį skydelį';

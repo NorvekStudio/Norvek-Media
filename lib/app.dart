@@ -1121,7 +1121,10 @@ class _GlobalShortcutScopeState extends State<_GlobalShortcutScope>
     try {
       final prefs = GetIt.instance<UserPreferences>();
       final isFullScreen = await windowManager.isFullScreen();
-      await prefs.set(UserPreferences.windowFullscreen, isFullScreen);
+      // Do not reopen the next launch in fullscreen. That state hides the
+      // minimise and maximise buttons, and a stuck flag left the window
+      // covering the screen.
+      await prefs.set(UserPreferences.windowFullscreen, false);
       await prefs.set(UserPreferences.windowMaximized, _isMaximized);
       // Keep the last windowed bounds. Neither state reports the size the
       // window would return to, so saving either would lose the real one.

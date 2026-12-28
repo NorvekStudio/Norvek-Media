@@ -47,7 +47,7 @@ class AppUpdateService {
   AppUpdateService(this._store, this._userPreferences);
 
   static const _latestReleaseHost = 'api.github.com';
-  static const _latestReleasePath = '/repos/NorvekStudio/Moonfin-Core/releases/latest';
+  static const _latestReleasePath = '/repos/NorvekStudio/Norvek-Media/releases/latest';
   static const _checkCooldown = Duration(hours: 24);
 
   static const _lastCheckMsKey = 'app_update_last_check_ms';
@@ -227,7 +227,7 @@ class AppUpdateService {
       }
 
       final htmlUrl = decoded['html_url']?.toString() ??
-          'https://github.com/NorvekStudio/Moonfin-Core/releases/latest';
+          'https://github.com/NorvekStudio/Norvek-Media/releases/latest';
 
       final assetsJson = decoded['assets'];
       final assets = <_ReleaseAsset>[];
