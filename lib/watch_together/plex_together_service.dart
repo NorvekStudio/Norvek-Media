@@ -15,6 +15,7 @@ import '../auth/store/authentication_store.dart';
 import '../data/models/aggregated_item.dart';
 import 'plex_together_api.dart';
 import 'plex_together_models.dart';
+import 'plex_together_sync.dart';
 
 class PlexTogetherService extends ChangeNotifier {
   PlexTogetherService(this._playback);
@@ -32,10 +33,19 @@ class PlexTogetherService extends ChangeNotifier {
   bool _syncLocal = false;
   int? _numericUserId;
   bool _applyingRemote = false;
+  bool _applyInFlight = false;
   Map<String, dynamic>? _lastPing;
   bool? _lastPaused;
   double? _lastPosition;
+  DateTime? _lastSampleAt;
+  DateTime? _lastStateSentAt;
   PlexTogetherPlaystate? _pendingRemote;
+  PlexTogetherPlaystate? _queuedRemote;
+  PlexTogetherPlaystate? _lastRemote;
+  String? _assignedUsername;
+  int _clientIgnoring = 0;
+  int _serverIgnoring = 0;
+  double _clientRtt = 0;
 
   List<PlexTogetherRoom> rooms = const [];
   List<PlexTogetherUser> friends = const [];
@@ -75,6 +85,8 @@ class PlexTogetherService extends ChangeNotifier {
   }
 
   String _username() {
+    final assigned = _assignedUsername;
+    if (assigned != null && assigned.isNotEmpty) return assigned;
     final getIt = GetIt.instance;
     final device = getIt<DeviceInfo>();
     return jsonEncode({
@@ -317,6 +329,11 @@ class PlexTogetherService extends ChangeNotifier {
           return;
         }
         if (message == null) return;
+        if (message['Hello'] is Map) {
+          final helloMessage = Map<String, dynamic>.from(message['Hello'] as Map);
+          final assigned = '${helloMessage['username'] ?? ''}';
+          if (assigned.isNotEmpty) _assignedUsername = assigned;
+        }
         _handle(message);
         if (message['Hello'] != null && !hello.isCompleted) {
           _send({
@@ -356,6 +373,7 @@ class PlexTogetherService extends ChangeNotifier {
     });
     await hello.future.timeout(const Duration(seconds: 12));
     connected = true;
+    _startHeartbeat();
     notifyListeners();
   }
 
@@ -391,27 +409,45 @@ class PlexTogetherService extends ChangeNotifier {
     }
     if (message['State'] is Map) {
       final state = Map<String, dynamic>.from(message['State'] as Map);
-      if (state['ping'] is Map) {
-        _lastPing = Map<String, dynamic>.from(state['ping'] as Map);
-      }
-      if (state['playstate'] is Map) {
-        final playstate = Map<String, dynamic>.from(state['playstate'] as Map);
-        final setBy = '${playstate['setBy'] ?? ''}'.replaceAll(RegExp(r'_+$'), '');
-        final self = _username().replaceAll(RegExp(r'_+$'), '');
-        if (setBy.isEmpty || setBy != self) {
-          unawaited(
-            applyRemote(
-              PlexTogetherPlaystate(
-                paused: playstate['paused'] == true,
-                position: (playstate['position'] as num?)?.toDouble() ?? 0,
-                doSeek: playstate['doSeek'] == true,
-              ),
-            ),
-          );
-        }
-      }
+      _handleState(state);
     }
     notifyListeners();
+  }
+
+  void _handleState(Map<String, dynamic> state) {
+    if (state['ping'] is Map) {
+      _lastPing = Map<String, dynamic>.from(state['ping'] as Map);
+      final sentAt = (_lastPing?['clientLatencyCalculation'] as num?)?.toDouble();
+      if (sentAt != null && sentAt > 0) {
+        final rtt = DateTime.now().millisecondsSinceEpoch / 1000 - sentAt;
+        if (rtt >= 0 && rtt < 10) _clientRtt = rtt;
+      }
+    }
+    final ignore = state['ignoringOnTheFly'];
+    if (ignore is Map) {
+      final serverIgnore = ignore['server'];
+      final clientIgnore = ignore['client'];
+      if (serverIgnore is num) _serverIgnoring = serverIgnore.toInt();
+      if (clientIgnore is num && clientIgnore.toInt() == _clientIgnoring) {
+        _clientIgnoring = 0;
+      }
+    }
+    if (state['playstate'] is Map && _clientIgnoring == 0) {
+      final playstate = Map<String, dynamic>.from(state['playstate'] as Map);
+      final setBy = '${playstate['setBy'] ?? ''}';
+      if (!plexTogetherIsSelf(setBy, _username())) {
+        unawaited(() async {
+          await applyRemote(plexTogetherPlaystateFrom(playstate));
+          // Reply after the seek or pause lands, otherwise this client
+          // reports the old position and pulls the room back.
+          _sendState();
+        }());
+        return;
+      }
+    }
+    // The server drops a client that does not answer State pings, which is
+    // why pause and skip stopped reaching the other person.
+    _sendState();
   }
 
   void _upsert(String name, Map<String, dynamic> info) {
@@ -437,9 +473,26 @@ class PlexTogetherService extends ChangeNotifier {
       _pendingRemote = playstate;
       return;
     }
+    if (_applyInFlight) {
+      _queuedRemote = playstate;
+      return;
+    }
+    final localPosition = _playback.state.position.inMilliseconds / 1000;
+    if (!plexTogetherShouldApply(
+      incoming: playstate,
+      previous: _lastRemote,
+      localPosition: localPosition,
+      localPaused: _playback.state.isPaused,
+    )) {
+      return;
+    }
+    _applyInFlight = true;
     _applyingRemote = true;
     try {
-      if (playstate.doSeek) {
+      if (plexTogetherShouldSeek(
+        incoming: playstate,
+        localPosition: localPosition,
+      )) {
         await _playback.seekTo(
           Duration(milliseconds: (playstate.position * 1000).round()),
         );
@@ -449,8 +502,16 @@ class PlexTogetherService extends ChangeNotifier {
       } else {
         await _playback.resume();
       }
+      _lastRemote = playstate;
+      _lastPaused = playstate.paused;
+      _lastPosition = playstate.position;
+      _lastSampleAt = DateTime.now();
     } finally {
       _applyingRemote = false;
+      _applyInFlight = false;
+      final queued = _queuedRemote;
+      _queuedRemote = null;
+      if (queued != null) unawaited(applyRemote(queued));
     }
   }
 
@@ -458,21 +519,7 @@ class PlexTogetherService extends ChangeNotifier {
     final pending = _pendingRemote;
     _pendingRemote = null;
     if (pending == null) return;
-    _applyingRemote = true;
-    try {
-      if (pending.doSeek) {
-        await _playback.seekTo(
-          Duration(milliseconds: (pending.position * 1000).round()),
-        );
-      }
-      if (pending.paused) {
-        await _playback.pause();
-      } else {
-        await _playback.resume();
-      }
-    } finally {
-      _applyingRemote = false;
-    }
+    await applyRemote(pending);
   }
 
   void setReady(bool isReady) {
@@ -489,39 +536,80 @@ class PlexTogetherService extends ChangeNotifier {
   void _beginLocalSync() {
     if (_syncLocal) return;
     _syncLocal = true;
+    _lastPaused = _playback.state.isPaused;
+    _lastPosition = _playback.state.position.inMilliseconds / 1000;
+    _lastSampleAt = DateTime.now();
+    _startHeartbeat();
+    _sendState(stateChange: true);
+  }
+
+  void _startHeartbeat() {
     _syncTimer?.cancel();
-    _syncTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+    _syncTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
       _broadcastLocalState();
     });
   }
 
   void _broadcastLocalState() {
-    if (!connected || !_syncLocal || _applyingRemote) return;
+    if (_socket == null || _applyingRemote) return;
     final paused = _playback.state.isPaused;
     final position = _playback.state.position.inMilliseconds / 1000;
-    final pausedChanged = _lastPaused != paused;
-    final seeked =
-        _lastPosition != null && (position - _lastPosition!).abs() > 1.5;
-    if (!pausedChanged && !seeked && _lastPaused != null) {
+    final now = DateTime.now();
+    final elapsed = _lastSampleAt == null
+        ? 0.0
+        : now.difference(_lastSampleAt!).inMilliseconds / 1000;
+    final pausedChanged = _syncLocal && _lastPaused != null && _lastPaused != paused;
+    final seeked = _syncLocal &&
+        plexTogetherLocalSeek(
+          position: position,
+          lastPosition: _lastPosition,
+          lastPaused: _lastPaused,
+          elapsedSeconds: elapsed,
+        );
+    if (_syncLocal) {
+      _lastPaused = paused;
       _lastPosition = position;
+      _lastSampleAt = now;
+    }
+    if (pausedChanged || seeked) {
+      _sendState(stateChange: true, doSeek: seeked);
       return;
     }
-    _lastPaused = paused;
-    _lastPosition = position;
-    _send({
-      'State': {
-        'ping': {
-          'latencyCalculation': _lastPing?['latencyCalculation'],
-          'clientLatencyCalculation': DateTime.now().millisecondsSinceEpoch / 1000,
-          'clientRtt': 0,
-        },
-        'playstate': {
-          'paused': paused,
-          'position': position,
-          'doSeek': seeked,
-        },
+    final lastSent = _lastStateSentAt;
+    if (lastSent == null || now.difference(lastSent) >= const Duration(seconds: 1)) {
+      _sendState();
+    }
+  }
+
+  void _sendState({bool stateChange = false, bool doSeek = false}) {
+    if (_socket == null) return;
+    final paused = _playback.state.isPaused;
+    final position = _playback.state.position.inMilliseconds / 1000;
+    if (stateChange) _clientIgnoring += 1;
+    final state = <String, dynamic>{
+      'ping': {
+        if (_lastPing?['latencyCalculation'] != null)
+          'latencyCalculation': _lastPing!['latencyCalculation'],
+        'clientLatencyCalculation': DateTime.now().millisecondsSinceEpoch / 1000,
+        'clientRtt': _clientRtt,
       },
-    });
+    };
+    if (stateChange || _clientIgnoring == 0 || _serverIgnoring != 0) {
+      state['playstate'] = {
+        'paused': paused,
+        'position': position,
+        if (doSeek) 'doSeek': true,
+      };
+    }
+    if (_serverIgnoring != 0 || _clientIgnoring != 0) {
+      state['ignoringOnTheFly'] = {
+        if (_serverIgnoring != 0) 'server': _serverIgnoring,
+        if (_clientIgnoring != 0) 'client': _clientIgnoring,
+      };
+    }
+    if (_serverIgnoring != 0) _serverIgnoring = 0;
+    _lastStateSentAt = DateTime.now();
+    _send({'State': state});
   }
 
   void _send(Map<String, dynamic> payload) {
@@ -546,7 +634,17 @@ class PlexTogetherService extends ChangeNotifier {
     sessionUsers.clear();
     _lastPaused = null;
     _lastPosition = null;
+    _lastSampleAt = null;
+    _lastStateSentAt = null;
     _pendingRemote = null;
+    _queuedRemote = null;
+    _lastRemote = null;
+    _assignedUsername = null;
+    _clientIgnoring = 0;
+    _serverIgnoring = 0;
+    _clientRtt = 0;
+    _applyInFlight = false;
+    _applyingRemote = false;
     if (shouldDelete) {
       try {
         await _ensureApi()?.deleteRoom(current.id);

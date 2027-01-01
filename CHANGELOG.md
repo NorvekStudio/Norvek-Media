@@ -3,6 +3,13 @@
 Norvek Media is a GPL-3.0 fork of [Moonfin](https://github.com/Moonfin-Client/Moonfin-Core).
 This file records the Norvek changes on top of Moonfin 3.2.0.
 
+## 3.2.2 — 2027-01-01
+
+Author: QuirkyCarlos  
+Source: https://github.com/NorvekStudio/Norvek-Media
+
+- Watch Together now keeps answering the Plex sync server, so pause, play, and skip reach the other person.
+
 ## 3.2.1 — 2026-12-28
 
 Author: QuirkyCarlos  

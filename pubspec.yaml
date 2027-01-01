@@ -1,7 +1,7 @@
 name: moonfin
 description: "Norvek Media - Plex media client based on Moonfin"
 publish_to: 'none'
-version: 3.2.1+30000171
+version: 3.2.2+30000172
 
 moonfin:
   beta: false
