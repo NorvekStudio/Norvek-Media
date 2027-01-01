@@ -13,6 +13,7 @@ export 'src/models/device_info.dart';
 export 'src/models/enums.dart';
 export 'src/models/server_models.dart';
 export 'src/models/playback_models.dart';
+export 'src/models/playback_session_ended_exception.dart';
 export 'src/models/system_models.dart';
 export 'src/models/access_schedule.dart';
 export 'src/models/user_image_upload.dart';

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:playback_core/playback_core.dart';
 
 import '../../data/services/log_service.dart';
+import '../screens/playback/playback_ended_by_server.dart';
 import 'destinations.dart';
 
 typedef PlaybackStarter = Future<bool> Function(PlaybackLaunchSession? session);
@@ -44,10 +45,22 @@ Future<bool> launchPlayerWhilePreparing(
   if (!context.mounted) return false;
 
   if (destination != Destinations.videoPlayer) {
-    final started = await startPlayback(null);
-    if (!started || !context.mounted) return false;
-    await context.push(destination);
-    return true;
+    try {
+      final started = await startPlayback(null);
+      if (!started) {
+        _showLaunchFailureAfterClose(manager.bringupState);
+        return false;
+      }
+      if (!context.mounted) return false;
+      await context.push(destination);
+      return true;
+    } on PlaybackRefusedException catch (refusal) {
+      _showLaunchFailureAfterClose(manager.bringupState, refusal);
+      return false;
+    } catch (error) {
+      _showLaunchFailureAfterClose(manager.bringupState, error);
+      rethrow;
+    }
   }
 
   if (_activeVideoLaunch != null) {
@@ -131,6 +144,12 @@ Future<bool> launchPlayerWhilePreparing(
       if (context.mounted) {
         _closePlayerRoute(context, session);
       }
+      if (session.isActive) {
+        _showLaunchFailureAfterClose(
+          manager.bringupState,
+          startedNothing ? 'Playback failed.' : null,
+        );
+      }
       manager.cancelPlaybackPreparation();
       return false;
     }
@@ -150,19 +169,19 @@ Future<bool> launchPlayerWhilePreparing(
   } on _PlaybackLaunchCanceledException {
     manager.cancelPlaybackPreparation();
     return false;
-  } on PlaybackRefusedException {
-    // The server said no and the player showed why (its bringup failed with
-    // the server's message), so close it like any start that didn't play.
-    // It isn't a crash.
+  } on PlaybackRefusedException catch (refusal) {
+    // The server said no. Keep its message up after the player closes.
     if (context.mounted) {
       _closePlayerRoute(context, session);
     }
+    _showLaunchFailureAfterClose(manager.bringupState, refusal);
     manager.cancelPlaybackPreparation();
     return false;
-  } catch (_) {
+  } catch (error) {
     if (context.mounted) {
       _closePlayerRoute(context, session);
     }
+    _showLaunchFailureAfterClose(manager.bringupState, error);
     manager.cancelPlaybackPreparation();
     rethrow;
   } finally {
@@ -192,6 +211,27 @@ bool _videoPlayerRoutePresent(BuildContext context) {
     // Router not usable, so treat the slot as held and never steal on doubt.
     return true;
   }
+}
+
+void _showLaunchFailureAfterClose(PlaybackBringupState state, [Object? error]) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    _showLaunchFailure(state, error);
+  });
+}
+
+void _showLaunchFailure(PlaybackBringupState state, [Object? error]) {
+  if (state.phase == PlaybackBringupPhase.failed) {
+    final message = state.error?.trim();
+    showPlaybackErrorDialog(
+      (message == null || message.isEmpty) ? 'Playback failed.' : message,
+    );
+    return;
+  }
+  if (error == null) return;
+  final text = error is PlaybackRefusedException
+      ? error.message.trim()
+      : error.toString().trim();
+  if (text.isNotEmpty) showPlaybackErrorDialog(text);
 }
 
 void _closePlayerRoute(BuildContext context, PlaybackLaunchSession session) {

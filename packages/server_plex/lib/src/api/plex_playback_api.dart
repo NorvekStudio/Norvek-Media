@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:dio/dio.dart';
@@ -448,12 +449,15 @@ class PlexPlaybackApi implements PlaybackApi {
       : null;
 
   /// Plex keeps resume points and watched state through its timeline, which
-  /// ignores a report that has no runtime.
-  Future<void> _timeline(Map<String, dynamic> info, String state) {
+  /// ignores a report that has no runtime. The official timeline answer can
+  /// also carry `terminationCode` and `terminationText` when the server ended
+  /// the session, including after `/status/sessions/terminate`.
+  Future<void> _timeline(Map<String, dynamic> info, String state) async {
     final session = info['PlaySessionId'];
     final live = state == 'stopped' ? _live.remove(session) : _live[session];
+    final Response<dynamic> response;
     if (live != null) {
-      return _dio.get<dynamic>(
+      response = await _dio.get<dynamic>(
         '/:/timeline',
         queryParameters: {
           'ratingKey': live.ratingKey,
@@ -464,28 +468,65 @@ class PlexPlaybackApi implements PlaybackApi {
           'X-Plex-Session-Identifier': session,
         },
       );
+    } else if (plexChannelOf('${info['ItemId']}') != null) {
+      // A free channel has nothing on the server to report to.
+      return;
+    } else {
+      final span = state == 'stopped'
+          ? _spans.remove(session)
+          : _spans[session];
+      final key = span?.key ?? info['ItemId'];
+      final runTime = info['RunTimeTicks'] as int?;
+      final duration =
+          span?.total ?? (runTime == null ? null : runTime ~/ 10000);
+      final time =
+          (span?.offset ?? 0) + (info['PositionTicks'] as int? ?? 0) ~/ 10000;
+      response = await _dio.get<dynamic>(
+        '/:/timeline',
+        queryParameters: {
+          'ratingKey': key,
+          'key': '/library/metadata/$key',
+          'state': state,
+          // Plex turns down a report past the end, and the last report of a
+          // file often runs a frame over, which would leave the session open.
+          'time': duration == null ? time : min(time, duration),
+          'duration': ?duration,
+          if (session is String) 'X-Plex-Session-Identifier': session,
+        },
+      );
     }
-    // A free channel has nothing on the server to report to.
-    if (plexChannelOf('${info['ItemId']}') != null) return Future.value();
-    final span = state == 'stopped' ? _spans.remove(session) : _spans[session];
-    final key = span?.key ?? info['ItemId'];
-    final runTime = info['RunTimeTicks'] as int?;
-    final duration = span?.total ?? (runTime == null ? null : runTime ~/ 10000);
-    final time =
-        (span?.offset ?? 0) + (info['PositionTicks'] as int? ?? 0) ~/ 10000;
-    return _dio.get<dynamic>(
-      '/:/timeline',
-      queryParameters: {
-        'ratingKey': key,
-        'key': '/library/metadata/$key',
-        'state': state,
-        // Plex turns down a report past the end, and the last report of a
-        // file often runs a frame over, which would leave the session open.
-        'time': duration == null ? time : min(time, duration),
-        'duration': ?duration,
-        if (session is String) 'X-Plex-Session-Identifier': session,
-      },
+    // A stop we sent ourselves can still carry the old termination. The
+    // player is already leaving, so only a live report has to act on it.
+    if (state != 'stopped') _throwIfTerminated(response.data);
+  }
+
+  /// Plex documents an admin stop on the timeline answer: `terminationCode`
+  /// is why the session ended, and `terminationText` is the sentence the
+  /// client shows. Example code 2006 is an admin terminate.
+  static void _throwIfTerminated(dynamic data) {
+    final container = _timelineContainer(data);
+    if (container == null) return;
+    final code = container['terminationCode'];
+    final text = '${container['terminationText'] ?? ''}'.trim();
+    if (code == null && text.isEmpty) return;
+    throw PlaybackSessionEndedException(
+      text.isEmpty ? 'Playback was stopped from this server.' : text,
     );
+  }
+
+  static Map? _timelineContainer(dynamic data) {
+    if (data is Map) {
+      final container = data['MediaContainer'];
+      return container is Map ? container : data;
+    }
+    if (data is String && data.isNotEmpty) {
+      try {
+        return _timelineContainer(jsonDecode(data));
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
   }
 
   @override

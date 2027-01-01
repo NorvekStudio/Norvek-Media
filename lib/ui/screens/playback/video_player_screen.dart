@@ -437,6 +437,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   StreamSubscription<void>? _completedSub;
   StreamSubscription<void>? _staleReturnSub;
   StreamSubscription<String>? _endedByServerSub;
+  String? _serverStopMessage;
   bool _isRestoringPosition = false;
   DateTime? _suppressSeekPromptsUntil;
   bool _wasPlayingBeforeScreenLock = false;
@@ -641,8 +642,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   bool get _isCurrentPreroll => _isPrerollQueueItem(_queue.currentItem);
 
-  bool get _isCinemaSkipVisible =>
-      _isCurrentPreroll && _cinemaSkip.visible;
+  bool get _isCinemaSkipVisible => _isCurrentPreroll && _cinemaSkip.visible;
 
   void _configureCinemaSkip() => _cinemaSkip.configure(
     enabled: _prefs.get(UserPreferences.cinemaModeSkipEnabled),
@@ -743,11 +743,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     final client = item != null
         ? _clientForItem(item)
         : GetIt.instance<MediaServerClient>();
-    return MediaSegmentService(
-      client,
-      client.features,
-      _prefs,
-    );
+    return MediaSegmentService(client, client.features, _prefs);
   }
 
   void _ensureDesktopOverlayFocus() {
@@ -1001,13 +997,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     unawaited(_syncAutoHdrSwitching());
     _positionSub = _state.positionStream.listen(_onPositionUpdate);
     _endedByServerSub = _manager.endedByServerStream.listen((message) {
-      // Throttled like the player's other errors, so a repeat of the same
-      // text doesn't stack.
-      if (mounted) {
-        _showThrottledPlaybackError(
-          playbackEndedByServerText(context, message),
-        );
-      }
+      // Keep the sentence until the player route is gone. Showing it now
+      // would put a dialog on top, and leaving playback pops that dialog.
+      _serverStopMessage = message;
     });
     void leavePlayer(void _) {
       if (!mounted || _isStopping) return;
@@ -1288,6 +1280,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     _completedSub?.cancel();
     _staleReturnSub?.cancel();
     _endedByServerSub?.cancel();
+    final stopMessage = _serverStopMessage;
+    _serverStopMessage = null;
+    if (stopMessage != null && stopMessage.trim().isNotEmpty) {
+      showPlaybackStoppedByServer(stopMessage);
+    }
     _tvBackgroundExitTimer?.cancel();
     _pausedBackgroundExit.dispose();
     FocusManager.instance.removeListener(_restoreOverlayFocus);
@@ -1405,9 +1402,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     }
     _lastCastErrorAt = now;
     _lastCastErrorMessage = message;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _showThrottledPlaybackError(String message) {
@@ -1427,14 +1423,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
 
     _lastPlaybackErrorAt = now;
     _lastPlaybackErrorMessage = normalized;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(normalized)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(normalized)));
   }
 
   void _showBringupFailureIfAny(PlaybackBringupState state) {
     final message = playbackFailureText(context, state);
-    if (message != null) _showThrottledPlaybackError(message);
+    if (message != null) showPlaybackErrorDialog(message);
   }
 
   Future<void> _refreshRemoteVolume() async {
@@ -2831,9 +2826,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     _lastOutroMarkedItemId = itemId;
     try {
       final mutations = ItemMutationRepository(_clientForQueueItem(item));
-      unawaited(
-        mutations.setPlayed(itemId, isPlayed: true).catchError((_) {}),
-      );
+      unawaited(mutations.setPlayed(itemId, isPlayed: true).catchError((_) {}));
       final raw = _rawDataForQueueItem(item);
       if (raw != null) {
         final existingUserData = raw['UserData'];
@@ -2972,7 +2965,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       });
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _cancelPopAfterBackKeyUp = runAfterBackKeyUp(_popPlayerRoute);
+        _cancelPopAfterBackKeyUp = runAfterBackKeyUp(() {
+          _popPlayerRoute();
+          final message = _serverStopMessage;
+          _serverStopMessage = null;
+          if (message != null && message.trim().isNotEmpty) {
+            showPlaybackStoppedByServer(message);
+          }
+        });
       });
     }
     unawaited(
@@ -3155,8 +3155,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       if (!mounted || !_controlsVisible || _isOsdLocked) return;
       // A retry lands a few frames late, so a press may already have moved
       // focus on to the buttons. It stays there.
-      if (attempt > 0 &&
-          FocusManager.instance.primaryFocus != _overlayFocus) {
+      if (attempt > 0 && FocusManager.instance.primaryFocus != _overlayFocus) {
         return;
       }
       _tvSeekbarFocus.requestFocus();
@@ -4389,7 +4388,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
             onHorizontalDragUpdate: swipeSeek ? _onSwipeSeekUpdate : null,
             onHorizontalDragEnd: swipeSeek ? _onSwipeSeekEnd : null,
             onLongPressStart: holdForSpeed ? _onSurfaceLongPressStart : null,
-            onLongPressEnd: holdForSpeed ? (_) => _onSurfaceLongPressEnd() : null,
+            onLongPressEnd: holdForSpeed
+                ? (_) => _onSurfaceLongPressEnd()
+                : null,
             onLongPressCancel: holdForSpeed ? _onSurfaceLongPressEnd : null,
             behavior: HitTestBehavior.opaque,
             child: Listener(
@@ -4406,7 +4407,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                   ? _handleScrollSignal
                   : null,
               child: MouseRegion(
-                cursor: PlatformDetection.useDesktopUi &&
+                cursor:
+                    PlatformDetection.useDesktopUi &&
                         !_controlsVisible &&
                         !_isCinemaSkipVisible
                     ? SystemMouseCursors.none
@@ -4465,6 +4467,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       if (_castOwnsTransport) _buildCastingCover(),
                       _buildTrickplayVideoCover(),
                       _buildBringupOverlay(context),
+                      _buildFailureOverlay(context),
                       if (_isRestoringPosition)
                         const Positioned.fill(
                           child: ColoredBox(color: Colors.black),
@@ -4580,26 +4583,34 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                         ),
                       if (_isCinemaSkipVisible)
                         SkipSegmentOverlay(
-                          key: ValueKey('cinema-preroll-${_cinemaSkip.generation}'),
+                          key: ValueKey(
+                            'cinema-preroll-${_cinemaSkip.generation}',
+                          ),
                           segment: MediaSegment(
                             id: '__cinema_preroll__${_cinemaSkip.generation}',
-                            itemId: _itemIdForQueueItem(_queue.currentItem) ?? '',
+                            itemId:
+                                _itemIdForQueueItem(_queue.currentItem) ?? '',
                             type: MediaSegmentType.preview,
                             start: Duration.zero,
                             end: _cinemaSkip.duration,
                           ),
-                          actionLabel: AppLocalizations.of(context).settingsSkip,
+                          actionLabel: AppLocalizations.of(context)
+                              .settingsSkip,
                           focusNode: _tvSkipSegmentFocus,
                           onSkip: _cinemaSkip.skip,
                           onDismiss: _dismissCinemaSkip,
                           positionStream: _state.positionStream,
                           initialPosition: _state.position,
-                          rightInset: 24.0 +
-                              (PlatformDetection.isMobile && !PlatformDetection.isTV
+                          rightInset:
+                              24.0 +
+                              (PlatformDetection.isMobile &&
+                                      !PlatformDetection.isTV
                                   ? MediaQuery.viewPaddingOf(context).right
                                   : 0),
-                          bottomInset: MediaQuery.viewPaddingOf(context).bottom +
-                              (PlatformDetection.isMobile && !PlatformDetection.isTV
+                          bottomInset:
+                              MediaQuery.viewPaddingOf(context).bottom +
+                              (PlatformDetection.isMobile &&
+                                      !PlatformDetection.isTV
                                   ? 16
                                   : 24),
                         ),
@@ -4613,13 +4624,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                               _nextUpItem!.primaryImageTag != null &&
                                   _prefs.get(UserPreferences.nextUpBehavior) !=
                                       NextUpBehavior.minimal
-                              ? _clientForItem(
-                                  _nextUpItem!,
-                                ).imageApi.getPrimaryImageUrl(
-                                  _nextUpItem!.id,
-                                  maxWidth: 400,
-                                  tag: _nextUpItem!.primaryImageTag,
-                                )
+                              ? _clientForItem(_nextUpItem!).imageApi
+                                    .getPrimaryImageUrl(
+                                      _nextUpItem!.id,
+                                      maxWidth: 400,
+                                      tag: _nextUpItem!.primaryImageTag,
+                                    )
                               : null,
                           timeoutMs: _prefs.get(UserPreferences.nextUpTimeout),
                           onPlayNext: _handleNextUpPlay,
@@ -4778,9 +4788,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                 child: Align(
                   alignment: const Alignment(0, -0.4),
                   child: Text(
-                    AppLocalizations.of(
-                      context,
-                    ).playerPlayingInPictureInPicture,
+                    AppLocalizations.of(context)
+                        .playerPlayingInPictureInPicture,
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white70, fontSize: 28),
                   ),
@@ -4914,9 +4923,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     return _withDisplayMatchFps((fps) {
       final label = fps == null
           ? _bringupLabel()
-          : AppLocalizations.of(
-              context,
-            ).playerMatchingDisplayRate(frameRateLabel(fps));
+          : AppLocalizations.of(context)
+                .playerMatchingDisplayRate(frameRateLabel(fps));
       return Positioned.fill(
         child: IgnorePointer(
           child: DecoratedBox(
@@ -4928,6 +4936,48 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         ),
       );
     });
+  }
+
+  Widget _buildFailureOverlay(BuildContext context) {
+    final message = playbackFailureText(context, _bringupState);
+    if (message == null) return const SizedBox.shrink();
+    return Positioned.fill(
+      child: ColoredBox(
+        color: Colors.black,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Playback Error',
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: Colors.white),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  const SizedBox(height: 20),
+                  TextButton(
+                    onPressed: () => unawaited(_exitPlayback()),
+                    child: Text(
+                      MaterialLocalizations.of(context).closeButtonLabel,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildBufferingIndicator() {
@@ -4957,9 +5007,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
             // While the TV switches to the video's rate, say so instead.
             final shown = fps == null
                 ? label
-                : AppLocalizations.of(
-                    context,
-                  ).playerMatchingDisplayRate(frameRateLabel(fps));
+                : AppLocalizations.of(context)
+                      .playerMatchingDisplayRate(frameRateLabel(fps));
             return PlacedPlayerLoadingOverlay(label: shown);
           }),
         );
@@ -5482,11 +5531,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       return null;
     }
 
-    return _clientForQueueItem(item).imageApi.getLogoImageUrl(
-      normalizedItemId,
-      maxWidth: 420,
-      tag: normalizedTag,
-    );
+    return _clientForQueueItem(item).imageApi
+        .getLogoImageUrl(normalizedItemId, maxWidth: 420, tag: normalizedTag);
   }
 
   String? _artworkUrlForQueueItem(dynamic item) {
@@ -5817,7 +5863,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     );
   }
 
-
   /// The seek bar slider itself, lifted out so the marker layer can stack
   /// over it without pushing the whole tree past the line limit.
   Widget _buildSeekSlider({
@@ -5829,16 +5874,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       data: osdSeekBarTheme(thumbFocused: _seekbarFocused),
       child: Slider(
         value: positionMs.clamp(0.0, durationMs),
-        secondaryTrackValue: bufferMs.clamp(
-          0.0,
-          durationMs,
-        ),
+        secondaryTrackValue: bufferMs.clamp(0.0, durationMs),
         max: durationMs,
         onChangeStart: (v) {
-          _suppressSeekPrompts(
-            duration:
-                _seekDragPromptSuppressionDuration,
-          );
+          _suppressSeekPrompts(duration: _seekDragPromptSuppressionDuration);
           _pendingScrubSeekTarget = null;
           _beginScrub();
           setState(() {
@@ -5849,14 +5888,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         },
         onChanged: (v) {
           _suppressSeekPrompts(
-            duration:
-                _seekDragPromptSuppressionDuration,
+            duration: _seekDragPromptSuppressionDuration,
             dismissVisiblePrompts: false,
           );
           setState(() => _seekValue = v);
-          _prefetchVisibleTrickplayPreview(
-            Duration(milliseconds: v.round()),
-          );
+          _prefetchVisibleTrickplayPreview(Duration(milliseconds: v.round()));
         },
         onChangeEnd: (v) {
           _suppressSeekPrompts();
@@ -6136,10 +6172,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         MediaQuery.of(context).orientation == Orientation.portrait) {
       return Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildDockedTransportRow(),
-          _buildSecondaryControlsRow(),
-        ],
+        children: [_buildDockedTransportRow(), _buildSecondaryControlsRow()],
       );
     }
     return Row(
@@ -8147,8 +8180,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// its crop.
   ZoomMode get _effectiveZoomMode {
     if (!_letterboxCropApplied) return _zoomMode;
-    final fullscreen =
-        !PlatformDetection.useDesktopUi || _isDesktopFullscreen;
+    final fullscreen = !PlatformDetection.useDesktopUi || _isDesktopFullscreen;
     final cropper = _activeMediaKitBackend?.letterboxCropper;
     if (cropper is MpvLetterboxCropper) {
       final screen = MediaQuery.sizeOf(context);
@@ -8182,8 +8214,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         _showPlayerToast(switch (result) {
           LetterboxScanResult.cropped => l10n.playerBlackBarsCropped,
           LetterboxScanResult.noBars => l10n.playerNoBlackBarsFound,
-          LetterboxScanResult.inconclusive =>
-            l10n.playerBlackBarsNotDetected,
+          LetterboxScanResult.inconclusive => l10n.playerBlackBarsNotDetected,
         });
       });
     }
@@ -8729,9 +8760,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         position: position,
       );
 
-  bool get _isPlayingShown => _castOwnsTransport
-      ? castReportsPlaying(_castService)
-      : _displayPlaying;
+  bool get _isPlayingShown =>
+      _castOwnsTransport ? castReportsPlaying(_castService) : _displayPlaying;
 
   Duration get _transportPosition => _castOwnsTransport
       ? Duration(microseconds: _castService.remotePositionNotifier.value ~/ 10)
@@ -8939,7 +8969,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         CastTargetKind.dlna => 'DLNA',
         _ => l10n.cast,
       };
-      _showThrottledCastError(l10n.castActionFailed(label, describeError(e, l10n)));
+      _showThrottledCastError(
+        l10n.castActionFailed(label, describeError(e, l10n)),
+      );
     }
   }
 
@@ -9246,7 +9278,8 @@ class _ChapterRowState extends State<_ChapterRow> {
           const stride = _PlayerRowTile.landscapeWidth + _gap;
           final viewport = constraints.maxWidth;
           final content = 2 * _padding + widget.count * stride - _gap;
-          final centered = _padding +
+          final centered =
+              _padding +
               widget.initialIndex * stride -
               (viewport - _PlayerRowTile.landscapeWidth) / 2;
           _controller ??= ScrollController(

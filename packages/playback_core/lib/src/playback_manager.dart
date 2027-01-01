@@ -195,6 +195,7 @@ class PlaybackManager implements AudioOwnable {
     PlayerBackend currentBackend,
   )?
   _backendSelector;
+
   /// Returns the reason this client refused direct play, or null to let
   /// the resolution stand. A reason is needed because a client-side
   /// refusal leaves the server's transcodingReasons empty, so a report
@@ -221,10 +222,26 @@ class PlaybackManager implements AudioOwnable {
   _startupRecoveryDecider;
   void Function(PlaybackDecisionContext context)? _playbackDecisionLogger;
   void Function(String message)? _diagnosticLogger;
-  int? Function(List<Map<String, dynamic>> audioStreams, int? explicitIndex, int? serverIndex)? audioTrackSelector;
-  int? Function(List<Map<String, dynamic>> subtitleStreams, List<Map<String, dynamic>> audioStreams, int? explicitIndex)? subtitleTrackSelector;
-  int? Function(String itemId, List<Map<String, dynamic>> subtitleStreams)? secondarySubtitleTrackSelector;
-  Future<void> Function(String itemId, int streamIndex, Map<String, dynamic>? stream)? onSecondarySubtitleTrackSelected;
+  int? Function(
+    List<Map<String, dynamic>> audioStreams,
+    int? explicitIndex,
+    int? serverIndex,
+  )?
+  audioTrackSelector;
+  int? Function(
+    List<Map<String, dynamic>> subtitleStreams,
+    List<Map<String, dynamic>> audioStreams,
+    int? explicitIndex,
+  )?
+  subtitleTrackSelector;
+  int? Function(String itemId, List<Map<String, dynamic>> subtitleStreams)?
+  secondarySubtitleTrackSelector;
+  Future<void> Function(
+    String itemId,
+    int streamIndex,
+    Map<String, dynamic>? stream,
+  )?
+  onSecondarySubtitleTrackSelected;
   final QueueService queueService = QueueService();
   final PlayerState state = PlayerState();
   final Set<PlayerBackend> _retainedBackends = <PlayerBackend>{};
@@ -341,6 +358,7 @@ class PlaybackManager implements AudioOwnable {
   /// codec) follows it with a generic error, which must not be taken for a
   /// lost connection.
   String? _lastPlayerErrorKind;
+
   /// Bumped whenever an item starts afresh (not a reopen of the one that
   /// was playing). A re-resolve's teardown flag and a recovery's hold on
   /// failed bringup states belong to the item they were taken for: one still
@@ -393,6 +411,7 @@ class PlaybackManager implements AudioOwnable {
         return _liveRecoveryDebounce;
     }
   }
+
   int _liveRecoveryAttempts = 0;
   DateTime? _lastLiveRecoveryAt;
 
@@ -435,6 +454,7 @@ class PlaybackManager implements AudioOwnable {
   static const _reconnectProvenAfter = Duration(seconds: 30);
   DateTime? _reconnectStartedAt;
   int _reconnectAttempts = 0;
+
   /// Bumped whenever a reconnect ends, so an attempt that outlives its
   /// reconnect (the queue moved on while it was reopening) neither blocks
   /// nor schedules the next reconnect's retries.
@@ -735,16 +755,20 @@ class PlaybackManager implements AudioOwnable {
       StreamController<PlaybackBringupState>.broadcast();
   final _sessionEndedController = StreamController<void>.broadcast();
   final _endedByServerController = StreamController<String>.broadcast();
+
   /// The queue item whose session the server ended on purpose, so nothing
   /// reopens it; a new start of any item clears it, except one made while
   /// that item's stop still runs.
   dynamic _endedByServerItem;
+
   /// True while the stop of an ended session runs. A start of the ended item
   /// meanwhile (a Next or a queue pick that repeats it) is turned away.
   bool _endingByServer = false;
+
   /// The server session the player streams from. A replan keeps it; a fresh
   /// start replaces it, so a late refusal from the old one stops nothing.
   String? _ownedPlaySessionId;
+
   /// Bumped when the viewer asks for something else to play (another item,
   /// queue or source) and there is one, unlike a Stop, a Next at the end of
   /// the queue or one that repeats the current item. A server-ended stop
@@ -862,20 +886,23 @@ class PlaybackManager implements AudioOwnable {
       ].reduce((a, b) => a > b ? a : b),
     );
   }
+
   Stream<PlayerBackend> get backendChangedStream =>
       _backendChangedController.stream;
   PlaybackBringupState get bringupState => _bringupState;
   dynamic _lastPlayedItem;
   dynamic get lastPlayedItem => _lastPlayedItem;
 
-  void Function(String itemId, int? subtitleStreamIndex)? onSubtitleTrackChanged;
+  void Function(String itemId, int? subtitleStreamIndex)?
+  onSubtitleTrackChanged;
   void Function(String itemId, int? audioStreamIndex)? onAudioTrackChanged;
 
   /// Fired only when the viewer picks a track, unlike the changed callbacks
   /// above which also report the automatic pick for a new item and the reset
   /// when one finishes. The index arrives raw, so -1 still reads as subtitles
   /// off rather than as no choice at all.
-  void Function(String itemId, int subtitleStreamIndex)? onSubtitleTrackSelected;
+  void Function(String itemId, int subtitleStreamIndex)?
+  onSubtitleTrackSelected;
   void Function(String itemId, int audioStreamIndex)? onAudioTrackSelected;
 
   Stream<PlaybackBringupState> get bringupStateStream =>
@@ -916,8 +943,9 @@ class PlaybackManager implements AudioOwnable {
   static const secondarySubtitleMinOffset = 0.0;
   static const secondarySubtitleMaxOffset = 0.06;
 
-  static double clampSecondarySubtitleOffset(double value) =>
-      value.clamp(secondarySubtitleMinOffset, secondarySubtitleMaxOffset).toDouble();
+  static double clampSecondarySubtitleOffset(double value) => value
+      .clamp(secondarySubtitleMinOffset, secondarySubtitleMaxOffset)
+      .toDouble();
 
   int? get secondarySubtitleStreamIndex => _secondarySubtitleStreamIndex;
   double get secondarySubtitleDelaySeconds => _secondarySubtitleDelaySeconds;
@@ -1135,8 +1163,9 @@ class PlaybackManager implements AudioOwnable {
     // Music and audiobooks are audio whatever their streams say. Media3 only
     // plays audio with no view when the payload says audio, so a stray video
     // stream must not change that.
-    final resolvedMediaType =
-        audioLike ? 'audio' : mediaType?.trim().toLowerCase();
+    final resolvedMediaType = audioLike
+        ? 'audio'
+        : mediaType?.trim().toLowerCase();
 
     final Map<String, dynamic>? audioStream;
     if (audioStreamIndex != null) {
@@ -1239,7 +1268,8 @@ class PlaybackManager implements AudioOwnable {
       if (audioStream != null) ...{
         'audioCodec': (audioStream['Codec'] ?? '').toString(),
         'audioProfile': (audioStream['Profile'] ?? '').toString(),
-        if (audioStream['Channels'] is int) 'audioChannels': audioStream['Channels'],
+        if (audioStream['Channels'] is int)
+          'audioChannels': audioStream['Channels'],
       },
       if (audioContainerIndex != null) 'audioStreamIndex': audioContainerIndex,
       if (audioTrackOrdinal != null) 'audioTrackOrdinal': audioTrackOrdinal,
@@ -1248,14 +1278,14 @@ class PlaybackManager implements AudioOwnable {
         'preferredTextLanguage': subtitleStreamLang,
       if (videoStream != null && videoStream['DvProfile'] is int)
         'videoDvProfile': videoStream['DvProfile'],
-      if (videoStream != null && videoStream['DvBlSignalCompatibilityId'] is int)
+      if (videoStream != null &&
+          videoStream['DvBlSignalCompatibilityId'] is int)
         'videoDvBlCompatId': videoStream['DvBlSignalCompatibilityId'],
       if (videoStream != null &&
           (videoStream['Codec']?.toString().isNotEmpty ?? false))
         'videoCodec': videoStream['Codec'].toString().toLowerCase(),
       if (videoFrameRate != null) 'videoFrameRate': videoFrameRate,
-      if (videoRealFrameRate != null)
-        'videoRealFrameRate': videoRealFrameRate,
+      if (videoRealFrameRate != null) 'videoRealFrameRate': videoRealFrameRate,
       if (videoAverageFrameRate != null)
         'videoAverageFrameRate': videoAverageFrameRate,
       'videoInterlaced': videoInterlaced,
@@ -1498,7 +1528,9 @@ class PlaybackManager implements AudioOwnable {
       }
     }
     final type = meta['Type'];
-    return type == 'Audio' || type == 'AudioBook' || meta['MediaType'] == 'Audio';
+    return type == 'Audio' ||
+        type == 'AudioBook' ||
+        meta['MediaType'] == 'Audio';
   }
 
   @override
@@ -1898,12 +1930,12 @@ class PlaybackManager implements AudioOwnable {
     final now = clock();
     final lastAt = _lastLiveRecoveryAt;
     final sinceLast = lastAt == null ? null : now.difference(lastAt);
-    final windowExpired =
-        sinceLast != null && sinceLast >= _liveRecoveryWindow;
+    final windowExpired = sinceLast != null && sinceLast >= _liveRecoveryWindow;
     // The attempt this event would become if it ran now, so it is held for
     // that attempt's own gap rather than a single fixed debounce.
-    final nextAttempt =
-        (sinceLast == null || windowExpired) ? 1 : _liveRecoveryAttempts + 1;
+    final nextAttempt = (sinceLast == null || windowExpired)
+        ? 1
+        : _liveRecoveryAttempts + 1;
     final gap = _liveRecoveryGapBefore(nextAttempt);
     // Hold a burst, never drop one. By the time a second failure arrives the
     // player is usually stopped, and nothing else would ever ask again, so a
@@ -2270,8 +2302,9 @@ class PlaybackManager implements AudioOwnable {
     _audioSelectionExplicit = _pendingItemAudioSelectionExplicit;
     _subtitleSelectionExplicit = _pendingItemSubtitleSelectionExplicit;
     _mediaSourceId = _pendingItemMediaSourceId;
-    _pinnedMediaSourceId =
-        _pendingItemMediaSourcePinned ? _pendingItemMediaSourceId : null;
+    _pinnedMediaSourceId = _pendingItemMediaSourcePinned
+        ? _pendingItemMediaSourceId
+        : null;
     _clearPendingItemOverrides();
     return true;
   }
@@ -2753,7 +2786,8 @@ class PlaybackManager implements AudioOwnable {
     if (_reconnecting &&
         _canReconnect(resolution) &&
         (eventType == 'error' || eventType == 'playerError')) {
-      if (!_reconnectInFlight) _beginReconnect('$eventType ${kind ?? ''}'.trim());
+      if (!_reconnectInFlight)
+        _beginReconnect('$eventType ${kind ?? ''}'.trim());
       return;
     }
 
@@ -2957,8 +2991,8 @@ class PlaybackManager implements AudioOwnable {
       // The ordinary recovery latch is reset during _playCurrentItem, so keep
       // the paired event ID separately. A backend that emits only the typed
       // event needs no generic-error suppression.
-      _suppressedDecoderFailureEventId =
-          event['decoderFailureEventId']?.toString();
+      _suppressedDecoderFailureEventId = event['decoderFailureEventId']
+          ?.toString();
       if (_currentItemIsLive) {
         _abandonLiveRecovery('typed video decoder failure is terminal');
       }
@@ -3158,7 +3192,6 @@ class PlaybackManager implements AudioOwnable {
     } catch (_) {}
   }
 
-
   Future<void> playItems(
     List<dynamic> items, {
     int startIndex = 0,
@@ -3245,8 +3278,8 @@ class PlaybackManager implements AudioOwnable {
     _mediaSourceId = mediaSourceId;
     _pinnedMediaSourceId =
         pinMediaSource && (mediaSourceId?.isNotEmpty ?? false)
-            ? mediaSourceId
-            : null;
+        ? mediaSourceId
+        : null;
     _forceTranscodeForQueue = !enableDirectPlay && !enableDirectStream;
     _directPlayAllowedForQueue = enableDirectPlay;
     _streamFromServerForQueue =
@@ -3808,8 +3841,12 @@ class PlaybackManager implements AudioOwnable {
 
     bool needsReResolve = false;
 
-    final audioStreams = resolution.mediaStreams.where((s) => s['Type'] == 'Audio').toList();
-    final subtitleStreams = resolution.mediaStreams.where((s) => s['Type'] == 'Subtitle').toList();
+    final audioStreams = resolution.mediaStreams
+        .where((s) => s['Type'] == 'Audio')
+        .toList();
+    final subtitleStreams = resolution.mediaStreams
+        .where((s) => s['Type'] == 'Subtitle')
+        .toList();
 
     if (audioTrackSelector != null) {
       final targetIdx = audioTrackSelector!(
@@ -3918,7 +3955,9 @@ class PlaybackManager implements AudioOwnable {
     _itemKnownDuration = _resolvedItemDuration(item, resolution.mediaSourceId);
 
     if (_audioStreamIndex != null && _audioSelectionExplicit) {
-      final audioStreams = resolution.mediaStreams.where((s) => s['Type'] == 'Audio').toList();
+      final audioStreams = resolution.mediaStreams
+          .where((s) => s['Type'] == 'Audio')
+          .toList();
       final stream = audioStreams.firstWhere(
         (s) => s['Index'] == _audioStreamIndex,
         orElse: () => const <String, dynamic>{},
@@ -3936,7 +3975,9 @@ class PlaybackManager implements AudioOwnable {
         _lastExplicitSubtitleLanguage = null;
       } else {
         _lastExplicitSubtitleEnabled = true;
-        final subtitleStreams = resolution.mediaStreams.where((s) => s['Type'] == 'Subtitle').toList();
+        final subtitleStreams = resolution.mediaStreams
+            .where((s) => s['Type'] == 'Subtitle')
+            .toList();
         final stream = subtitleStreams.firstWhere(
           (s) => s['Index'] == _subtitleStreamIndex,
           orElse: () => const <String, dynamic>{},
@@ -3953,8 +3994,9 @@ class PlaybackManager implements AudioOwnable {
       // If it is missing, fall back to the file's default audio track.
       _audioStreamIndex = resolution.selectedAudioStreamIndex;
       if (_audioStreamIndex == null) {
-        final audioStreams =
-            resolution.mediaStreams.where((s) => s['Type'] == 'Audio').toList();
+        final audioStreams = resolution.mediaStreams
+            .where((s) => s['Type'] == 'Audio')
+            .toList();
         if (audioStreams.isNotEmpty) {
           final defaultAudio = audioStreams.firstWhere(
             (s) => s['IsDefault'] == true,
@@ -3970,8 +4012,9 @@ class PlaybackManager implements AudioOwnable {
       // If it is missing, fall back to the file's default subtitle track.
       _subtitleStreamIndex = resolution.selectedSubtitleStreamIndex;
       if (_subtitleStreamIndex == null) {
-        final subtitleStreams =
-            resolution.mediaStreams.where((s) => s['Type'] == 'Subtitle').toList();
+        final subtitleStreams = resolution.mediaStreams
+            .where((s) => s['Type'] == 'Subtitle')
+            .toList();
         if (subtitleStreams.isNotEmpty) {
           final defaultSubtitle = subtitleStreams.firstWhere(
             (s) => s['IsDefault'] == true,
@@ -4055,7 +4098,8 @@ class PlaybackManager implements AudioOwnable {
         secondaryStreams,
       );
       if (restoredSecondaryIndex != null) {
-        _secondarySubtitleStreamIndex = restoredSecondaryIndex >= 0 &&
+        _secondarySubtitleStreamIndex =
+            restoredSecondaryIndex >= 0 &&
                 restoredSecondaryIndex != _subtitleStreamIndex &&
                 canUseAsSecondarySubtitle(restoredSecondaryIndex)
             ? restoredSecondaryIndex
@@ -4120,8 +4164,7 @@ class PlaybackManager implements AudioOwnable {
         _cleanupPreemptedSession(item, resolution, startPosition);
         return;
       }
-      if (autoPlayIntent != null &&
-          !await reconcileLatestPlaybackIntent()) {
+      if (autoPlayIntent != null && !await reconcileLatestPlaybackIntent()) {
         return;
       }
       if (sessionToken != _playbackSessionToken) {
@@ -4251,7 +4294,9 @@ class PlaybackManager implements AudioOwnable {
             itemId: itemId,
             backend: _traceBackendName(_backend),
             playMethod: resolution.playMethod.name,
-            error: startupError.runtimeType.toString(),
+            error: startupError.toString().trim().isEmpty
+                ? 'Playback failed.'
+                : startupError.toString(),
           ),
         );
         Error.throwWithStackTrace(startupError, startupStackTrace);
@@ -4295,8 +4340,7 @@ class PlaybackManager implements AudioOwnable {
 
     // Ready and resume-position work can also take long enough for the viewer
     // to change intent, so reconcile immediately before publishing ready.
-    if (autoPlayIntent != null &&
-        !await reconcileLatestPlaybackIntent()) {
+    if (autoPlayIntent != null && !await reconcileLatestPlaybackIntent()) {
       return;
     }
     if (sessionToken != _playbackSessionToken) {
@@ -4344,13 +4388,25 @@ class PlaybackManager implements AudioOwnable {
       }
     }
 
-    _service?.onPlaybackStart(
+    final startReport = _service?.onPlaybackStart(
       item,
       resolution,
       positionTicks: startTicks,
       audioStreamIndex: _audioStreamIndex,
       subtitleStreamIndex: _subtitleStreamIndex,
     );
+    if (startReport != null) {
+      unawaited(
+        startReport.catchError((Object error) {
+          final ended = _endedByServer(error);
+          if (ended != null &&
+              sessionToken == _playbackSessionToken &&
+              identical(item, queueService.currentItem)) {
+            unawaited(_stopEndedByServer(ended.message));
+          }
+        }),
+      );
+    }
 
     // Live TV played directly from the upstream URL no longer needs the server's
     // live-stream session; close it so only the client's connection remains
@@ -4901,8 +4957,7 @@ class PlaybackManager implements AudioOwnable {
 
   Future<void> previous() async {
     if (await _maybeIntercept(TransportAction.previous)) return;
-    final chapter =
-        previousChapterStart(_currentChapterStarts, state.position);
+    final chapter = previousChapterStart(_currentChapterStarts, state.position);
     if (chapter != null) {
       await seekTo(chapter);
       return;
@@ -5216,7 +5271,8 @@ class PlaybackManager implements AudioOwnable {
   /// Use original embedded track numbers only during direct play.
   int? _secondaryEmbeddedTrackId(int streamIndex) {
     if (_currentResolution?.playMethod != StreamPlayMethod.directPlay ||
-        _embeddedSubtitlesUnavailable || _isSubtitleExternal(streamIndex)) {
+        _embeddedSubtitlesUnavailable ||
+        _isSubtitleExternal(streamIndex)) {
       return null;
     }
     return _mpvTrackIdForStream(streamIndex, 'Subtitle');
@@ -5329,8 +5385,11 @@ class PlaybackManager implements AudioOwnable {
         final selectedStream = selectedIndex == null
             ? null
             : _currentMediaStreams
-                .where((s) => s['Type'] == 'Subtitle' && s['Index'] == selectedIndex)
-                .firstOrNull;
+                  .where(
+                    (s) =>
+                        s['Type'] == 'Subtitle' && s['Index'] == selectedIndex,
+                  )
+                  .firstOrNull;
         await onSecondarySubtitleTrackSelected?.call(
           itemId,
           selectedIndex ?? -1,
@@ -5601,8 +5660,9 @@ class PlaybackManager implements AudioOwnable {
     }
 
     await _resetSubtitleRendererMode();
-    if (previousWasBurned || (!_isOfflinePlayback &&
-        !(_backend?.supportsRuntimeTrackSelection ?? true))) {
+    if (previousWasBurned ||
+        (!_isOfflinePlayback &&
+            !(_backend?.supportsRuntimeTrackSelection ?? true))) {
       await _reResolveAtCurrentPosition();
       return;
     }
@@ -6018,9 +6078,7 @@ class PlaybackManager implements AudioOwnable {
   /// transcode/directStream), as opposed to a demuxed embedded track.
   bool _isSubtitleDeliveredExternally(int streamIndex) {
     if (_currentResolution == null) return _isSubtitleExternal(streamIndex);
-    return _effectiveExternalSubtitles.any(
-      (s) => s.streamIndex == streamIndex,
-    );
+    return _effectiveExternalSubtitles.any((s) => s.streamIndex == streamIndex);
   }
 
   int? _mpvTrackIdForStream(int streamIndex, String type) =>
@@ -6388,13 +6446,31 @@ class PlaybackManager implements AudioOwnable {
 
     final itemId = MediaStreamResolver.extractItemId(item);
     if (itemId.isNotEmpty) {
-      onSubtitleTrackChanged?.call(itemId, _subtitleStreamIndex != null && _subtitleStreamIndex! >= 0 ? _subtitleStreamIndex : null);
-      onAudioTrackChanged?.call(itemId, _audioStreamIndex != null && _audioStreamIndex! >= 0 ? _audioStreamIndex : null);
+      onSubtitleTrackChanged?.call(
+        itemId,
+        _subtitleStreamIndex != null && _subtitleStreamIndex! >= 0
+            ? _subtitleStreamIndex
+            : null,
+      );
+      onAudioTrackChanged?.call(
+        itemId,
+        _audioStreamIndex != null && _audioStreamIndex! >= 0
+            ? _audioStreamIndex
+            : null,
+      );
     }
   }
 }
 
-enum TransportAction { resume, pause, seek, stop, next, nextAsFinished, previous }
+enum TransportAction {
+  resume,
+  pause,
+  seek,
+  stop,
+  next,
+  nextAsFinished,
+  previous,
+}
 
 enum PlaybackStartupRecoveryDecision { retryWithTranscode, abortPlayback }
 
@@ -6677,7 +6753,8 @@ String _normalizeLanguage(String? language) {
 }
 
 String _toIso3(String language) {
-  if (_kLanguageKeywords.containsKey(language)) return _kLanguageKeywords[language]!;
+  if (_kLanguageKeywords.containsKey(language))
+    return _kLanguageKeywords[language]!;
   if (language.length == 3) return language;
   return _kIso6391To6392[language] ?? language;
 }

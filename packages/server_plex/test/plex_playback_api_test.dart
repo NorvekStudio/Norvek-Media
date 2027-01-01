@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:server_core/server_core.dart';
 import 'package:server_plex/src/api/plex_playback_api.dart';
 import 'package:test/test.dart';
 
@@ -488,6 +489,72 @@ void main() {
       'duration': 6213916,
       'X-Plex-Session-Identifier': 'abc',
     });
+  });
+
+  test('the documented admin terminate answer ends the session', () async {
+    final server = _FakeServer(
+      (options) => options.uri.path == '/:/timeline'
+          ? {
+              'MediaContainer': {
+                'size': 0,
+                'terminationCode': 2006,
+                'terminationText':
+                    'Admin terminated playback with reason: Go Away',
+              },
+            }
+          : null,
+    );
+    final api = PlexPlaybackApi(Dio()..interceptors.add(server), const {});
+
+    await expectLater(
+      api.reportPlaybackProgress({
+        'ItemId': '1715',
+        'PositionTicks': 1200000000,
+        'IsPaused': false,
+        'RunTimeTicks': 62139160000,
+        'PlaySessionId': 'abc',
+      }),
+      throwsA(
+        isA<PlaybackSessionEndedException>().having(
+          (e) => e.message,
+          'message',
+          'Admin terminated playback with reason: Go Away',
+        ),
+      ),
+    );
+  });
+
+  test('an admin stop on the timeline answer ends the session', () async {
+    final server = _FakeServer(
+      (options) => options.uri.path == '/:/timeline'
+          ? {
+              'MediaContainer': {
+                'size': 0,
+                'terminationCode': 2006,
+                'terminationText':
+                    '"DKGE" asked to stop your playback from this server: test',
+              },
+            }
+          : null,
+    );
+    final api = PlexPlaybackApi(Dio()..interceptors.add(server), const {});
+
+    await expectLater(
+      api.reportPlaybackProgress({
+        'ItemId': '1715',
+        'PositionTicks': 1200000000,
+        'IsPaused': false,
+        'RunTimeTicks': 62139160000,
+        'PlaySessionId': 'abc',
+      }),
+      throwsA(
+        isA<PlaybackSessionEndedException>().having(
+          (e) => e.message,
+          'message',
+          '"DKGE" asked to stop your playback from this server: test',
+        ),
+      ),
+    );
   });
 
   test(

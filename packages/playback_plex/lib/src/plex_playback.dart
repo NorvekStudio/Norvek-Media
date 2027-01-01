@@ -118,8 +118,10 @@ class PlexPlaySessionService implements PlayerService {
     int? positionTicks,
     int? audioStreamIndex,
     int? subtitleStreamIndex,
-  }) => _client.playbackApi.reportPlaybackStart(
-    _report(mediaItem, resolution, positionTicks ?? 0),
+  }) => _reportTimeline(
+    () => _client.playbackApi.reportPlaybackStart(
+      _report(mediaItem, resolution, positionTicks ?? 0),
+    ),
   );
 
   @override
@@ -132,14 +134,29 @@ class PlexPlaySessionService implements PlayerService {
     int? subtitleStreamIndex,
     int? volumeLevel,
     bool? isMuted,
-  }) => _client.playbackApi.reportPlaybackProgress(
-    _report(
-      mediaItem,
-      resolution,
-      position.inMicroseconds * 10,
-      isPaused: isPaused,
+  }) => _reportTimeline(
+    () => _client.playbackApi.reportPlaybackProgress(
+      _report(
+        mediaItem,
+        resolution,
+        position.inMicroseconds * 10,
+        isPaused: isPaused,
+      ),
     ),
   );
+
+  /// Turns a Plex admin stop into the refusal the playback manager already
+  /// uses to halt the player and show the server's message.
+  Future<void> _reportTimeline(Future<void> Function() report) async {
+    try {
+      await report();
+    } on PlaybackSessionEndedException catch (ended) {
+      throw PlaybackRefusedException(
+        ended.message,
+        reason: PlaybackRefusedException.sessionEndedReason,
+      );
+    }
+  }
 
   @override
   Future<void> onPlaybackStop(

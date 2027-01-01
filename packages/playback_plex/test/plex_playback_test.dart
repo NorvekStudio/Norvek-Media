@@ -27,9 +27,14 @@ class _FakePlaybackApi implements PlaybackApi {
   Future<void> reportPlaybackStart(Map<String, dynamic> info) async =>
       reports.add(('start', info));
 
+  Object? progressError;
+
   @override
-  Future<void> reportPlaybackProgress(Map<String, dynamic> info) async =>
-      reports.add(('progress', info));
+  Future<void> reportPlaybackProgress(Map<String, dynamic> info) async {
+    reports.add(('progress', info));
+    final error = progressError;
+    if (error != null) throw error;
+  }
 
   @override
   Future<void> reportPlaybackStopped(Map<String, dynamic> info) async =>
@@ -174,5 +179,40 @@ void main() {
       isTrue,
     );
     expect(api.stoppedSession, 'session');
+  });
+
+  test('a Plex admin stop becomes a session-ended refusal', () async {
+    final api = _FakePlaybackApi(_info(directPlay: false))
+      ..progressError = const PlaybackSessionEndedException(
+        '"DKGE" asked to stop your playback from this server: test',
+      );
+    final service = PlexPlaySessionService(_FakeClient(api));
+    const resolution = StreamResolutionResult(
+      streamUrl: 'u',
+      mediaSourceId: '3720',
+      playSessionId: 'session',
+      playMethod: StreamPlayMethod.transcode,
+    );
+
+    await expectLater(
+      service.onPlaybackProgress(
+        {'Id': '1715', 'RunTimeTicks': 62139160000},
+        resolution,
+        const Duration(minutes: 2),
+      ),
+      throwsA(
+        isA<PlaybackRefusedException>()
+            .having(
+              (e) => e.message,
+              'message',
+              '"DKGE" asked to stop your playback from this server: test',
+            )
+            .having(
+              (e) => e.reason,
+              'reason',
+              PlaybackRefusedException.sessionEndedReason,
+            ),
+      ),
+    );
   });
 }

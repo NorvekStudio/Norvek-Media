@@ -14,7 +14,7 @@ The current Windows release is built for Plex libraries, in-app playback, and th
 
 Get the latest Windows installer from the [Releases page](https://github.com/NorvekStudio/Norvek-Media/releases):
 
-- `Norvek-Media_Windows_v3.2.2.exe`
+- `Norvek-Media_Windows_v3.2.3.exe`
 
 Run the installer, then open **Norvek Media**. Sign in with your Plex account and pick your server.
 

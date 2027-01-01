@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import '../../widgets/offline_aware_image.dart';
+
 import 'package:flutter/material.dart' hide RepeatMode;
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
@@ -84,6 +85,7 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
   final _tvOverlayFocus = FocusNode(debugLabel: 'AudioPlayerTvOverlay');
   final _queueScrollController = ScrollController();
   bool _isExitingPlayback = false;
+  String? _serverStopMessage;
   bool _showQueue = false;
   bool _showLyrics = false;
   bool? _localFavorite;
@@ -147,7 +149,12 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
         _loadLyricsIfNeeded();
       }),
       _manager.endedByServerStream.listen((message) {
-        if (mounted) showPlaybackEndedByServer(context, message);
+        _serverStopMessage = message;
+      }),
+      _manager.bringupStateStream.listen((state) {
+        if (!mounted) return;
+        final message = playbackFailureText(context, state);
+        if (message != null) showPlaybackErrorDialog(message);
       }),
       _manager.sessionEndedStream.listen((_) {
         if (!mounted || _isExitingPlayback) return;
@@ -235,10 +242,11 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
       return;
     }
     final actions = _dockActions(_resolveCurrentItem());
-    final next = actions[(actions.indexOf(_dockFocusIn(actions)) + delta).clamp(
-      0,
-      actions.length - 1,
-    )];
+    final next =
+        actions[(actions.indexOf(_dockFocusIn(actions)) + delta).clamp(
+          0,
+          actions.length - 1,
+        )];
     if (next != _tvDockFocus) setState(() => _tvDockFocus = next);
   }
 
@@ -382,7 +390,7 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
     }
 
     // Only paint the focus ring when actually navigating by keyboard/D-pad, so
-    // desktop mouse users don't see a persistent glow 
+    // desktop mouse users don't see a persistent glow
     final showFocus = InputModeTracker.showFocusVisuals(context, focused);
 
     return AnimatedContainer(
@@ -673,7 +681,8 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
                         for (final entry in sleepOptions.entries)
                           ChoiceChip(
                             label: Text(entry.key),
-                            selected: entry.value == null && _sleepTimer == null,
+                            selected:
+                                entry.value == null && _sleepTimer == null,
                             onSelected: (_) {
                               _setSleepTimer(entry.value);
                               setSheet(() {});
@@ -758,16 +767,15 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
       final client = _clientForItem(item);
       await client.itemsApi.createPlaylist(name: name.trim(), itemIds: ids);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Saved "${name.trim()}"')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Saved "${name.trim()}"')));
       }
     } catch (e) {
       if (mounted) {
         final detail = describeError(e, AppLocalizations.of(context));
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Could not save playlist: $detail')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not save playlist: $detail')),
+        );
       }
     }
   }
@@ -813,6 +821,11 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
     if (mounted) {
       Navigator.of(context).pop();
     }
+    final message = _serverStopMessage;
+    _serverStopMessage = null;
+    if (message != null && message.trim().isNotEmpty) {
+      showPlaybackStoppedByServer(message);
+    }
   }
 
   @override
@@ -821,6 +834,11 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
     if (_castOwnsTransport) _manager.setTransportInterceptor(null);
     for (final sub in _subs) {
       sub.cancel();
+    }
+    final stopMessage = _serverStopMessage;
+    _serverStopMessage = null;
+    if (stopMessage != null && stopMessage.trim().isNotEmpty) {
+      showPlaybackStoppedByServer(stopMessage);
     }
     _persistVolumeTimer?.cancel();
     InlineBackInterceptor.remove(_exitTvPanelFromBack);
@@ -894,7 +912,8 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
     final item = _resolveCurrentItem();
     // Media3 audio plays on a player the native bridge owns, so car and lock
     // screen playback never wait on this screen mounting a view.
-    final isAudiobookRoute = GoRouterState.of(context).uri.queryParameters['isAudiobook'] == 'true';
+    final isAudiobookRoute =
+        GoRouterState.of(context).uri.queryParameters['isAudiobook'] == 'true';
     final isAudiobook = (item != null && item.isAudiobook) || isAudiobookRoute;
     if (isAudiobook) {
       return const AudiobookPlayerView();
@@ -1402,12 +1421,9 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
                               if (_isWidePlayer && !isTv)
                                 PlayerVolumeControl(
                                   volume: _playerVolume / 100.0,
-                                  onChanged: (v) =>
-                                      _setPlayerVolume(v * 100.0),
+                                  onChanged: (v) => _setPlayerVolume(v * 100.0),
                                   onToggleMute: () => _setPlayerVolume(
-                                    _playerVolume > 0
-                                        ? 0.0
-                                        : _volumeBeforeMute,
+                                    _playerVolume > 0 ? 0.0 : _volumeBeforeMute,
                                   ),
                                 ),
                             ],
@@ -1582,9 +1598,8 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
         position: position,
       );
 
-  bool get _isPlayingShown => _castOwnsTransport
-      ? castReportsPlaying(_castService)
-      : _state.isPlaying;
+  bool get _isPlayingShown =>
+      _castOwnsTransport ? castReportsPlaying(_castService) : _state.isPlaying;
 
   Duration get _transportPosition => _castOwnsTransport
       ? Duration(microseconds: _castService.remotePositionNotifier.value ~/ 10)
@@ -1618,7 +1633,9 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
         CastTargetKind.jellyfinSession => l10n.remotePlayback,
       };
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.castActionFailed(label, describeError(e, l10n)))),
+        SnackBar(
+          content: Text(l10n.castActionFailed(label, describeError(e, l10n))),
+        ),
       );
     }
   }
@@ -1933,8 +1950,7 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
               onChangeStart: (v) {
                 if (!_castOwnsTransport) return;
                 _castDragStarted = true;
-                _castDragTargetId =
-                    _castService.activeTargetNotifier.value?.id;
+                _castDragTargetId = _castService.activeTargetNotifier.value?.id;
                 _castDragItemId = _castService.castItemNotifier.value?.id;
                 setState(() => _castDragPositionMs = v);
               },
@@ -1949,7 +1965,8 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
               },
               onChangeEnd: (v) {
                 if (!_castDragStarted) return;
-                final valid = _castOwnsTransport &&
+                final valid =
+                    _castOwnsTransport &&
                     _castDragPositionMs != null &&
                     _castService.activeTargetNotifier.value?.id ==
                         _castDragTargetId &&
@@ -1961,9 +1978,7 @@ class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
                   _castDragItemId = null;
                 });
                 if (valid) {
-                  unawaited(
-                    _manager.seekTo(Duration(milliseconds: v.toInt())),
-                  );
+                  unawaited(_manager.seekTo(Duration(milliseconds: v.toInt())));
                 }
               },
             ),
